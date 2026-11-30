@@ -1363,6 +1363,52 @@
       },
       "source": "manual",
       "sourceReference": null
+    },
+    {
+      "id": "WI-0053",
+      "title": "CI: pin the .NET SDK to 10.0 via global.json; SDK 11 on runners breaks the F# build",
+      "description": "GitHub runner images now ship .NET SDK 11.0.100 and Ordo had no global.json, so dotnet selected SDK 11 and its F# compiler rejects src/Sde.Core (FS3262 nullness). Pin SDK 10.0.x (latestFeature, no major roll-forward) and make every setup-dotnet step install it. WI-0052 is skipped because it is taken on the open PR #89 branch.",
+      "tags": [
+        "ci,dotnet"
+      ],
+      "priority": "high",
+      "status": "ready",
+      "attachments": [],
+      "createdAt": "2026-11-30T12:28:12Z",
+      "updatedAt": "2026-11-30T12:28:12Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0054",
+      "title": "Migrate F# code to .NET SDK 11 nullness analysis (FS3262) and lift the SDK 10 pin (GH-115)",
+      "description": "Follow-up to WI-0053. SDK 11's F# compiler reports FS3262 in src/Sde.Core/Paths.fs and src/Sde.Cli/Boundary.fs, among others. Fix at source without suppressing nullness, then move global.json to SDK 11 with latestFeature.",
+      "tags": [
+        "dotnet"
+      ],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-11-30T12:29:31Z",
+      "updatedAt": "2026-11-30T12:29:31Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "github",
+      "sourceReference": "kemiller2002/ordo#115"
     }
   ]
 }
