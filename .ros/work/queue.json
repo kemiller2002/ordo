@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "state-directed-engineering",
-  "nextSeq": 52,
+  "nextSeq": 53,
   "items": [
     {
       "id": "WI-0001",
@@ -1365,6 +1365,27 @@
       "sourceReference": null
     },
     {
+      "id": "WI-0052",
+      "title": "CI: pin Linux build/browser jobs to ubuntu-24.04; ubuntu-latest moved to 26.04, where Playwright 1.56.1 has no Chromium and the newer F# compiler rejects Sde.Core/Paths.fs (FS3262)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-30T12:16:52.930Z",
+      "updatedAt": "2026-11-30T12:17:23Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
       "id": "WI-0053",
       "title": "CI: pin the .NET SDK to 10.0 via global.json; SDK 11 on runners breaks the F# build",
       "description": "GitHub runner images now ship .NET SDK 11.0.100 and Ordo had no global.json, so dotnet selected SDK 11 and its F# compiler rejects src/Sde.Core (FS3262 nullness). Pin SDK 10.0.x (latestFeature, no major roll-forward) and make every setup-dotnet step install it. WI-0052 is skipped because it is taken on the open PR #89 branch.",
@@ -1409,6 +1430,29 @@
       },
       "source": "github",
       "sourceReference": "kemiller2002/ordo#115"
+    },
+    {
+      "id": "WI-0055",
+      "title": "Apply the WI-0053 SDK 10 pin to the branch-only UI conformance job (GH-76)",
+      "description": "The UI conformance job exists only on the #89 branch, so merging #116 did not add global-json-file to its setup-dotnet step.",
+      "tags": [
+        "ci"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-30T13:25:39Z",
+      "updatedAt": "2026-11-30T13:31:10Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
     }
   ]
 }
