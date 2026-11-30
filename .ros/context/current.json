@@ -4,7 +4,7 @@
   "repository": "ordo",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-02T05:49:57.408Z",
-  "updatedAt": "2026-11-30T12:28:12Z",
+  "updatedAt": "2026-11-30T13:23:50Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -2736,10 +2736,23 @@
     {
       "id": "WI-0053",
       "type": "engineering",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-11-30T12:28:12Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "global.json"
+        },
+        {
+          "type": "ci",
+          "path": ".github/workflows/sde-distribution.yml"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Sde.Core.Tests/Sde.Core.Tests.fsproj"
+        }
+      ],
+      "updatedAt": "2026-11-30T13:23:50Z",
       "telemetryExecutionIds": [
         "EXE-20261130T122814890Z-7453f24d"
       ],
@@ -2762,7 +2775,9 @@
           "status": "verified",
           "mechanism": "git-remote-observation"
         }
-      }
+      },
+      "completedAt": "2026-11-30T13:23:50Z",
+      "conclusion": "SDK pinned to 10.0.x (latestFeature). PR #116 CI on 87542a4 green on every workflow, including all F# suites; setup-dotnet installed SDK 10.0.404. SDK 11 migration deferred to WI-0054 / GH-115."
     }
   ]
 }
