@@ -32,6 +32,7 @@
     <Compile Include="ConstructionIrTests.fs" />
     <Compile Include="ConstructionIrWireTests.fs" />
     <Compile Include="ConstructionIrFixtureTests.fs" />
+    <Compile Include="ConstructibilityAdmissionTests.fs" />
     <Compile Include="FsiProbe.fs" />
     <Compile Include="ConstructionPlanTests.fs" />
     <Compile Include="ConstructionPlanAdversarialTests.fs" />
@@ -43,6 +44,7 @@
     <Compile Include="ConstructionPlanConsensusTests.fs" />
     <Compile Include="ConstructionDefaultPlanTests.fs" />
     <Compile Include="ConstructionLedgerTests.fs" />
+    <Compile Include="VerificationScheduleTests.fs" />
   </ItemGroup>
 
   <ItemGroup>
