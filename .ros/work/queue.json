@@ -1430,6 +1430,29 @@
       },
       "source": "github",
       "sourceReference": "kemiller2002/ordo#115"
+    },
+    {
+      "id": "WI-0055",
+      "title": "Apply the WI-0053 SDK 10 pin to the branch-only UI conformance job (GH-76)",
+      "description": "The UI conformance job exists only on the #89 branch, so merging #116 did not add global-json-file to its setup-dotnet step.",
+      "tags": [
+        "ci"
+      ],
+      "priority": "high",
+      "status": "ready",
+      "attachments": [],
+      "createdAt": "2026-11-30T13:25:39Z",
+      "updatedAt": "2026-11-30T13:25:39Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
     }
   ]
 }
