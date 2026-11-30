@@ -37,7 +37,7 @@ env:
 jobs:
   unit-tests:
     name: F# build and tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -51,7 +51,7 @@ jobs:
 
   pack:
     name: Build all runtimes and pack
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Every supported platform's executable cross-compiles from this one
     # Linux job, so the published tarball is produced once and the matrix
     # below tests that exact artifact rather than a per-OS rebuild.
@@ -130,7 +130,7 @@ jobs:
   quick-start:
     name: Documented quick start works from the packed artifact
     needs: pack
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # The commands in README.md's quick start are executed here exactly as
     # documented, so a README example cannot drift from what the package does.
     steps:

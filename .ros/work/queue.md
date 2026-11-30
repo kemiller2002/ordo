@@ -28,6 +28,7 @@
 | GH-64 | GH-64 | complete |  |  |
 | GH-65 | GH-65 | complete |  |  |
 | GH-69 | GH-69 | complete |  |  |
+| GH-76 | GH-76 | complete |  |  |
 | GH-93 | Make recognition compatible with all supported decision-record versions | complete | construction, recognition | high |
 | INGEST-REQS-20261018 | Ingest outstanding Praxis requirement sources | complete | requirements, ingestion | high |
 | ORDO-DBC-001 | Preserve Design by Construction contracts in Ordo | captured | requirements, implementation | high |
@@ -98,3 +99,4 @@
 | WI-0049 | Mark Ordo decision events as released in 1.20.0 | complete |  | medium |
 | WI-0050 | Move Ordo's own Praxis toolchain 3.7.2 -> 3.25.0 (echelon-current 1.42.0) | complete |  | medium |
 | WI-0051 | Upgrade to echelon-current 1.43.0 (Praxis 3.25.0 -> 3.26.0) | complete |  | medium |
+| WI-0052 | CI: pin Linux build/browser jobs to ubuntu-24.04; ubuntu-latest moved to 26.04, where Playwright 1.56.1 has no Chromium and the newer F# compiler rejects Sde.Core/Paths.fs (FS3262) | ready |  | medium |

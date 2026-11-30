@@ -48,7 +48,7 @@ env:
 jobs:
   build:
     name: Build and validate the site
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -115,7 +115,9 @@ jobs:
   # uploaded whatever the outcome.
   ui-conformance:
     name: UI conformance
-    runs-on: ubuntu-latest
+    # Pinned (WI-0052): on ubuntu-latest (now 26.04) Playwright 1.56.1 has no
+    # Chromium build, and the image's newer F# compiler rejects Sde.Core.
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -160,7 +162,7 @@ jobs:
     # checked, not published.
     if: github.event_name != 'pull_request'
     needs: [build, ui-conformance]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: write
