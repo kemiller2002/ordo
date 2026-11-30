@@ -2742,7 +2742,27 @@
       "updatedAt": "2026-11-30T12:28:12Z",
       "telemetryExecutionIds": [
         "EXE-20261130T122814890Z-7453f24d"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "d052a8d0b59028ec872099f4",
+        "recordedAt": "2026-11-30T13:13:21Z",
+        "executionId": "EXE-20261130T122814890Z-7453f24d",
+        "repository": "ordo",
+        "branch": "fix/pin-dotnet-sdk-10",
+        "commit": "87542a4753506e193609abd5648dd18120522de0",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "fix/pin-dotnet-sdk-10",
+        "remoteCommit": "87542a4753506e193609abd5648dd18120522de0",
+        "summary": "global.json pins SDK 10.0.x (latestFeature); all 10 setup-dotnet steps read it; PR #116 CI green on every workflow (setup-dotnet installed SDK 10.0.404)",
+        "nextAction": "complete WI-0053, then port the pin into PR #89's branch",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }
