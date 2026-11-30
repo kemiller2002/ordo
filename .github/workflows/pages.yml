@@ -52,7 +52,10 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
+          # global.json pins the SDK (10.0.x); 8.0.x supplies the net8.0
+          # runtime the projects target and their tests run on.
           dotnet-version: "8.0.x"
+          global-json-file: global.json
 
       # The test suite runs before the site is generated, not after. It covers
       # the evidence-manifest parser's refusals, front-matter and token
@@ -126,7 +129,10 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
+          # global.json pins the SDK (10.0.x); 8.0.x supplies the net8.0
+          # runtime the projects target and their tests run on.
           dotnet-version: "8.0.x"
+          global-json-file: global.json
 
       # Rebuilt rather than downloaded from the build job: the generator is
       # deterministic (asserted by the test suite), so a rebuild from the same
