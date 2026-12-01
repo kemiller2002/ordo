@@ -6,6 +6,7 @@ on:
       - ".github/workflows/native-release.yml"
       - "scripts/install-native.sh"
       - "scripts/install-native.ps1"
+      - "tests/installer/**"
       - "release/**"
       - "src/**"
       - "distribution/**"
@@ -119,6 +120,7 @@ jobs:
             "$install_root/bin/ordo" verify
           )
           sh -n scripts/install-native.sh
+          bash tests/installer/test-install-native.sh
 
       - name: Generate shared Echelon release manifest
         uses: kemiller2002/echelon-registry/actions/release-contract@73d1e87fe40c703eb1cd5e7cf7caf9d852f788b9
