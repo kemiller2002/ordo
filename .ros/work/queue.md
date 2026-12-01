@@ -103,3 +103,4 @@
 | WI-0053 | CI: pin the .NET SDK to 10.0 via global.json; SDK 11 on runners breaks the F# build | complete | ci,dotnet | high |
 | WI-0054 | Migrate F# code to .NET SDK 11 nullness analysis (FS3262) and lift the SDK 10 pin (GH-115) | captured | dotnet | medium |
 | WI-0055 | Apply the WI-0053 SDK 10 pin to the branch-only UI conformance job (GH-76) | complete | ci | high |
+| WI-0056 | Bounded retries for transient install-native.sh download failures (HTTP 618/jwt:expired, 5xx, network) | complete |  | medium |

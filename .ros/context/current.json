@@ -4,7 +4,7 @@
   "repository": "ordo",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-02T05:49:57.408Z",
-  "updatedAt": "2026-11-30T13:31:10Z",
+  "updatedAt": "2026-12-01T18:24:41Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -2890,6 +2890,27 @@
       },
       "completedAt": "2026-11-30T13:31:10Z",
       "conclusion": "UI conformance job reads global.json; #89 CI on a6970ac green on every check, including UI conformance and F# build and tests"
+    },
+    {
+      "id": "WI-0056",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "scripts/install-native.sh"
+        },
+        {
+          "type": "tests",
+          "path": "tests/installer/test-install-native.sh"
+        }
+      ],
+      "updatedAt": "2026-12-01T18:24:41Z",
+      "telemetryExecutionIds": [
+        "EXE-20261201T182424513Z-28436bd5"
+      ],
+      "completedAt": "2026-12-01T18:24:41Z"
     }
   ]
 }
