@@ -278,11 +278,12 @@ let private recordsErrors (input: RecognitionInput) =
     | None -> []
     | Some r ->
         let blueprintDigest = ConstructionIrWire.blueprintDigest input.Blueprint
-        [ if not (List.contains r.SchemaVersion [ DecisionsSchemaVersion; DecisionsSchemaVersion2; DecisionsSchemaVersion3 ]) then
+        [ if not (List.contains r.SchemaVersion SupportedDecisionsSchemaVersions) then
               UnsupportedRecordsSchema r.SchemaVersion
           if r.BlueprintDigest <> blueprintDigest then RecordsBoundToOtherBlueprint(r.BlueprintDigest, blueprintDigest)
           if r.CohortId <> input.CohortId then RecordsBoundToOtherCohort(r.CohortId, input.CohortId)
-          for id in r.Records |> List.countBy _.NodeId |> List.filter (snd >> (<) 1) |> List.map fst do
+          // The generator's rule: one record per node and slot (recordSlot).
+          for id in r.Records |> List.countBy (fun x -> x.NodeId, recordSlot x.Content) |> List.filter (snd >> (<) 1) |> List.map (fst >> fst) |> List.distinct do
               DuplicateRecordNode id ]
 
 /// Base outcome of one requirement from its claims alone.

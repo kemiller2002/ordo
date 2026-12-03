@@ -99,10 +99,48 @@ let ``recognition still refuses decision-record schemas beyond its supported ver
     let baseline = timerInput ()
     let input =
         { baseline with
-            Records = baseline.Records |> Option.map (fun records -> { records with SchemaVersion = "ordo.construction-decisions/4" }) }
+            Records = baseline.Records |> Option.map (fun records -> { records with SchemaVersion = "ordo.construction-decisions/5" }) }
     match recognize BuiltIn.registry None input with
-    | Error problems -> Assert.Contains(UnsupportedRecordsSchema "ordo.construction-decisions/4", problems)
+    | Error problems -> Assert.Contains(UnsupportedRecordsSchema "ordo.construction-decisions/5", problems)
     | Ok _ -> failwith "unsupported decision-record schema was accepted"
+
+/// Recognition runs before generation, so it must accept every record
+/// version the reader accepts, read from real records of that version
+/// rather than relabelled ones.
+let private recognitionOf (dir: string) (file: string) (cohort: string) (approved: string) =
+    let readIn name = File.ReadAllText(Path.Combine(repositoryRoot, "tests", "fixtures", "construction", dir, name))
+    let b = readBlueprint (readIn "blueprint.json") |> ok "blueprint"
+    let r = readDecisionRecords (readIn file) |> ok "decisions"
+    r.SchemaVersion,
+    recognize BuiltIn.registry None
+        { Manifest = readManifest (readIn "source-manifest.json") |> ok "manifest"
+          Blueprint = b
+          CohortId = cohort
+          AuthorizedDecisionIds = Set.singleton approved
+          Records = Some r
+          Policy = policy }
+
+[<Theory>]
+[<InlineData("time-entry-timer", "construction-decisions.json", "COH-TIMER", "DEC-TIMER-STATES", "ordo.construction-decisions/1")>]
+[<InlineData("time-entry-timer", "construction-decisions-v2.json", "COH-TIMER", "DEC-TIMER-STATES", "ordo.construction-decisions/2")>]
+[<InlineData("gate-synthetic", "construction-decisions-v3.json", "COH-GATE", "DEC-GATE", "ordo.construction-decisions/3")>]
+[<InlineData("gate-persisted-synthetic", "construction-decisions-v4.json", "COH-GATE", "DEC-GATE", "ordo.construction-decisions/4")>]
+let ``recognition accepts real records of every version the reader supports`` (dir: string, file: string, cohort: string, approved: string, version: string) =
+    let schema, result = recognitionOf dir file cohort approved
+    Assert.Equal(version, schema)
+    Assert.Contains(version, SupportedDecisionsSchemaVersions)
+    match result with
+    | Ok report -> Assert.NotEmpty report.Requirements
+    | Error problems -> failwithf "%s records refused: %A" version problems
+
+[<Fact>]
+let ``recognition supports exactly the record versions the reader supports`` () =
+    let baseline = timerInput ()
+    for schema in SupportedDecisionsSchemaVersions do
+        let input = { baseline with Records = baseline.Records |> Option.map (fun records -> { records with SchemaVersion = schema }) }
+        match recognize BuiltIn.registry None input with
+        | Error problems -> Assert.DoesNotContain(UnsupportedRecordsSchema schema, problems)
+        | Ok _ -> ()
 
 [<Fact>]
 let ``recognition costs one claim evaluation per requirement and selected pattern`` () =
@@ -396,6 +434,22 @@ let ``duplicate decision records are refused outright`` () =
     match recognize BuiltIn.registry None input with
     | Error [ DuplicateRecordNode nodeId ] -> Assert.Equal(duplicate.NodeId, nodeId)
     | other -> failwithf "expected DuplicateRecordNode, got %A" other
+
+[<Fact>]
+let ``a node may hold one record per slot, as generation allows, but not two of one kind`` () =
+    let input = timerInput ()
+    let records = input.Records |> Option.get
+    let node = (records.Records |> List.head).NodeId
+    let resolution keys = { NodeId = node; Content = ConflictResolution { Conflicts = [ "CON-X" ]; RequirementKeys = keys } }
+    let keys = (blueprint ()).Requirements |> List.map _.Source.Key |> List.truncate 1
+    // A structural record and a conflict resolution on one node: two slots.
+    match recognize BuiltIn.registry None { input with Records = Some { records with Records = records.Records @ [ resolution keys ] } } with
+    | Error problems -> Assert.DoesNotContain(DuplicateRecordNode node, problems)
+    | Ok _ -> ()
+    // Two conflict resolutions on one node: one slot twice.
+    match recognize BuiltIn.registry None { input with Records = Some { records with Records = records.Records @ [ resolution keys; resolution keys ] } } with
+    | Error problems -> Assert.Contains(DuplicateRecordNode node, problems)
+    | Ok _ -> failwith "two records in one slot were accepted"
 
 // ---------------------------------------------------------------------------
 // Recognition and the generator agree; one run, no retry.
