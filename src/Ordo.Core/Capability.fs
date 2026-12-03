@@ -18,7 +18,7 @@ open Ordo.Core.Identifiers
 /// semantic capability set to Ordo. Capabilities are granted and checked,
 /// never computed from confidence, evidence, provider identity, requester
 /// identity, or content. Knowing who asked (`Provenance.Requester`) says
-/// nothing about whether they may (DF-SDE-2026-0016).
+/// nothing about whether they may (DF-SDE-2026-0031).
 type Capability = { Id: CapabilityId; Description: string }
 
 /// The set of capabilities held by whoever is acting.

@@ -1,7 +1,7 @@
 /// Who asked, kept apart from whether they may and why it should happen.
 ///
 /// Three questions stay separate in executable Ordo (ORDO-PROV-01 /
-/// DF-SDE-2026-0016):
+/// DF-SDE-2026-0031):
 ///
 /// * **Identity** — "who requested this?" — is answered by a `Requester`:
 ///   a Praxis actor plus the execution it acted in. It is self-reported

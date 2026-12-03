@@ -1,0 +1,2031 @@
+{
+  "schemaVersion": "1.0.0",
+  "executionId": "EXE-20261203T093344278Z-6510f7ec",
+  "workItemId": "GH-36",
+  "workItem": {
+    "repositoryId": null,
+    "repository": "kemiller2002/ordo",
+    "provider": "github",
+    "localId": "GH-36"
+  },
+  "instanceId": "pxi-e8310e8fe48b4a348f232eb7a77663b2",
+  "status": "active",
+  "startedAt": "2026-12-03T09:33:44.278Z",
+  "finalizedAt": null,
+  "identity": {
+    "provider": "anthropic",
+    "model": null,
+    "modelVersion": null,
+    "runtime": "claude-code",
+    "runtimeVersion": null,
+    "sessionId": "3ff24437-edd9-5f65-b049-021b8fb7187a",
+    "conversationId": null,
+    "runId": null,
+    "agentId": null,
+    "subagentId": null,
+    "parentExecutionId": null,
+    "actorKind": "agent",
+    "orchestration": {}
+  },
+  "provider": {
+    "sessionId": "3ff24437-edd9-5f65-b049-021b8fb7187a",
+    "agentInstanceId": null
+  },
+  "authorityContract": {
+    "source": "AGENTS.md",
+    "status": "absent",
+    "sha256": null,
+    "reason": "no-authority-contract"
+  },
+  "provenance": {
+    "collector": "ros",
+    "collectorVersion": "1.0.0",
+    "discoveredAt": "2026-12-03T09:33:44.278Z",
+    "sources": [
+      {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      },
+      {
+        "type": "ros-git",
+        "name": "git",
+        "mechanism": "repository-baseline"
+      }
+    ]
+  },
+  "classification": {
+    "types": [
+      "development"
+    ],
+    "rationale": null,
+    "evidence": [],
+    "rd": null
+  },
+  "capabilities": [
+    {
+      "metricId": "tokens.input",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tokens.output",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tokens.cached_input",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tokens.cached_output",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tokens.cache_read",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tokens.cache_write",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tokens.reasoning",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tokens.tool",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tokens.total",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "context.window_size",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "context.utilization",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "context.current_input_tokens",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "context.current_output_tokens",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "context.current_cache_read_tokens",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "context.current_cache_write_tokens",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "context.repeated_file_reads",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "context.governance_reads",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "context.compactions",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "session.tokens.cumulative",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "session.tokens.input_cumulative",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "session.tokens.output_cumulative",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "session.tokens.cached_input_cumulative",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "session.tokens.cached_output_cumulative",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "session.tokens.reasoning_cumulative",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "cost.input",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "cost.output",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "cost.reasoning",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "cost.cache",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "cost.tool_api",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "cost.execution_total",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "cost.step_total",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "cost.session_cumulative",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "time.wall_ms",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "time.active_ms",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "time.tool_ms",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "time.model_ms",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "time.waiting_ms",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "time.blocked_ms",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "time.human_interruption_ms",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "time.retry_ms",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "time.first_code_change_ms",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "time.first_token_ms",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.turns",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.reasoning_cycles",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.retries",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.self_corrections",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.failed_approaches",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.context_resets",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.handoffs",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.subagents_spawned",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.parallel_executions_peak",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.interruptions",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.resumes",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.human_escalations",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.clarifications",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.plan_revisions",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.scope_revisions",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.approvals_requested",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "agent.approvals_denied",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "model.requests",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "model.request_failures",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.calls",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.failures",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.retries",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.duration_ms",
+      "status": "supported-unavailable",
+      "reason": "runtime family can expose this metric, but no observation has been ingested for this execution",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.cost",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.shell_commands",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.file_reads",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.file_writes",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.searches",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.web_activity",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.repository_operations",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.api_operations",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.build_executions",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.test_executions",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.deployments",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.database_operations",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tool.external_service_calls",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "git.baseline_dirty_files",
+      "status": "derived",
+      "reason": "normalized measurement recorded",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "ros-git",
+        "name": "git-status",
+        "mechanism": "porcelain-v1"
+      },
+      "lastAssessedAt": "2026-12-03T09:33:44.278Z",
+      "recordedAt": "2026-12-03T09:33:44.278Z",
+      "history": [
+        {
+          "status": "derived",
+          "reason": "Praxis can derive this metric when its preconditions hold",
+          "source": {
+            "type": "environment",
+            "name": "runtime-identity",
+            "mechanism": "whitelisted-claude-environment"
+          },
+          "discoveredAt": "2026-12-03T09:33:44.278Z",
+          "lastAssessedAt": "2026-12-03T09:33:44.278Z",
+          "recordedAt": "2026-12-03T09:33:44.278Z"
+        }
+      ]
+    },
+    {
+      "metricId": "git.ending_dirty_files",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "git.commits_created",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "git.files_added",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "git.files_modified",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "git.files_deleted",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "git.files_renamed",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "git.binary_files_changed",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "git.lines_added",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "git.lines_deleted",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tests.added",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tests.modified",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tests.removed",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tests.count_before",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tests.count_after",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tests.executions",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tests.passed",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tests.failed",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "tests.skipped",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "build.executions",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "build.failures",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "compiler.errors",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "lint.errors",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "lint.warnings",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "static_analysis.errors",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "architecture_check.failures",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "requirements.affected",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "requirements.satisfied",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "acceptance_criteria.affected",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "acceptance_criteria.satisfied",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "defects.discovered",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "defects.corrected",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "regressions.found",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "work.new_items",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "blockers.discovered",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "dependencies.discovered",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "architecture.findings",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "documentation.files_changed",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "quality.false_leads",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "quality.disproven_hypotheses",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "quality.silent_omissions",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "quality.invalid_transitions_prevented",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "telemetry.redactions",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "telemetry.unknown_fields",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "telemetry.raw_snapshots_omitted",
+      "status": "derived",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "runtime.memory_peak_bytes",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    },
+    {
+      "metricId": "runtime.cpu_utilization",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "measurementId": "MEAS-17e103ccf2dfd7d8340ed640",
+      "id": "git.baseline_dirty_files",
+      "value": 505,
+      "unit": "count",
+      "currency": null,
+      "quality": "derived",
+      "confidence": null,
+      "scope": "execution",
+      "aggregation": "maximum",
+      "dimensions": {},
+      "pricing": null,
+      "source": {
+        "type": "ros-git",
+        "name": "git-status",
+        "mechanism": "porcelain-v1"
+      },
+      "collectedAt": "2026-12-03T09:33:44.278Z",
+      "schemaVersion": "1.0.0"
+    }
+  ],
+  "rawTelemetry": [],
+  "events": [
+    {
+      "type": "execution.started",
+      "occurredAt": "2026-12-03T09:33:44.278Z",
+      "source": {
+        "type": "ros-clock",
+        "name": "ros",
+        "mechanism": "work-lifecycle"
+      }
+    }
+  ],
+  "repository": {
+    "start": {
+      "available": true,
+      "repository": "ordo",
+      "branch": "claude/echelon-provenance-upgrade-51kzr2",
+      "commit": "f289de9e0b4eec84cde9187fdbc991313d973b1b",
+      "dirty": true,
+      "dirtyPaths": [
+        ".echelon/ros.json",
+        ".echelon/toolchain.json",
+        ".gitattributes",
+        ".github/copilot-instructions.md",
+        ".github/workflows/native-release.yml",
+        ".github/workflows/pages.yml",
+        ".github/workflows/praxis-validation.yml",
+        ".github/workflows/publish.yml",
+        ".github/workflows/release-trigger-guard.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/sde-distribution.yml",
+        ".gitignore",
+        ".praxis/inbox/documents/2026-10-21-ARCH-001-03-decision-to-code-trace-evidence.md",
+        ".praxis/inbox/documents/2026-10-21-VAC-ORDO-001-decision-check-coverage-and-authorization.md",
+        ".praxis/inbox/documents/2026-10-22-VAC-002-P2-03-computed-decision-authorization-design-input.md",
+        ".praxis/inbox/documents/2026-10-28-EII-G-policy-aware-freshness.md",
+        ".praxis/inbox/documents/2026-10-28-ESO-P4-obligation-acceptance-contract-freshness.md",
+        ".praxis/inbox/documents/2026-10-28-ESO-P4-process-this-run-freshness.md",
+        ".praxis/instance.json",
+        ".praxis/processed/INPUT-0122669e7b0a6793/claim.json",
+        ".praxis/processed/INPUT-0122669e7b0a6793/source/2026-10-23-VC-002-provenance-backed-typed-construction.md",
+        ".praxis/processed/INPUT-634cf0d7f6ce6d46/claim.json",
+        ".praxis/processed/INPUT-634cf0d7f6ce6d46/source/2026-10-23-VAC-002-P3-02-authorization-admission-defects.md",
+        ".praxis/processed/INPUT-8a37a8766a122b40/claim.json",
+        ".praxis/processed/INPUT-8a37a8766a122b40/source/2026-10-16-ENGINEERING-RELIABILITY-001.md",
+        ".praxis/processed/INPUT-a385c22ff220f848/claim.json",
+        ".praxis/processed/INPUT-a385c22ff220f848/source/design-by-construction-2026-10-15.md",
+        ".praxis/processed/INPUT-d68ba75aa37d75df/claim.json",
+        ".praxis/processed/INPUT-d68ba75aa37d75df/source/2026-10-14-ORDO-VIS-001.md",
+        ".ros/telemetry/executions/EXE-20261006T122007674Z-2d0503dc.json",
+        ".ros/telemetry/executions/EXE-20261006T122236887Z-4f6d6dd6.json",
+        ".ros/telemetry/executions/EXE-20261006T125333535Z-61a4dc8a.json",
+        ".ros/telemetry/executions/EXE-20261006T142743541Z-fcc0a255.json",
+        ".ros/telemetry/executions/EXE-20261006T145007346Z-540343cd.json",
+        ".ros/telemetry/executions/EXE-20261006T163723446Z-a70d04ac.json",
+        ".ros/telemetry/executions/EXE-20261006T205520095Z-643c9008.json",
+        ".ros/telemetry/executions/EXE-20261006T212532884Z-281c2ddd.json",
+        ".ros/telemetry/executions/EXE-20261011T073712704Z-a851bd5a.json",
+        ".ros/telemetry/executions/EXE-20261012T124148226Z-c430fce6.json",
+        ".ros/telemetry/executions/EXE-20261012T125044669Z-9fb1c008.json",
+        ".ros/telemetry/executions/EXE-20261012T130500312Z-ff47f231.json",
+        ".ros/telemetry/executions/EXE-20261012T162058040Z-ad4aff38.json",
+        ".ros/telemetry/executions/EXE-20261012T165527282Z-db2aec44.json",
+        ".ros/telemetry/executions/EXE-20261012T184706791Z-71fb8dee.json",
+        ".ros/telemetry/executions/EXE-20261012T190938992Z-699c43cb.json",
+        ".ros/telemetry/executions/EXE-20261012T212905057Z-9b1bcf75.json",
+        ".ros/telemetry/executions/EXE-20261013T072152985Z-4642acf4.json",
+        ".ros/telemetry/executions/EXE-20261013T081007749Z-2f085b0f.json",
+        ".ros/telemetry/executions/EXE-20261013T092917790Z-7c055e18.json",
+        ".ros/telemetry/executions/EXE-20261013T201541554Z-f5f8cd90.json",
+        ".ros/telemetry/executions/EXE-20261013T204919043Z-6855fd51.json",
+        ".ros/telemetry/executions/EXE-20261013T205411288Z-a99db3f1.json",
+        ".ros/telemetry/executions/EXE-20261013T210230431Z-892ee45c.json",
+        ".ros/telemetry/executions/EXE-20261013T212528591Z-324e0c0a.json",
+        ".ros/telemetry/executions/EXE-20261013T215345974Z-e4c4e8f2.json",
+        ".ros/telemetry/executions/EXE-20261013T215352150Z-b75acfc4.json",
+        ".ros/telemetry/executions/EXE-20261013T221709934Z-039c3bde.json",
+        ".ros/telemetry/executions/EXE-20261014T002833753Z-d0df46a2.json",
+        ".ros/telemetry/executions/EXE-20261014T010323431Z-eb6d6469.json",
+        ".ros/telemetry/executions/EXE-20261014T151300721Z-e975c017.json",
+        ".ros/telemetry/executions/EXE-20261014T210158168Z-93aedbb0.json",
+        ".ros/telemetry/executions/EXE-20261015T123526366Z-07644482.json",
+        ".ros/telemetry/executions/EXE-20261018T124842421Z-f3f0c468.json",
+        ".ros/telemetry/executions/EXE-20261018T130141712Z-23e5ad77.json",
+        ".ros/telemetry/executions/EXE-20261018T181926238Z-8b2fd10d.json",
+        ".ros/telemetry/executions/EXE-20261019T141304392Z-129c0ae8.json",
+        ".ros/telemetry/executions/EXE-20261019T220242362Z-224aead7.json",
+        ".ros/telemetry/executions/EXE-20261020T010301473Z-48261664.json",
+        ".ros/telemetry/executions/EXE-20261027T180117951Z-1f1d3674.json",
+        ".ros/telemetry/executions/EXE-20261028T005653390Z-07e5a75a.json",
+        ".ros/telemetry/executions/EXE-20261028T123547495Z-b18d8715.json",
+        ".ros/telemetry/executions/EXE-20261102T113626516Z-0e0b6917.json",
+        ".ros/telemetry/executions/EXE-20261102T134919855Z-0410ff75.json",
+        ".ros/telemetry/executions/EXE-20261102T135538316Z-8e39fe67.json",
+        ".ros/telemetry/executions/EXE-20261125T181432185Z-a8b9389f.json",
+        ".ros/telemetry/executions/EXE-20261126T003055826Z-48195a9b.json",
+        ".ros/telemetry/executions/EXE-20261130T121657337Z-458084d3.json",
+        ".ros/telemetry/executions/EXE-20261130T122814890Z-7453f24d.json",
+        ".ros/telemetry/executions/EXE-20261130T132541389Z-e35b2500.json",
+        ".ros/telemetry/executions/EXE-20261201T182424513Z-28436bd5.json",
+        "AGENTS.md",
+        "BOOTSTRAP.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "HANDOFF.md",
+        "LICENSE",
+        "NOTICE",
+        "PROJECT-CHARTER.md",
+        "README.md",
+        "context/ARCHITECTURE.md",
+        "context/DECISIONS.md",
+        "context/KNOWN-RISKS.md",
+        "distribution/package.json",
+        "docs/00-governance/AI-Repository-Operating-System.md",
+        "docs/00-governance/Agent-Operating-Manual.md",
+        "docs/00-governance/Engineering-Standards.md",
+        "docs/00-governance/Governance-Decision-Log.md",
+        "docs/00-governance/README.md",
+        "docs/00-governance/Research-Execution-Package-Specification.md",
+        "docs/agent-provenance.md",
+        "docs/architecture/boundary-amplification.md",
+        "docs/architecture/construction-default-plan.md",
+        "docs/architecture/construction-engine-v1.md",
+        "docs/architecture/construction-plan-consensus.md",
+        "docs/architecture/construction-plan-v1.md",
+        "docs/architecture/coverage-report.md",
+        "docs/architecture/decision-classification.md",
+        "docs/architecture/ecir-v1.md",
+        "docs/architecture/executable-ordo-traceability.md",
+        "docs/architecture/executable-ordo.md",
+        "docs/architecture/execution-governance.md",
+        "docs/architecture/ordo-decision-events.md",
+        "docs/architecture/ordo-requester-provenance.md",
+        "docs/architecture/pattern-registry.md",
+        "docs/architecture/refusal-codes-and-branching.md",
+        "docs/architecture/verification-schedule.md",
+        "docs/cli.md",
+        "docs/development-telemetry.md",
+        "docs/fallback-reconciliation.md",
+        "docs/installation.md",
+        "docs/native-installation.md",
+        "docs/observability/ORDO-OBSERVABILITY-AUDIT.md",
+        "docs/observability/acceptance/README.md",
+        "docs/observability/acceptance/approvals.json",
+        "docs/observability/acceptance/decision-events.jsonl",
+        "docs/observability/acceptance/decision-summary.json",
+        "docs/observability/acceptance/dokimos-receipt.json",
+        "docs/observability/acceptance/recognition-with-decisions.txt",
+        "docs/observability/acceptance/recognition-without-decisions.txt",
+        "docs/observability/rehearsal-evidence-matrix.md",
+        "docs/observability/rehearsal-metrics.json",
+        "docs/operations/ros-identity-correction-2026-10-05.md",
+        "docs/ordo-observation.md",
+        "docs/remote-agent-contract.md",
+        "docs/remote-protocol.md",
+        "docs/ui-conformance/baseline-evidence.json",
+        "docs/ui-conformance/evidence.json",
+        "docs/upgrading.md",
+        "docs/verification/requirements-ingestion-2026-10-18.md",
+        "docs/work-adapter-contract.md",
+        "docs/work-protocol.md",
+        "examples/ecir/README.md",
+        "examples/ecir/compatible-v1-reordered-blueprint.json",
+        "examples/ecir/consumer/README.md",
+        "examples/ecir/consumer/contradictory-decisions-contract.json",
+        "examples/ecir/consumer/cyclic-dependency-contract.json",
+        "examples/ecir/consumer/dangling-decision-contract.json",
+        "examples/ecir/consumer/dangling-dependency-contract.json",
+        "examples/ecir/consumer/duplicate-member-contract.json",
+        "examples/ecir/consumer/duplicate-node-contract.json",
+        "examples/ecir/consumer/empty-contract.json",
+        "examples/ecir/consumer/expectations.json",
+        "examples/ecir/consumer/invalid-supersession-contract.json",
+        "examples/ecir/consumer/lone-surrogate-contract.json",
+        "examples/ecir/consumer/malformed-contract.json",
+        "examples/ecir/consumer/missing-disposition-node-contract.json",
+        "examples/ecir/consumer/nonreciprocal-link-contract.json",
+        "examples/ecir/consumer/previous-contract.json",
+        "examples/ecir/consumer/reordered-contract.json",
+        "examples/ecir/consumer/self-dependency-contract.json",
+        "examples/ecir/consumer/unicode-ordinal-contract.json",
+        "examples/ecir/consumer/unknown-member-contract.json",
+        "examples/ecir/consumer/unresolved-requirement-contract.json",
+        "examples/ecir/consumer/unsupported-version-contract.json",
+        "examples/ecir/consumer/valid-contract.canonical.json",
+        "examples/ecir/consumer/valid-contract.json",
+        "examples/ecir/invalid-nonreciprocal-link.json",
+        "examples/ecir/invalid-omitted-requirement.json",
+        "examples/ecir/requirements/domain.md",
+        "examples/ecir/requirements/operations.md",
+        "examples/ecir/source-manifest.json",
+        "examples/ecir/unsupported-version-blueprint.json",
+        "examples/ecir/valid-blueprint.json",
+        "experiments/verified-construction/.gitignore",
+        "experiments/verified-construction/LIMITATIONS.md",
+        "experiments/verified-construction/README.md",
+        "experiments/verified-construction/fixture/invoice-slice/README.md",
+        "experiments/verified-construction/fixture/invoice-slice/handoff.json",
+        "experiments/verified-construction/fixture/invoice-slice/legacy/LegacyPaymentRules.fs",
+        "experiments/verified-construction/fixture/invoice-slice/sources/finance-decisions.md",
+        "experiments/verified-construction/fixture/invoice-slice/sources/invoicing-requirements.md",
+        "experiments/verified-construction/fixture/invoice-slice/sources/open-questions.md",
+        "experiments/verified-construction/fixture/schemas/echelon-authority-handoff-0.1.schema.json",
+        "experiments/verified-construction/fixture/schemas/echelon-construction-trace-0.1.schema.json",
+        "experiments/verified-construction/fixture/schemas/echelon-provenance-audit-0.1.schema.json",
+        "experiments/verified-construction/out/classification.json",
+        "experiments/verified-construction/out/construction-trace.json",
+        "experiments/verified-construction/out/ecir/blueprint.json",
+        "experiments/verified-construction/out/ecir/source-manifest.json",
+        "experiments/verified-construction/out/plan.v4.json",
+        "experiments/verified-construction/run.sh",
+        "experiments/verified-construction/src/Echelon.Construct/Admission.fs",
+        "experiments/verified-construction/src/Echelon.Construct/AuthorityEmit.fs",
+        "experiments/verified-construction/src/Echelon.Construct/Construct.fs",
+        "experiments/verified-construction/src/Echelon.Construct/Echelon.Construct.fsproj",
+        "experiments/verified-construction/src/Echelon.Construct/Handoff.fs",
+        "experiments/verified-construction/src/Echelon.Construct/Handwritten.fs",
+        "experiments/verified-construction/src/Echelon.Construct/Program.fs",
+        "experiments/verified-construction/src/Echelon.Construct/Trace.fs",
+        "experiments/verified-construction/src/Echelon.Construct/Translate.fs",
+        "experiments/verified-construction/src/Invoice.Slice.PaymentsService/CompositionRoot.fs",
+        "experiments/verified-construction/src/Invoice.Slice.PaymentsService/Invoice.Slice.PaymentsService.fsproj",
+        "experiments/verified-construction/src/Invoice.Slice/AssemblyInfo.fs",
+        "experiments/verified-construction/src/Invoice.Slice/Invoice.Slice.fsproj",
+        "experiments/verified-construction/src/Invoice.Slice/Invoicing.fs",
+        "experiments/verified-construction/src/Invoice.Slice/Money.fs",
+        "experiments/verified-construction/src/Invoice.Slice/Payment.fs",
+        "experiments/verified-construction/src/Invoice.Slice/Persistence.fs",
+        "experiments/verified-construction/src/Invoice.Slice/Probe.fs",
+        "experiments/verified-construction/src/Invoice.Slice/Provenance.fs",
+        "experiments/verified-construction/src/Invoice.Slice/generated/Invoice.Authority.g.fs",
+        "experiments/verified-construction/src/Invoice.Slice/generated/Invoice/Invoice.Model.g.fs",
+        "experiments/verified-construction/src/Invoice.Slice/generated/Invoice/Invoice.Transition.g.fs",
+        "experiments/verified-construction/src/Invoice.Slice/generated/Invoice/construction-manifest.json",
+        "experiments/verified-construction/tests/VerifiedConstruction.Tests/AdmissionTests.fs",
+        "experiments/verified-construction/tests/VerifiedConstruction.Tests/BehaviourTests.fs",
+        "experiments/verified-construction/tests/VerifiedConstruction.Tests/CompileNegativeTests.fs",
+        "experiments/verified-construction/tests/VerifiedConstruction.Tests/DeterminismTests.fs",
+        "experiments/verified-construction/tests/VerifiedConstruction.Tests/FixturePinTests.fs",
+        "experiments/verified-construction/tests/VerifiedConstruction.Tests/Fixtures.fs",
+        "experiments/verified-construction/tests/VerifiedConstruction.Tests/PersistenceTests.fs",
+        "experiments/verified-construction/tests/VerifiedConstruction.Tests/TraceTests.fs",
+        "experiments/verified-construction/tests/VerifiedConstruction.Tests/TranslationTests.fs",
+        "experiments/verified-construction/tests/VerifiedConstruction.Tests/VerifiedConstruction.Tests.fsproj",
+        "framework/protocols/ARTIFACT-LIFECYCLE.md",
+        "framework/standards/TAXONOMY.md",
+        "global.json",
+        "method/EXECUTION-GOVERNANCE-REQUIREMENTS.md",
+        "method/QUALITY-GUARDS-PROPOSAL.md",
+        "missions/active/.gitkeep",
+        "missions/backlog/.gitkeep",
+        "missions/completed/.gitkeep",
+        "praxis",
+        "praxis.cmd",
+        "praxis.ps1",
+        "release/echelon.release-input.json",
+        "research/decisions/.gitkeep",
+        "research/decisions/DF-SDE-2026-0003--defer-boundary-amplification-optimization.md",
+        "research/decisions/DF-SDE-2026-0016--detect-boundary-amplification-as-a-chartered-workstream.md",
+        "research/decisions/DF-SDE-2026-0017--prepare-cohorts-after-transitive-readiness.md",
+        "research/decisions/DF-SDE-2026-0018--constrain-construction-to-a-typed-vocabulary.md",
+        "research/decisions/DF-SDE-2026-0019--generate-four-tier-workflow-structure-deterministically.md",
+        "research/decisions/DF-SDE-2026-0020--require-a-declared-effect-failure-disposition.md",
+        "research/decisions/DF-SDE-2026-0021--combine-independent-plans-without-a-winner.md",
+        "research/decisions/DF-SDE-2026-0022--classify-every-construction-choice.md",
+        "research/decisions/DF-SDE-2026-0023--advise-construction-route-by-structure-ratio.md",
+        "research/decisions/DF-SDE-2026-0024--type-refusal-codes-and-branching-transitions.md",
+        "research/decisions/DF-SDE-2026-0025--link-decisions-to-the-conflicts-they-settle.md",
+        "research/decisions/DF-SDE-2026-0026--bind-evidence-freshness-per-policy.md",
+        "research/decisions/DF-SDE-2026-0031--separate-requester-identity-from-capability-and-evidence.md",
+        "research/evidence/.gitkeep",
+        "research/experiments/.gitkeep",
+        "research/hypotheses/.gitkeep",
+        "research/journals/.gitkeep",
+        "research/packages/.gitkeep",
+        "research/requirements/RQ-SDE-2026-0001--visual-intent-decisions.md",
+        "research/requirements/RQ-SDE-2026-0002--versioned-constructibility-contracts.md",
+        "research/requirements/RQ-SDE-2026-0003--design-by-construction.md",
+        "research/theories/.gitkeep",
+        "ros",
+        "ros.cmd",
+        "ros.json",
+        "ros.ps1",
+        "schemas/artifact-metadata.schema.json",
+        "schemas/ecir-approval-v1.schema.json",
+        "schemas/ecir-v1.schema.json",
+        "schemas/evidence.schema.json",
+        "schemas/execution-telemetry.schema.json",
+        "schemas/experiment.schema.json",
+        "schemas/hypothesis.schema.json",
+        "schemas/journal.schema.json",
+        "schemas/mission.schema.json",
+        "schemas/ordo-boundary-amplification.v1.schema.json",
+        "schemas/ordo-construction-plan.v1.schema.json",
+        "schemas/ordo-construction-plan.vocabulary-2.schema.json",
+        "schemas/ordo-construction-plan.vocabulary-3.schema.json",
+        "schemas/ordo-construction-plan.vocabulary-4.schema.json",
+        "schemas/ordo-execution-contract.v1.schema.json",
+        "schemas/ordo-execution.v1.schema.json",
+        "schemas/praxis-completion-readiness.schema.json",
+        "schemas/praxis-group-analysis.schema.json",
+        "schemas/praxis-group-verification.schema.json",
+        "schemas/praxis-remote-request.schema.json",
+        "schemas/praxis-remote-response.schema.json",
+        "schemas/rep.schema.json",
+        "schemas/ros-effect-observation.schema.json",
+        "schemas/ros-effective-current.schema.json",
+        "schemas/ros-handoff-authority.schema.json",
+        "schemas/ros-resolution-assessment.schema.json",
+        "schemas/ros-search-observation.schema.json",
+        "schemas/theory.schema.json",
+        "schemas/work-adapter-request.schema.json",
+        "schemas/work-adapter-result.schema.json",
+        "schemas/work-protocol.schema.json",
+        "scripts/install-native.sh",
+        "scripts/ordo-events-acceptance.sh",
+        "scripts/ordo-release-bump.sh",
+        "site/README.md",
+        "site/assets/css/ordo.css",
+        "src/Ordo.Construction/Artifacts.fs",
+        "src/Ordo.Construction/Construction.fs",
+        "src/Ordo.Construction/Emit.fs",
+        "src/Ordo.Construction/Naming.fs",
+        "src/Ordo.Construction/Ordo.Construction.fsproj",
+        "src/Ordo.Core/Authorization.fs",
+        "src/Ordo.Core/BoundaryAmplification.fs",
+        "src/Ordo.Core/BoundaryAmplificationWire.fs",
+        "src/Ordo.Core/Capability.fs",
+        "src/Ordo.Core/ConstructibilityContract.fs",
+        "src/Ordo.Core/ConstructionClassification.fs",
+        "src/Ordo.Core/ConstructionCoverage.fs",
+        "src/Ordo.Core/ConstructionDecisions.fs",
+        "src/Ordo.Core/ConstructionDefaultPlan.fs",
+        "src/Ordo.Core/ConstructionIr.fs",
+        "src/Ordo.Core/ConstructionIrWire.fs",
+        "src/Ordo.Core/ConstructionLayout.fs",
+        "src/Ordo.Core/ConstructionLedger.fs",
+        "src/Ordo.Core/ConstructionLedgerWire.fs",
+        "src/Ordo.Core/ConstructionPlan.fs",
+        "src/Ordo.Core/ConstructionPlanConsensus.fs",
+        "src/Ordo.Core/ConstructionPlanWire.fs",
+        "src/Ordo.Core/DecisionEvents.fs",
+        "src/Ordo.Core/Evaluator.fs",
+        "src/Ordo.Core/Execution.fs",
+        "src/Ordo.Core/ExecutionContract.fs",
+        "src/Ordo.Core/ExecutionRole.fs",
+        "src/Ordo.Core/ExecutionWire.fs",
+        "src/Ordo.Core/Identifiers.fs",
+        "src/Ordo.Core/Json.fs",
+        "src/Ordo.Core/MutationBoundary.fs",
+        "src/Ordo.Core/Ordo.Core.fsproj",
+        "src/Ordo.Core/PatternRecognition.fs",
+        "src/Ordo.Core/PatternRecognitionWire.fs",
+        "src/Ordo.Core/PatternRegistry.fs",
+        "src/Ordo.Core/Provenance.fs",
+        "src/Ordo.Core/Receipt.fs",
+        "src/Ordo.Core/StrictJson.fs",
+        "src/Ordo.Core/VerificationPlanWire.fs",
+        "src/Ordo.Core/VerificationSchedule.fs",
+        "src/Ordo.Core/VerificationScheduleWire.fs",
+        "src/Ordo.Site/Diagrams.fs",
+        "src/Sde.Cli/Args.fs",
+        "src/Sde.Cli/Boundary.fs",
+        "src/Sde.Cli/DecisionLog.fs",
+        "src/Sde.Cli/Ecir.fs",
+        "src/Sde.Cli/Events.fs",
+        "src/Sde.Cli/Help.fs",
+        "src/Sde.Cli/Program.fs",
+        "src/Sde.Cli/Render.fs",
+        "src/Sde.Cli/Sde.Cli.fsproj",
+        "src/Sde.Cli/Verification.fs",
+        "src/Sde.Core/Execution.fs",
+        "src/Sde.Core/Inspection.fs",
+        "src/Sde.Core/Json.fs",
+        "src/Sde.Core/Lifecycle.fs",
+        "src/Sde.Core/Output.fs",
+        "src/Sde.Core/Ownership.fs",
+        "src/Sde.Core/Planning.fs",
+        "src/Sde.Core/Sde.Core.fsproj",
+        "src/Sde.Core/ToolchainPin.fs",
+        "telemetry/metrics.json",
+        "templates/missions/MISSION-TEMPLATE.md",
+        "templates/research/EVIDENCE-TEMPLATE.md",
+        "templates/research/EXPERIMENT-TEMPLATE.md",
+        "templates/research/HYPOTHESIS-TEMPLATE.md",
+        "templates/research/JOURNAL-TEMPLATE.md",
+        "templates/research/REP-TEMPLATE.md",
+        "templates/research/THEORY-TEMPLATE.md",
+        "tests/Ordo.Construction.Tests/ClassifiedConstructionTests.fs",
+        "tests/Ordo.Construction.Tests/CodedBranchingConstructionTests.fs",
+        "tests/Ordo.Construction.Tests/CompileNegativeTests.fs",
+        "tests/Ordo.Construction.Tests/DecisionEventsTests.fs",
+        "tests/Ordo.Construction.Tests/DefaultPlanConstructionTests.fs",
+        "tests/Ordo.Construction.Tests/DoorBehaviorTests.fs",
+        "tests/Ordo.Construction.Tests/EffectFailureTests.fs",
+        "tests/Ordo.Construction.Tests/EngineTests.fs",
+        "tests/Ordo.Construction.Tests/Fixtures.fs",
+        "tests/Ordo.Construction.Tests/Golden/door-synthetic/generated/Door/Door.Model.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/door-synthetic/generated/Door/Door.Orchestration.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/door-synthetic/generated/Door/Door.Transition.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/door-synthetic/generated/Door/construction-manifest.json",
+        "tests/Ordo.Construction.Tests/Golden/gate-synthetic-v4/generated/Gate/Gate.Model.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/gate-synthetic-v4/generated/Gate/Gate.Transition.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/gate-synthetic-v4/generated/Gate/construction-manifest.json",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-proceed/generated/TimerProceed/TimerProceed.Model.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-proceed/generated/TimerProceed/TimerProceed.Orchestration.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-proceed/generated/TimerProceed/TimerProceed.Transition.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-proceed/generated/TimerProceed/construction-manifest.json",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-remain/generated/TimerRemain/TimerRemain.Model.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-remain/generated/TimerRemain/TimerRemain.Orchestration.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-remain/generated/TimerRemain/TimerRemain.Transition.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-remain/generated/TimerRemain/construction-manifest.json",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-unresolved/generated/TimerUnresolved/TimerUnresolved.Model.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-unresolved/generated/TimerUnresolved/TimerUnresolved.Orchestration.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-unresolved/generated/TimerUnresolved/TimerUnresolved.Transition.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v2-unresolved/generated/TimerUnresolved/construction-manifest.json",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v3-open/generated/TimerOpen/TimerOpen.Model.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v3-open/generated/TimerOpen/TimerOpen.Orchestration.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v3-open/generated/TimerOpen/TimerOpen.Transition.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer-v3-open/generated/TimerOpen/construction-manifest.json",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer/generated/Timer/Timer.Model.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer/generated/Timer/Timer.Orchestration.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer/generated/Timer/Timer.Transition.g.fs",
+        "tests/Ordo.Construction.Tests/Golden/time-entry-timer/generated/Timer/construction-manifest.json",
+        "tests/Ordo.Construction.Tests/GoldenTests.fs",
+        "tests/Ordo.Construction.Tests/Ordo.Construction.Tests.fsproj",
+        "tests/Ordo.Construction.Tests/PatternRecognitionTests.fs",
+        "tests/Ordo.Construction.Tests/TimerSmokeTests.fs",
+        "tests/Ordo.Tests/ArchitectureTests.fs",
+        "tests/Ordo.Tests/BoundaryAmplificationTests.fs",
+        "tests/Ordo.Tests/ConstructibilityAdmissionTests.fs",
+        "tests/Ordo.Tests/ConstructionClassificationTests.fs",
+        "tests/Ordo.Tests/ConstructionConflictResolutionTests.fs",
+        "tests/Ordo.Tests/ConstructionCoverageTests.fs",
+        "tests/Ordo.Tests/ConstructionDecisionsV3Tests.fs",
+        "tests/Ordo.Tests/ConstructionDefaultPlanTests.fs",
+        "tests/Ordo.Tests/ConstructionIrFixtureTests.fs",
+        "tests/Ordo.Tests/ConstructionIrTests.fs",
+        "tests/Ordo.Tests/ConstructionIrWireTests.fs",
+        "tests/Ordo.Tests/ConstructionLedgerTests.fs",
+        "tests/Ordo.Tests/ConstructionPlanAdversarialTests.fs",
+        "tests/Ordo.Tests/ConstructionPlanConsensusTests.fs",
+        "tests/Ordo.Tests/ConstructionPlanTests.fs",
+        "tests/Ordo.Tests/ConstructionVocabulary4Tests.fs",
+        "tests/Ordo.Tests/ExecutionContractTests.fs",
+        "tests/Ordo.Tests/ExecutionGovernanceTests.fs",
+        "tests/Ordo.Tests/FsiProbe.fs",
+        "tests/Ordo.Tests/Ordo.Tests.fsproj",
+        "tests/Ordo.Tests/ProvenanceTests.fs",
+        "tests/Ordo.Tests/VerificationScheduleTests.fs",
+        "tests/Sde.Core.Tests/BoundaryCommandTests.fs",
+        "tests/Sde.Core.Tests/DecisionEventCommandTests.fs",
+        "tests/Sde.Core.Tests/EcirScaffoldTests.fs",
+        "tests/Sde.Core.Tests/LifecycleTests.fs",
+        "tests/Sde.Core.Tests/Sde.Core.Tests.fsproj",
+        "tests/Sde.Core.Tests/ToolchainPinTests.fs",
+        "tests/Sde.Core.Tests/VerificationCommandTests.fs",
+        "tests/Sde.Core.Tests/VerifyGateTests.fs",
+        "tests/fixtures/boundary-amplification/approved-cross-cutting/changed.txt",
+        "tests/fixtures/boundary-amplification/approved-cross-cutting/expectation.json",
+        "tests/fixtures/boundary-amplification/praxis-boundaries.json",
+        "tests/fixtures/boundary-amplification/praxis-usage-pacing/changed.json",
+        "tests/fixtures/boundary-amplification/praxis-usage-pacing/expectation.json",
+        "tests/fixtures/construction/coverage-calibration/README.md",
+        "tests/fixtures/construction/coverage-calibration/chrona/blueprint.json",
+        "tests/fixtures/construction/coverage-calibration/chrona/construction-decisions.json",
+        "tests/fixtures/construction/coverage-calibration/chrona/source-manifest.json",
+        "tests/fixtures/construction/coverage-calibration/expanded/blueprint.json",
+        "tests/fixtures/construction/coverage-calibration/expanded/construction-decisions.json",
+        "tests/fixtures/construction/coverage-calibration/expanded/source-manifest.json",
+        "tests/fixtures/construction/coverage-calibration/summa/blueprint.json",
+        "tests/fixtures/construction/coverage-calibration/summa/construction-decisions.json",
+        "tests/fixtures/construction/coverage-calibration/summa/source-manifest.json",
+        "tests/fixtures/construction/door-synthetic/blueprint.json",
+        "tests/fixtures/construction/door-synthetic/plan.json",
+        "tests/fixtures/construction/door-synthetic/source-manifest.json",
+        "tests/fixtures/construction/door-synthetic/sources/door-key.txt",
+        "tests/fixtures/construction/door-synthetic/sources/door-states.txt",
+        "tests/fixtures/construction/door-synthetic/sources/door-unlock-audit.txt",
+        "tests/fixtures/construction/gate-synthetic/README.md",
+        "tests/fixtures/construction/gate-synthetic/blueprint.json",
+        "tests/fixtures/construction/gate-synthetic/construction-decisions-v3.json",
+        "tests/fixtures/construction/gate-synthetic/plan.v4.json",
+        "tests/fixtures/construction/gate-synthetic/source-manifest.json",
+        "tests/fixtures/construction/gate-synthetic/sources/gate-codes.txt",
+        "tests/fixtures/construction/gate-synthetic/sources/gate-path.txt",
+        "tests/fixtures/construction/gate-synthetic/sources/gate-raise.txt",
+        "tests/fixtures/construction/gate-synthetic/sources/gate-states.txt",
+        "tests/fixtures/construction/time-entry-timer-pilot-01/B1.plan.json",
+        "tests/fixtures/construction/time-entry-timer-pilot-01/B2.plan.json",
+        "tests/fixtures/construction/time-entry-timer-pilot-01/B3.plan.json",
+        "tests/fixtures/construction/time-entry-timer-pilot-01/README.md",
+        "tests/fixtures/construction/time-entry-timer/README.md",
+        "tests/fixtures/construction/time-entry-timer/blueprint.json",
+        "tests/fixtures/construction/time-entry-timer/blueprint.v2-proceed.json",
+        "tests/fixtures/construction/time-entry-timer/blueprint.v2-remain.json",
+        "tests/fixtures/construction/time-entry-timer/construction-decisions-v2.json",
+        "tests/fixtures/construction/time-entry-timer/construction-decisions.json",
+        "tests/fixtures/construction/time-entry-timer/plan.json",
+        "tests/fixtures/construction/time-entry-timer/plan.v2-proceed.json",
+        "tests/fixtures/construction/time-entry-timer/plan.v2-remain.json",
+        "tests/fixtures/construction/time-entry-timer/plan.v2-unresolved.json",
+        "tests/fixtures/construction/time-entry-timer/plan.v3-open.json",
+        "tests/fixtures/construction/time-entry-timer/source-manifest.json",
+        "tests/fixtures/construction/time-entry-timer/sources/timer-command-rejection.txt",
+        "tests/fixtures/construction/time-entry-timer/sources/timer-paused-time-excluded.txt",
+        "tests/fixtures/construction/time-entry-timer/sources/timer-session-scoped.txt",
+        "tests/fixtures/construction/time-entry-timer/sources/timer-single-active.txt",
+        "tests/fixtures/construction/time-entry-timer/sources/timer-stop-completion.txt",
+        "tests/fixtures/construction/time-entry-timer/sources/timer-transitions.txt",
+        "tests/fixtures/construction/time-entry-timer/sources/timer-under-thirty-seconds.txt",
+        "tests/fixtures/verification-plan/plan.json",
+        "tests/installer/test-install-native.sh",
+        "tests/ui-conformance/evidence-reporter.mjs",
+        "tests/ui-conformance/evidence.mjs",
+        "tests/ui-conformance/forma-conformance/evaluate.mjs",
+        "tests/ui-conformance/forma-conformance/index.mjs",
+        "tests/ui-conformance/package-lock.json",
+        "tests/ui-conformance/package.json",
+        "tests/ui-conformance/playwright.config.mjs",
+        "tests/ui-conformance/serve.mjs",
+        "tests/ui-conformance/site.spec.mjs",
+        "tests/ui-conformance/surfaces.mjs",
+        "tests/ui-conformance/ui-conformance.schema.json",
+        "tests/ui-conformance/validate-evidence.mjs"
+      ]
+    },
+    "end": null,
+    "changeSummary": null
+  },
+  "scope": {
+    "initial": {},
+    "actual": {}
+  },
+  "qualitySignals": [],
+  "links": {
+    "workItemId": "GH-36",
+    "parentWorkItemId": null,
+    "requirements": [],
+    "acceptanceCriteria": [],
+    "commits": [
+      "f289de9e0b4eec84cde9187fdbc991313d973b1b"
+    ],
+    "pullRequests": [],
+    "experiments": [],
+    "researchQuestions": [],
+    "decisions": [],
+    "defects": [],
+    "dependencies": [],
+    "evidence": []
+  }
+}

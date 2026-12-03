@@ -205,7 +205,7 @@ The SDE package version and executable Ordo wire versions remain independent. SD
 
 ## FEAT-ECHELON-PROVENANCE — requester identity and provenance
 
-Authority: `DF-SDE-2026-0016`; requirements `ORDO-PROV-01`..`08` in
+Authority: `DF-SDE-2026-0031`; requirements `ORDO-PROV-01`..`08` in
 `docs/architecture/ordo-requester-provenance.md`, which cite Praxis
 `RQ-ROS-2026-A015`/`A016`/`A017`/`A018`/`A019` and `DF-ROS-2026-A037`.
 Requirements version 1.1.0 (work item `FEAT-ECHELON-PROVENANCE-R12`) adopts

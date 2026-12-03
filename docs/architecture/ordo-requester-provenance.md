@@ -6,7 +6,7 @@ version: 1.1.0
 created: 2026-09-26
 updated: 2026-09-26
 related_documents:
-  - research/decisions/DF-SDE-2026-0016--separate-requester-identity-from-capability-and-evidence.md
+  - research/decisions/DF-SDE-2026-0031--separate-requester-identity-from-capability-and-evidence.md
   - research/decisions/DF-SDE-2026-0011--clarify-ordo-capability-as-semantic-authority-not-authentication.md
   - docs/architecture/executable-ordo.md
   - docs/architecture/executable-ordo-traceability.md
@@ -16,7 +16,7 @@ tags: [architecture, ordo, provenance, identity, echelon]
 # Executable Ordo requester identity and provenance
 
 Work items: `FEAT-ECHELON-PROVENANCE` (1.0.0), `FEAT-ECHELON-PROVENANCE-R12`
-(1.1.0). Decision: `DF-SDE-2026-0016`.
+(1.1.0). Decision: `DF-SDE-2026-0031`.
 
 ## Authority
 

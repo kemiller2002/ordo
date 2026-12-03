@@ -1,5 +1,5 @@
 /// Requester identity and provenance, kept apart from capability and
-/// evidence (ORDO-PROV-01..08 / DF-SDE-2026-0016), at Praxis contract
+/// evidence (ORDO-PROV-01..08 / DF-SDE-2026-0031), at Praxis contract
 /// revision 1.2.
 ///
 /// Three kinds of test live here:

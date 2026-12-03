@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "state-directed-engineering",
-  "nextSeq": 39,
+  "nextSeq": 57,
   "items": [
     {
       "id": "WI-0001",
@@ -12,10 +12,10 @@
         "inventory"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:12:54.658Z",
-      "updatedAt": "2026-09-02T06:13:06.568Z",
+      "updatedAt": "2026-09-02T06:34:32.192Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -30,10 +30,10 @@
         "experiment-1"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.042Z",
-      "updatedAt": "2026-09-02T06:13:55.236Z",
+      "updatedAt": "2026-09-02T06:34:32.265Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -48,10 +48,10 @@
         "experiment-2"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.111Z",
-      "updatedAt": "2026-09-02T06:13:55.364Z",
+      "updatedAt": "2026-09-02T06:34:32.340Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -66,10 +66,10 @@
         "experiment-3"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.179Z",
-      "updatedAt": "2026-09-02T06:13:55.494Z",
+      "updatedAt": "2026-09-02T06:34:32.410Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -84,10 +84,10 @@
         "four-tier"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.244Z",
-      "updatedAt": "2026-09-02T06:13:55.617Z",
+      "updatedAt": "2026-09-02T06:34:32.477Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -102,10 +102,10 @@
         "boundary"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.318Z",
-      "updatedAt": "2026-09-02T06:13:55.747Z",
+      "updatedAt": "2026-09-02T06:34:32.548Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -119,10 +119,10 @@
         "registry"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.387Z",
-      "updatedAt": "2026-09-02T06:13:55.873Z",
+      "updatedAt": "2026-09-02T06:34:32.616Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -136,10 +136,10 @@
         "traceability"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.451Z",
-      "updatedAt": "2026-09-02T06:13:55.998Z",
+      "updatedAt": "2026-09-02T06:34:32.685Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -153,10 +153,10 @@
         "glossary"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.525Z",
-      "updatedAt": "2026-09-02T06:13:56.124Z",
+      "updatedAt": "2026-09-02T06:34:32.752Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -170,10 +170,10 @@
         "construction-method"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.595Z",
-      "updatedAt": "2026-09-02T06:13:56.249Z",
+      "updatedAt": "2026-09-02T06:34:32.819Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -187,10 +187,10 @@
         "change-classification"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.660Z",
-      "updatedAt": "2026-09-02T06:13:56.373Z",
+      "updatedAt": "2026-09-02T06:34:32.891Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -204,10 +204,10 @@
         "verification"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.724Z",
-      "updatedAt": "2026-09-02T06:13:56.515Z",
+      "updatedAt": "2026-09-02T06:34:32.961Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -221,10 +221,10 @@
         "agent-rules"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.791Z",
-      "updatedAt": "2026-09-02T06:13:56.661Z",
+      "updatedAt": "2026-09-02T06:34:33.029Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -238,10 +238,10 @@
         "metrics"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.854Z",
-      "updatedAt": "2026-09-02T06:13:56.819Z",
+      "updatedAt": "2026-09-02T06:34:33.106Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -255,10 +255,10 @@
         "method"
       ],
       "priority": "low",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.922Z",
-      "updatedAt": "2026-09-02T06:13:56.943Z",
+      "updatedAt": "2026-09-02T06:34:33.188Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -272,10 +272,10 @@
         "chronology"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:44.989Z",
-      "updatedAt": "2026-09-02T06:13:57.075Z",
+      "updatedAt": "2026-09-02T06:34:33.264Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -289,10 +289,10 @@
         "audit"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:45.051Z",
-      "updatedAt": "2026-09-02T06:13:57.206Z",
+      "updatedAt": "2026-09-02T06:34:41.374Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -307,10 +307,10 @@
         "future"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:13:45.117Z",
-      "updatedAt": "2026-09-02T06:13:57.329Z",
+      "updatedAt": "2026-09-02T06:34:33.341Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -342,10 +342,10 @@
         "ci-fix"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T06:40:43.246Z",
-      "updatedAt": "2026-09-02T06:40:51.293Z",
+      "updatedAt": "2026-09-02T06:40:51.504Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -360,10 +360,10 @@
         "packaging"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T07:08:02.446Z",
-      "updatedAt": "2026-09-02T07:08:19.291Z",
+      "updatedAt": "2026-09-02T07:08:19.424Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -377,10 +377,10 @@
         "distribution"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T11:37:50.353Z",
-      "updatedAt": "2026-09-02T11:37:50.446Z",
+      "updatedAt": "2026-09-02T11:40:24.621Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -395,10 +395,10 @@
         "release"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T16:11:53.090Z",
-      "updatedAt": "2026-09-02T16:11:53.154Z",
+      "updatedAt": "2026-09-02T16:12:00.358Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -412,10 +412,10 @@
         "release"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T19:49:53.548Z",
-      "updatedAt": "2026-09-02T19:50:27.854Z",
+      "updatedAt": "2026-09-02T19:50:38.038Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -430,10 +430,10 @@
         "ci"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-02T20:09:18.271Z",
-      "updatedAt": "2026-09-02T20:09:22.081Z",
+      "updatedAt": "2026-09-02T20:09:41.692Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -449,10 +449,10 @@
         "verification"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-05T18:45:39.161Z",
-      "updatedAt": "2026-09-05T18:45:43.122Z",
+      "updatedAt": "2026-09-05T20:43:29.580Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -486,10 +486,10 @@
         "telemetry"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-06T02:17:18.647Z",
-      "updatedAt": "2026-09-06T02:17:25.867Z",
+      "updatedAt": "2026-09-07T08:51:20.270Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -505,10 +505,10 @@
         "packaging"
       ],
       "priority": "high",
-      "status": "captured",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-15T16:15:38.327Z",
-      "updatedAt": "2026-09-15T16:15:38.327Z",
+      "updatedAt": "2026-09-15T16:25:53.390Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -522,10 +522,10 @@
         "ci-fix"
       ],
       "priority": "high",
-      "status": "captured",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-15T16:40:46.777Z",
-      "updatedAt": "2026-09-15T16:40:46.777Z",
+      "updatedAt": "2026-09-15T16:40:52.865Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -539,10 +539,10 @@
         "release"
       ],
       "priority": "high",
-      "status": "captured",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-16T13:18:07.030Z",
-      "updatedAt": "2026-09-16T13:18:07.030Z",
+      "updatedAt": "2026-09-16T13:23:29.443Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -553,10 +553,10 @@
       "description": null,
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-16T16:22:45.416Z",
-      "updatedAt": "2026-09-16T16:22:59.785Z",
+      "updatedAt": "2026-09-16T17:02:40.390Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -567,10 +567,10 @@
       "description": null,
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-16T17:33:22.360Z",
-      "updatedAt": "2026-09-16T17:33:27.136Z",
+      "updatedAt": "2026-09-16T17:33:27.257Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -581,10 +581,10 @@
       "description": null,
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-16T23:22:09.619Z",
-      "updatedAt": "2026-09-16T23:22:09.684Z",
+      "updatedAt": "2026-09-16T23:22:09.805Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -613,10 +613,10 @@
         "research"
       ],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-17T06:52:24.280Z",
-      "updatedAt": "2026-09-17T06:52:24.448Z",
+      "updatedAt": "2026-09-17T06:52:28.523Z",
       "createdBy": "unknown",
       "source": "manual",
       "sourceReference": null
@@ -646,11 +646,832 @@
         "executable-intelligence"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-09-18T17:15:43.758Z",
-      "updatedAt": "2026-09-18T17:15:47.302Z",
+      "updatedAt": "2026-09-18T17:45:06.079Z",
       "createdBy": "unknown",
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0039",
+      "title": "Govern ordo with Praxis 3.7.1 (ROS -> Praxis rename)",
+      "description": null,
+      "tags": [
+        "praxis",
+        "toolchain"
+      ],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T12:19:54.081Z",
+      "updatedAt": "2026-10-06T12:21:53.000Z",
+      "createdBy": "anthropic/claude-code",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "claude-opus-5-5",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0040",
+      "title": "ordo init/upgrade own the ordo pin in .echelon/toolchain.json; release bump moves Ordo's own pin",
+      "description": null,
+      "tags": [
+        "ordo",
+        "toolchain"
+      ],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T12:22:36.077Z",
+      "updatedAt": "2026-10-06T12:46:28.000Z",
+      "createdBy": "anthropic/claude-code",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "claude-opus-5-5",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "RELEASE-1-4-1",
+      "title": "Release Ordo 1.4.1",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.4.0 to 1.4.1 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T12:53:33.118Z",
+      "updatedAt": "2026-10-06T12:53:35.301Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "RELEASE-1-4-2",
+      "title": "Release Ordo 1.4.2",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.4.1 to 1.4.2 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T14:50:06.695Z",
+      "updatedAt": "2026-10-06T14:50:09.353Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0042",
+      "title": "Move ordo to Praxis 3.7.2; attempt Conditor adoption",
+      "description": null,
+      "tags": [
+        "praxis",
+        "toolchain",
+        "conditor"
+      ],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T16:37:20.911Z",
+      "updatedAt": "2026-10-06T16:40:13.000Z",
+      "createdBy": "anthropic/claude-code",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0043",
+      "title": "ORDO-CORE-PACKAGE: publish Ordo.Core as an immutable package and add the ordo.execution-contract/1 reader so hosts consume Ordo semantics",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T20:55:16.457Z",
+      "updatedAt": "2026-10-06T20:55:51.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "RELEASE-1-5-0",
+      "title": "Release Ordo 1.5.0",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.4.2 to 1.5.0 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T21:25:32.226Z",
+      "updatedAt": "2026-10-06T21:25:34.872Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "RELEASE-1-6-0",
+      "title": "Release Ordo 1.6.0",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.5.0 to 1.6.0 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-12T16:55:26.591Z",
+      "updatedAt": "2026-10-12T16:55:29.182Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "CONSTRUCT-VOCAB-2",
+      "title": "Construction vocabulary 2: mandatory effect-failure disposition",
+      "description": "Add ordo.construction-vocabulary/2: every transitionEffect port declares onFailure (remain | proceed | unresolved); unresolved links a declareUnresolved by effect; the generated orchestration applies the disposition and exposes post-command state. Evidence: construction-by-design time-entry-timer-01 finding F2 (research-documents PR #7).",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-12T18:47:05.876Z",
+      "updatedAt": "2026-10-12T19:07:25.529Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "CONSTRUCT-VOCAB-2-DECISION",
+      "title": "Vocabulary 2: a decided effect-failure disposition must cite a required decision",
+      "description": "Follow-up to CONSTRUCT-VOCAB-2 (complete; no reopen action). A remain or proceed onFailure must cite in its trace a decision node the prepared cohort requires (EffectDispositionWithoutDecision), as bindCapability does; otherwise only unresolved is legal. PR #71.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-12T19:09:38.051Z",
+      "updatedAt": "2026-10-12T19:15:17.513Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0044",
+      "title": "Deterministic construction-plan consensus over N independent drafts (research-documents#6, #7)",
+      "description": null,
+      "tags": [
+        "construction,consensus"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-12T21:29:00.651Z",
+      "updatedAt": "2026-10-12T21:48:19.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0045",
+      "title": "Pattern registry and deterministic recognition with early delegation (ORDO-PATTERN-001)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "ready",
+      "attachments": [],
+      "createdAt": "2026-10-13T20:15:28.028Z",
+      "updatedAt": "2026-10-13T20:15:40Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0046",
+      "title": "x",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "abandoned",
+      "attachments": [],
+      "createdAt": "2026-10-13T20:15:30.790Z",
+      "updatedAt": "2026-10-13T20:15:34Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null,
+      "abandonedReason": "created by mistake while probing CLI help"
+    },
+    {
+      "id": "RELEASE-1-10-0",
+      "title": "Release Ordo 1.10.0",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.9.0 to 1.10.0 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-13T21:53:51.597Z",
+      "updatedAt": "2026-10-13T21:53:54.184Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "RELEASE-1-15-0",
+      "title": "Release Ordo 1.15.0",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.14.0 to 1.15.0 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-14T01:03:22.703Z",
+      "updatedAt": "2026-10-14T01:03:25.295Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "GH-93",
+      "title": "Make recognition compatible with all supported decision-record versions",
+      "description": "Complete and verify Ordo PR #93, including explicit regression coverage for strict cohort and duplicate-record refusal.",
+      "tags": [
+        "construction",
+        "recognition"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-14T15:12:51.000Z",
+      "updatedAt": "2026-10-14T21:02:35.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "github",
+      "sourceReference": "https://github.com/kemiller2002/ordo/pull/93"
+    },
+    {
+      "id": "RELEASE-1-16-1",
+      "title": "Release Ordo 1.16.1",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.16.0 to 1.16.1 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-15T12:35:25.590Z",
+      "updatedAt": "2026-10-15T12:35:28.980Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "INGEST-REQS-20261018",
+      "title": "Ingest outstanding Praxis requirement sources",
+      "description": "Claim and derive canonical requirements from Ordo visual, reliability, and Design by Construction sources; preserve provenance and keep implementation work separate.",
+      "tags": [
+        "requirements",
+        "ingestion"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-18T12:48:41.469Z",
+      "updatedAt": "2026-10-18T12:59:02.094Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "2026-10-18 ingestion request"
+    },
+    {
+      "id": "ORDO-REL-001",
+      "title": "Implement versioned constructibility contracts",
+      "description": "Implement RQ-ORDO-REL-001 with deterministic fixtures and consumer compatibility tests.",
+      "tags": [
+        "requirements",
+        "implementation"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-18T12:53:20.121Z",
+      "updatedAt": "2026-10-18T18:31:43.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "Praxis inbox",
+      "sourceReference": "INPUT-8a37a8766a122b40"
+    },
+    {
+      "id": "ORDO-DBC-001",
+      "title": "Preserve Design by Construction contracts in Ordo",
+      "description": "Implement RQ-ORDO-DBC-001 after the shared layout taxonomy and compatibility rules are agreed.",
+      "tags": [
+        "requirements",
+        "implementation"
+      ],
+      "priority": "high",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-10-18T12:53:20.422Z",
+      "updatedAt": "2026-10-18T12:53:20.422Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "Praxis inbox",
+      "sourceReference": "INPUT-a385c22ff220f848"
+    },
+    {
+      "id": "PRAXIS-EXECUTIONS-COMPAT-20261018",
+      "title": "Exclude Praxis-managed execution state from attribution",
+      "description": "Add .ros/executions/** to the existing managed-state ignore list so the pinned validator does not classify Praxis execution envelopes as product changes.",
+      "tags": [
+        "governance",
+        "compatibility"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-18T13:01:40.650Z",
+      "updatedAt": "2026-10-18T13:03:46.707Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "CI validation",
+      "sourceReference": "percepta/actions/runs/39129621742"
+    },
+    {
+      "id": "ORDO-REL-002",
+      "title": "Close REL-ORDO-001 consumer gaps: manifest-free admission, stale-reference detection, consumer oracle",
+      "description": null,
+      "tags": [
+        "requirements",
+        "implementation"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-19T14:13:02.000Z",
+      "updatedAt": "2026-10-19T14:13:04.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "Praxis inbox",
+      "sourceReference": "INPUT-8a37a8766a122b40"
+    },
+    {
+      "id": "ORDO-REL-003",
+      "title": "Refuse unresolved conflicts and add requirement-scoped readiness to constructibility contracts (REL-GATE-002)",
+      "description": "REL-GATE-002: admitContract admitted a modeled requirement linking an unresolved conflict (contradictory decisions), and there was no manifest-free readiness check for the requirements a consumer completes. Add ORDO.CONTRACT.UNRESOLVED_CONFLICT to admission, ConstructibilityContract.assessReadiness (BLOCKED_REQUIREMENT, UNRESOLVED_CONFLICT, MISSING_DECISION_AUTHORIZATION...), sde ecir check --requirement/--authorized-decision, and extend the consumer oracle corpus.",
+      "tags": [
+        "reliability",
+        "rel-gate-002"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-19T22:02:41Z",
+      "updatedAt": "2026-10-19T23:02:26Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "REL-GATE-002",
+      "sourceReference": null
+    },
+    {
+      "id": "RELEASE-1-17-0",
+      "title": "Release Ordo 1.17.0",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.16.1 to 1.17.0 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-20T01:03:00.699Z",
+      "updatedAt": "2026-10-20T01:03:03.914Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "RELEASE-1-18-0",
+      "title": "Release Ordo 1.18.0",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.17.0 to 1.18.0 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-27T18:01:17.500Z",
+      "updatedAt": "2026-10-27T18:01:20.365Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0047",
+      "title": "EII-G: policy-aware freshness bindings for the verification schedule",
+      "description": "Workstream G (Incremental verification), Ordo half. Source: .praxis/inbox/documents/2026-10-28-EII-G-policy-aware-freshness.md. Owner approval 2026-10-28.",
+      "tags": [
+        "verification",
+        "freshness",
+        "eii"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-28T00:56:40.000Z",
+      "updatedAt": "2026-10-28T01:11:19.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "inbox",
+      "sourceReference": ".praxis/inbox/documents/2026-10-28-EII-G-policy-aware-freshness.md"
+    },
+    {
+      "id": "RELEASE-1-19-0",
+      "title": "Release Ordo 1.19.0",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.18.0 to 1.19.0 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-28T12:35:46.703Z",
+      "updatedAt": "2026-10-28T12:35:49.811Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0048",
+      "title": "Ordo decision events: append-only JSONL observability for pattern evaluation, selection, execution and verification",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-02T11:36:11.123Z",
+      "updatedAt": "2026-11-02T12:05:23.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "RELEASE-1-20-0",
+      "title": "Release Ordo 1.20.0",
+      "description": "Bump distribution/package.json and the self-hosting .echelon/toolchain.json ordo pin from 1.19.0 to 1.20.0 so native-release.yml releases it.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-02T13:49:19.040Z",
+      "updatedAt": "2026-11-02T13:49:22.281Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0049",
+      "title": "Mark Ordo decision events as released in 1.20.0",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-02T13:55:37.259Z",
+      "updatedAt": "2026-11-02T13:56:00.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0050",
+      "title": "Move Ordo's own Praxis toolchain 3.7.2 -> 3.25.0 (echelon-current 1.42.0)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-25T18:14:29.845Z",
+      "updatedAt": "2026-11-25T18:35:06.119Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0051",
+      "title": "Upgrade to echelon-current 1.43.0 (Praxis 3.25.0 -> 3.26.0)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-26T00:30:46.242Z",
+      "updatedAt": "2026-11-26T00:35:37.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0052",
+      "title": "CI: pin Linux build/browser jobs to ubuntu-24.04; ubuntu-latest moved to 26.04, where Playwright 1.56.1 has no Chromium and the newer F# compiler rejects Sde.Core/Paths.fs (FS3262)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-30T12:16:52.930Z",
+      "updatedAt": "2026-11-30T12:17:23Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0053",
+      "title": "CI: pin the .NET SDK to 10.0 via global.json; SDK 11 on runners breaks the F# build",
+      "description": "GitHub runner images now ship .NET SDK 11.0.100 and Ordo had no global.json, so dotnet selected SDK 11 and its F# compiler rejects src/Sde.Core (FS3262 nullness). Pin SDK 10.0.x (latestFeature, no major roll-forward) and make every setup-dotnet step install it. WI-0052 is skipped because it is taken on the open PR #89 branch.",
+      "tags": [
+        "ci,dotnet"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-30T12:28:12Z",
+      "updatedAt": "2026-11-30T13:23:50Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0054",
+      "title": "Migrate F# code to .NET SDK 11 nullness analysis (FS3262) and lift the SDK 10 pin (GH-115)",
+      "description": "Follow-up to WI-0053. SDK 11's F# compiler reports FS3262 in src/Sde.Core/Paths.fs and src/Sde.Cli/Boundary.fs, among others. Fix at source without suppressing nullness, then move global.json to SDK 11 with latestFeature.",
+      "tags": [
+        "dotnet"
+      ],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-11-30T12:29:31Z",
+      "updatedAt": "2026-11-30T12:29:31Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "github",
+      "sourceReference": "kemiller2002/ordo#115"
+    },
+    {
+      "id": "WI-0055",
+      "title": "Apply the WI-0053 SDK 10 pin to the branch-only UI conformance job (GH-76)",
+      "description": "The UI conformance job exists only on the #89 branch, so merging #116 did not add global-json-file to its setup-dotnet step.",
+      "tags": [
+        "ci"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-30T13:25:39Z",
+      "updatedAt": "2026-11-30T13:31:10Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0056",
+      "title": "Bounded retries for transient install-native.sh download failures (HTTP 618/jwt:expired, 5xx, network)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-12-01T18:24:14.073Z",
+      "updatedAt": "2026-12-01T18:24:41Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
       "source": "manual",
       "sourceReference": null
     }

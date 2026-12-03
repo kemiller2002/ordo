@@ -43,7 +43,7 @@ let ``Ordo.Core references only the framework and FSharp.Core`` () =
               // Framework regular expressions for the praxis.provenance/1
               // codec (`Provenance.fs`), whose key, timestamp and credential
               // grammars are pinned to the Praxis reference patterns
-              // (ORDO-PROV-06 / DF-SDE-2026-0016).
+              // (ORDO-PROV-06 / DF-SDE-2026-0031).
               "System.Text.RegularExpressions"
               "System.Runtime.Extensions"
               "System.Text.Encoding.Extensions" ]
