@@ -798,12 +798,12 @@
     "updated": "2026-10-13"
   },
   {
-    "created": "2026-10-13",
+    "created": "2026-10-28",
     "id": "DF-SDE-2026-0026",
-    "path": "research/decisions/DF-SDE-2026-0026--state-effect-outcome-policies.md",
+    "path": "research/decisions/DF-SDE-2026-0026--bind-evidence-freshness-per-policy.md",
     "provenance": {
       "contributions": {
-        "EXE-20261013T223426040Z-917561db": {
+        "EXE-20261028T005653390Z-07e5a75a": {
           "actor": {
             "id": "anthropic/claude-code",
             "kind": "agent",
@@ -811,49 +811,36 @@
             "provider": "anthropic",
             "runtime": "claude-code"
           },
-          "at": "2026-10-13T22:35:02.000Z",
+          "at": "2026-10-28T01:08:21.000Z",
           "operations": [
             "created"
           ],
-          "reason": "Record CONSTRUCT-010 phase 2 increment 2 effect outcome policies"
-        },
-        "EXE-20261013T231252409Z-6e7aa000": {
-          "actor": {
-            "id": "anthropic/claude-code",
-            "kind": "agent",
-            "model": "unknown",
-            "provider": "anthropic",
-            "runtime": "claude-code"
-          },
-          "at": "2026-10-13T23:12:54.000Z",
-          "operations": [
-            "modified"
-          ],
-          "reason": "Decision records version 4 state effect policies and persistence"
+          "reason": "Record owner-approved policy-aware freshness binding (EII Workstream G)"
         }
       }
     },
     "related_documents": [
-      "docs/architecture/effect-outcome-policies.md",
-      "schemas/ordo-construction-plan.vocabulary-5.schema.json",
-      "src/Ordo.Core/ConstructionPlan.fs",
-      "src/Ordo.Construction/Emit.fs",
-      "tests/Ordo.Tests/ConstructionVocabulary5Tests.fs",
-      "tests/Ordo.Construction.Tests/EffectPolicyTests.fs"
+      "docs/architecture/verification-schedule.md",
+      "src/Ordo.Core/VerificationPlanWire.fs",
+      "src/Ordo.Core/VerificationSchedule.fs",
+      "src/Sde.Cli/Verification.fs",
+      "tests/Ordo.Tests/VerificationScheduleTests.fs",
+      "tests/Sde.Core.Tests/VerificationCommandTests.fs",
+      ".praxis/inbox/documents/2026-10-28-EII-G-policy-aware-freshness.md"
     ],
-    "status": "draft",
+    "status": "accepted",
     "superseded_by": [],
     "supersedes": [],
     "tags": [
-      "construction",
-      "vocabulary",
-      "effects",
-      "reconciliation",
-      "construct-010"
+      "verification",
+      "freshness",
+      "evidence-reuse",
+      "incremental-verification",
+      "eii-g"
     ],
-    "title": "State what failed and unknown effect outcomes mean, separately, in plan vocabulary 5",
+    "title": "Bind verification evidence freshness per policy, reusing deterministic evidence only by content identity",
     "type": "decision-record",
-    "updated": "2026-10-13"
+    "updated": "2026-10-28"
   },
   {
     "created": "2026-10-13",
@@ -909,6 +896,78 @@
       "construct-010"
     ],
     "title": "Persist workflow instances with stated idempotency scope and stale-write action",
+    "type": "decision-record",
+    "updated": "2026-10-13"
+  },
+  {
+    "created": "2026-10-13",
+    "id": "DF-SDE-2026-0030",
+    "path": "research/decisions/DF-SDE-2026-0030--state-effect-outcome-policies.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261013T223426040Z-917561db": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-13T22:35:02.000Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record CONSTRUCT-010 phase 2 increment 2 effect outcome policies"
+        },
+        "EXE-20261013T231252409Z-6e7aa000": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-13T23:12:54.000Z",
+          "operations": [
+            "modified"
+          ],
+          "reason": "Decision records version 4 state effect policies and persistence"
+        },
+        "EXE-20261203T092208270Z-5a17fda7": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-03T09:22:12.267Z",
+          "operations": [
+            "modified"
+          ],
+          "reason": "Renumber from DF-SDE-2026-0026, which main assigned to policy-aware freshness"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/effect-outcome-policies.md",
+      "schemas/ordo-construction-plan.vocabulary-5.schema.json",
+      "src/Ordo.Core/ConstructionPlan.fs",
+      "src/Ordo.Construction/Emit.fs",
+      "tests/Ordo.Tests/ConstructionVocabulary5Tests.fs",
+      "tests/Ordo.Construction.Tests/EffectPolicyTests.fs"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "construction",
+      "vocabulary",
+      "effects",
+      "reconciliation",
+      "construct-010"
+    ],
+    "title": "State what failed and unknown effect outcomes mean, separately, in plan vocabulary 5",
     "type": "decision-record",
     "updated": "2026-10-13"
   }
