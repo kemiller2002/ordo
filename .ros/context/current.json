@@ -3012,6 +3012,37 @@
         }
       },
       "completedAt": "2026-10-13T22:52:42.000Z"
+    },
+    {
+      "id": "GH-17",
+      "type": "task",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-12-03T09:34:34.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261203T093434899Z-df16b503"
+      ],
+      "latestCheckpoint": {
+        "id": "8dcec00e3f99235441ec73bb",
+        "recordedAt": "2026-12-03T09:36:54.000Z",
+        "executionId": "EXE-20261203T093434899Z-df16b503",
+        "repository": "ordo",
+        "branch": "claude/read-execute-input-docs-ieq3al",
+        "commit": "a6628a7178ded38e89d4ba0df9314986b9d87b42",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "claude/read-execute-input-docs-ieq3al",
+        "remoteCommit": "a6628a7178ded38e89d4ba0df9314986b9d87b42",
+        "summary": "Merged main into #17 (357 commits); input documents attributed to GH-17 by reconcile",
+        "nextAction": "Owner decides completion evidence for a documentation-only task, then merges #17",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }

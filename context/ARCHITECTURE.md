@@ -17,6 +17,7 @@ root README links here rather than creating a competing `SDE-MAP.md`.
 | Executable Ordo | runtime primitives for resolution modes, evidence, capabilities, obligations, bounded decisions, transitions and observation | `src/Ordo.Core/`, `src/Ordo.Decisions/`, `src/Ordo.Providers.Anthropic/`, `tests/Ordo.Tests/` | `docs/architecture/executable-ordo.md` |
 | Construction by design | ECIR, typed construction plans and the deterministic Four-Tier workflow constructor | `src/Ordo.Core/Construction*.fs`, `src/Ordo.Construction/`, `tests/Ordo.Construction.Tests/`, `tests/fixtures/construction/` | `docs/architecture/ecir-v1.md`, `docs/architecture/construction-plan-v1.md`, `docs/architecture/construction-plan-consensus.md`, `docs/architecture/construction-default-plan.md`, `docs/architecture/construction-engine-v1.md` |
 | Verification scheduling | deterministic schedule over an admitted compiled verification plan: blockers, dependencies, cycles, stale evidence, parallel waves | `src/Ordo.Core/VerificationSchedule*.fs`, `src/Ordo.Core/VerificationPlanWire.fs`, `src/Sde.Cli/Verification.fs`, `tests/Ordo.Tests/VerificationScheduleTests.fs`, `tests/fixtures/verification-plan/` | `docs/architecture/verification-schedule.md` |
+| Supplied source documents | verbatim externally supplied inputs this repository executed, kept as provenance rather than as governance | `input-documents/` | `input-documents/README.md` |
 
 This repository contains methodology domains rather than application
 features. Separate feature manifests would duplicate the indexes above and are
