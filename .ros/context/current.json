@@ -2967,6 +2967,119 @@
       "telemetryExecutionIds": [
         "EXE-20261203T092208270Z-5a17fda7"
       ]
+    },
+    {
+      "id": "FEAT-ECHELON-PROVENANCE",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Provenance.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Transition.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Decisions/Request.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Decisions/Observation.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ProvenanceTests.fs"
+        },
+        {
+          "type": "decision-record",
+          "path": "research/decisions/DF-SDE-2026-0016--separate-requester-identity-from-capability-and-evidence.md"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/ordo-requester-provenance.md"
+        }
+      ],
+      "updatedAt": "2026-09-26T08:47:21.857Z",
+      "completedAt": "2026-09-26T08:47:21.857Z"
+    },
+    {
+      "id": "FEAT-ECHELON-PROVENANCE-R12",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Provenance.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Json.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Identifiers.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ProvenanceTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/ordo-requester-provenance.md"
+        }
+      ],
+      "updatedAt": "2026-09-26T21:01:50.438Z",
+      "completedAt": "2026-09-26T21:01:50.438Z"
+    },
+    {
+      "id": "GH-36",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Json.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ProvenanceTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionPlanAdversarialTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-03T10:00:36.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261203T093344278Z-6510f7ec"
+      ],
+      "latestCheckpoint": {
+        "id": "d681ad03f3846a9d4243c0dd",
+        "recordedAt": "2026-12-03T10:00:33.000Z",
+        "executionId": "EXE-20261203T093344278Z-6510f7ec",
+        "repository": "ordo",
+        "branch": "claude/echelon-provenance-upgrade-51kzr2",
+        "commit": "11b40b970e80f4adf9bece48159cf12b1c739589",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "claude/echelon-provenance-upgrade-51kzr2",
+        "remoteCommit": "11b40b970e80f4adf9bece48159cf12b1c739589",
+        "summary": "Merged main into #36, renumbered decision to DF-SDE-2026-0031, aligned duplicate-member refusal wording; CI green",
+        "nextAction": "Owner merges #36 and closes #37",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-03T10:00:36.000Z"
     }
   ]
 }

@@ -537,7 +537,9 @@ let ``duplicate JSON keys are refused`` () =
     let dupName = mapOperation 0 (addMember "name" (JString "gate")) planJson
     refusedOnWire "duplicate JSON member name" dupName
     let dupOp = mapOperation 0 (addMember "op" (JString "createFile")) planJson
-    refusedOnWire "exactly one string member op" dupOp
+    // Json.parse refuses every repeated member before the operation reader
+    // sees it (DF-SDE-2026-0031), so the duplicate is named, not the op shape.
+    refusedOnWire "duplicate JSON member op" dupOp
     let dupTrace = mapOperation 0 (mapMember "trace" (addMember "nodeIds" (JArray [ JString "VERIFY-P" ]))) planJson
     refusedOnWire "duplicate JSON member nodeIds" dupTrace
 
