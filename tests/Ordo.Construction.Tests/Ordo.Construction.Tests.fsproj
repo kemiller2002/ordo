@@ -63,6 +63,7 @@
     <Compile Include="EffectPolicyTests.fs" />
     <Compile Include="PersistenceTests.fs" />
     <Compile Include="PatternRecognitionTests.fs" />
+    <Compile Include="DecisionEventsTests.fs" />
   </ItemGroup>
 
   <ItemGroup>

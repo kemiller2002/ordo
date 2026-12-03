@@ -15,7 +15,7 @@
     <PackageId>EchelonFoundry.Ordo.Core</PackageId>
     <Authors>Echelon Foundry</Authors>
     <Description>Ordo's pure semantic core: execution roles and capabilities, mutation boundaries, evaluator identity, receipts, legal transitions and the ordo.execution-contract/1 reader.</Description>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageLicenseExpression>PolyForm-Noncommercial-1.0.0</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/kemiller2002/ordo</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <Deterministic>true</Deterministic>
@@ -58,6 +58,7 @@
     <Compile Include="ConstructionIr.fs" />
     <Compile Include="StrictJson.fs" />
     <Compile Include="ConstructionIrWire.fs" />
+    <Compile Include="ConstructibilityContract.fs" />
     <Compile Include="ConstructionPlan.fs" />
     <Compile Include="ConstructionPlanWire.fs" />
     <Compile Include="ConstructionClassification.fs" />
@@ -70,7 +71,11 @@
     <Compile Include="PatternRegistry.fs" />
     <Compile Include="PatternRecognition.fs" />
     <Compile Include="PatternRecognitionWire.fs" />
+    <Compile Include="DecisionEvents.fs" />
     <Compile Include="ConstructionCoverage.fs" />
+    <Compile Include="VerificationSchedule.fs" />
+    <Compile Include="VerificationScheduleWire.fs" />
+    <Compile Include="VerificationPlanWire.fs" />
   </ItemGroup>
 
 </Project>

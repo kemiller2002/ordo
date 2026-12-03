@@ -32,3 +32,7 @@ Existing automation can continue to use sde init, sde verify, and the other esta
 ## Distribution rule
 
 npm remains a compatibility distribution channel. It is no longer required for native consumers. GitHub Releases are the native binary authority, and every downloaded bundle is checked against the release checksum before installation.
+
+## Transient download failures
+
+The shell installer retries a download only when the failure is transient: connection, DNS, timeout and reset errors, and HTTP 408, 429, 5xx and 618 (an expired signed release-asset URL). It makes up to `ECHELON_INSTALL_RETRIES` retries (default 5, maximum 10) with a delay of `ECHELON_INSTALL_RETRY_DELAY` seconds (default 3, maximum 60) multiplied by the attempt number. Authentication and authorization failures (401, 403), missing assets (404), other client errors, certificate failures, invalid configuration and checksum mismatches fail immediately. The final message names the URL, HTTP status, curl exit status and attempt count. `tests/installer/test-install-native.sh` covers these paths with a fake curl.

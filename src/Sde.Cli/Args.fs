@@ -40,6 +40,18 @@ type EcirValidateOptions =
       Blueprint: string
       Cohort: string option }
 
+/// Manifest-free consumer admission of one published contract, optionally
+/// against a digest the caller pinned earlier (stale-reference detection).
+/// With `RequirementKeys` it is a readiness assessment of the work that
+/// completes those requirements under `AuthorizedDecisionIds` (REL-GATE-002).
+/// The IDs are the caller's statement of what its own authority approved; this
+/// CLI checks readiness against them and grants nothing.
+type EcirCheckOptions =
+    { Blueprint: string
+      ExpectedDigest: string option
+      RequirementKeys: string list
+      AuthorizedDecisionIds: string list }
+
 type EcirScaffoldOptions =
     { Manifest: string
       Output: string }
@@ -53,12 +65,34 @@ type EcirRecognizeOptions =
       Pin: string option
       PacketsDirectory: string option
       AllowedPaths: string list
-      EscalateOpenQuestions: bool }
+      EscalateOpenQuestions: bool
+      /// `ordo.decision-event/1` log to append to (ORDO-OBS-001). Optional;
+      /// recognition output is identical with or without it.
+      Events: string option }
+
+/// `verification schedule`: order the work an admitted verification plan
+/// implies. Every value is a path or identity the caller supplied; the
+/// command reads, never writes, except `Output` when given.
+type VerificationScheduleOptions =
+    { Plan: string
+      ExpectedDigest: string option
+      EvidenceManifest: string option
+      SourceSha: string option
+      RunId: string option
+      /// `ordo.verification-reuse-context/1`: the only way deterministic
+      /// evidence from another run can be reused (DF-SDE-2026-0026).
+      ReuseContext: string option
+      Output: string option }
 
 type Command =
+    | VerificationSchedule of VerificationScheduleOptions
     | EcirValidate of EcirValidateOptions
+    | EcirCheck of EcirCheckOptions
     | EcirScaffold of EcirScaffoldOptions
     | EcirRecognize of EcirRecognizeOptions
+    | EventsRecordExecution of Sde.Cli.Events.ExecutionOptions
+    | EventsRecordVerification of Sde.Cli.Events.VerificationOptions
+    | EventsSummarize of Sde.Cli.Events.SummarizeOptions
     | Init of InitOptions
     | Status of StatusOptions
     | Verify of VerifyOptions
@@ -85,13 +119,13 @@ type ParseResult =
 /// Command names understood by the parser. `update` is retained as an alias
 /// for `upgrade`: it was the released name through 1.1.1 and scripts in
 /// consumers' repositories still call it.
-let private canonicalCommandNames = [ "init"; "status"; "verify"; "upgrade"; "doctor"; "boundary"; "ecir" ]
+let private canonicalCommandNames = [ "init"; "status"; "verify"; "upgrade"; "doctor"; "boundary"; "ecir"; "verification" ]
 let private legacyUpgradeAlias = "update"
 
 let allCommandNames = canonicalCommandNames @ [ legacyUpgradeAlias ]
 
 let private usageLine =
-    "Usage: sde <init|status|verify|upgrade|doctor|boundary|ecir> [options]"
+    "Usage: sde <init|status|verify|upgrade|doctor|boundary|ecir|verification> [options]"
 
 let usage = usageLine
 
@@ -148,21 +182,24 @@ let private parseBoundary (globals: GlobalOptions) (argv: string list) : ParseRe
         | _ -> ParseFailed boundaryUsage
 
 let ecirUsage =
-    "Usage: sde ecir validate --manifest FILE --blueprint FILE [--cohort ID] [--json] | sde ecir scaffold --manifest FILE --output FILE [--json] | sde ecir recognize --manifest FILE --blueprint FILE --cohort ID [--decisions FILE] [--approvals FILE] [--pin FILE] [--allow GLOB]... [--escalate-open-questions] [--packets DIR] [--json]"
+    "Usage: sde ecir validate --manifest FILE --blueprint FILE [--cohort ID] [--json] | sde ecir check --blueprint FILE [--expected-digest sha256:HEX] [--requirement KEY]... [--authorized-decision ID]... [--json] | sde ecir scaffold --manifest FILE --output FILE [--json] | sde ecir recognize --manifest FILE --blueprint FILE --cohort ID [--decisions FILE] [--approvals FILE] [--pin FILE] [--allow GLOB]... [--escalate-open-questions] [--packets DIR] [--events FILE] [--json]"
 
 /// Only structural/semantic validation can be authorized by this CLI.
 //// Cohort-level execution also needs externally verified decision approvals;
 /// passing a string on the command line is deliberately not authorization.
 let private parseEcir (globals: GlobalOptions) (argv: string list) : ParseResult =
-    let valued = [ "--manifest"; "--blueprint"; "--cohort"; "--output"; "--decisions"; "--approvals"; "--pin"; "--packets" ]
+    let valued = [ "--manifest"; "--blueprint"; "--expected-digest"; "--cohort"; "--output"; "--decisions"; "--approvals"; "--pin"; "--packets"; "--events" ]
     let switches = [ "--json"; "--verbose"; "-v"; "--help"; "-h"; "--escalate-open-questions" ]
-    let allowed =
-        argv |> List.pairwise |> List.choose (fun (flag, value) -> if flag = "--allow" then Some value else None)
+    let repeated = [ "--allow"; "--requirement"; "--authorized-decision" ]
+    let valuesOf name =
+        argv |> List.pairwise |> List.choose (fun (flag, value) -> if flag = name then Some value else None)
+    let readinessFlags = not (List.isEmpty (valuesOf "--requirement") && List.isEmpty (valuesOf "--authorized-decision"))
+    let allowed = valuesOf "--allow"
     let rec walk args values positionals =
         match args with
         | [] -> Ok(values, List.rev positionals)
-        | "--allow" :: value :: rest when not (value.StartsWith "--") -> walk rest values positionals
-        | "--allow" :: _ -> Error "Missing value: --allow"
+        | flag :: value :: rest when List.contains flag repeated && not (value.StartsWith "--") -> walk rest values positionals
+        | flag :: _ when List.contains flag repeated -> Error(sprintf "Missing value: %s" flag)
         | flag :: value :: rest when List.contains flag valued && not (value.StartsWith "--") ->
             if Map.containsKey flag values then
                 Error(sprintf "Option given twice: %s" flag)
@@ -175,10 +212,25 @@ let private parseEcir (globals: GlobalOptions) (argv: string list) : ParseResult
     | Error e -> ParseFailed(e + "\n" + ecirUsage)
     | Ok(_, _) when List.contains "--help" argv || List.contains "-h" argv ->
         Parsed { Command = Help(Some "ecir"); Global = globals }
+    | Ok(_, positionals) when readinessFlags && positionals <> [ "ecir"; "check" ] -> ParseFailed ecirUsage
     | Ok(values, [ "ecir"; "validate" ]) ->
         match Map.tryFind "--manifest" values, Map.tryFind "--blueprint" values with
         | Some manifest, Some blueprint when not (Map.containsKey "--output" values) ->
             Parsed { Command = EcirValidate { Manifest = manifest; Blueprint = blueprint; Cohort = Map.tryFind "--cohort" values }; Global = globals }
+        | _ -> ParseFailed ecirUsage
+    | Ok(values, [ "ecir"; "check" ]) ->
+        match Map.tryFind "--blueprint" values with
+        | Some blueprint when
+            [ "--manifest"; "--cohort"; "--output" ] |> List.forall (fun flag -> not (Map.containsKey flag values))
+            && (List.isEmpty (valuesOf "--authorized-decision") || not (List.isEmpty (valuesOf "--requirement"))) ->
+            Parsed
+                { Command =
+                    EcirCheck
+                        { Blueprint = blueprint
+                          ExpectedDigest = Map.tryFind "--expected-digest" values
+                          RequirementKeys = valuesOf "--requirement"
+                          AuthorizedDecisionIds = valuesOf "--authorized-decision" }
+                  Global = globals }
         | _ -> ParseFailed ecirUsage
     | Ok(values, [ "ecir"; "scaffold" ]) ->
         match Map.tryFind "--manifest" values, Map.tryFind "--output" values with
@@ -201,10 +253,100 @@ let private parseEcir (globals: GlobalOptions) (argv: string list) : ParseResult
                           Pin = Map.tryFind "--pin" values
                           PacketsDirectory = Map.tryFind "--packets" values
                           AllowedPaths = allowed
-                          EscalateOpenQuestions = List.contains "--escalate-open-questions" argv }
+                          EscalateOpenQuestions = List.contains "--escalate-open-questions" argv
+                          Events = Map.tryFind "--events" values }
                   Global = globals }
         | _ -> ParseFailed ecirUsage
     | _ -> ParseFailed ecirUsage
+
+let verificationUsage =
+    "Usage: sde verification schedule --plan FILE [--expected-digest HEX] [--evidence-manifest FILE --source-sha SHA --run-id ID [--reuse-context FILE]] [--output FILE] [--json]"
+
+let private parseVerification (globals: GlobalOptions) (argv: string list) : ParseResult =
+    let valued = [ "--plan"; "--expected-digest"; "--evidence-manifest"; "--source-sha"; "--run-id"; "--reuse-context"; "--output" ]
+    let switches = [ "--json"; "--verbose"; "-v"; "--help"; "-h" ]
+
+    let rec walk args (values: Map<string, string>) positionals =
+        match args with
+        | [] -> Ok(values, List.rev positionals)
+        | flag :: value :: rest when List.contains flag valued && not (value.StartsWith "--") ->
+            if values.ContainsKey flag then Error(sprintf "Option given twice: %s" flag)
+            else walk rest (values.Add(flag, value)) positionals
+        | flag :: _ when List.contains flag valued -> Error(sprintf "Option %s requires a value" flag)
+        | flag :: rest when List.contains flag switches -> walk rest values positionals
+        | flag :: _ when flag.StartsWith "-" -> Error(sprintf "Unknown option: %s" flag)
+        | item :: rest -> walk rest values (item :: positionals)
+
+    match walk argv Map.empty [] with
+    | Error message -> ParseFailed(message + "\n" + verificationUsage)
+    | Ok _ when List.contains "--help" argv || List.contains "-h" argv -> Parsed { Command = Help(Some "verification"); Global = globals }
+    | Ok(values, [ "verification"; "schedule" ]) ->
+        let evidence = [ "--evidence-manifest"; "--source-sha"; "--run-id" ] |> List.filter values.ContainsKey
+
+        match values.TryFind "--plan" with
+        | None -> ParseFailed("Missing required option: --plan\n" + verificationUsage)
+        | Some _ when not evidence.IsEmpty && evidence.Length <> 3 ->
+            ParseFailed("--evidence-manifest, --source-sha and --run-id are given together: evidence is judged only against a named subject\n" + verificationUsage)
+        | Some _ when values.ContainsKey "--reuse-context" && evidence.IsEmpty ->
+            ParseFailed("--reuse-context judges evidence: give it with --evidence-manifest, --source-sha and --run-id\n" + verificationUsage)
+        | Some plan ->
+            Parsed
+                { Command =
+                    VerificationSchedule
+                        { Plan = plan
+                          ExpectedDigest = values.TryFind "--expected-digest"
+                          EvidenceManifest = values.TryFind "--evidence-manifest"
+                          SourceSha = values.TryFind "--source-sha"
+                          RunId = values.TryFind "--run-id"
+                          ReuseContext = values.TryFind "--reuse-context"
+                          Output = values.TryFind "--output" }
+                  Global = globals }
+    | _ -> ParseFailed verificationUsage
+
+let eventsUsage =
+    "Usage: sde events record-execution [--events FILE] (--decision ID | --packet ID | --work-item ID) --status succeeded|failed|abandoned [--duration-ms N] [--executor ID] [--source ID] [--json] | sde events record-verification [--events FILE] (--decision ID | --packet ID | --work-item ID) (--dokimos-receipt FILE | --verdict passed|failed|indeterminate --verifier ID [--scope ID]) [--commit SHA] [--json] | sde events summarize [--events FILE] [--json]"
+
+let private parseEvents (globals: GlobalOptions) (argv: string list) : ParseResult =
+    let valued =
+        [ "--events"; "--decision"; "--packet"; "--work-item"; "--status"; "--duration-ms"; "--executor"; "--source"
+          "--dokimos-receipt"; "--verdict"; "--verifier"; "--scope"; "--commit" ]
+    let switches = [ "--json"; "--verbose"; "-v"; "--help"; "-h" ]
+    let rec walk args (values: Map<string, string>) positionals =
+        match args with
+        | [] -> Ok(values, List.rev positionals)
+        | flag :: value :: rest when List.contains flag valued && not (value.StartsWith "--") ->
+            if values.ContainsKey flag then Error(sprintf "Option given twice: %s" flag)
+            else walk rest (values.Add(flag, value)) positionals
+        | flag :: _ when List.contains flag valued -> Error(sprintf "Option %s requires a value" flag)
+        | flag :: rest when List.contains flag switches -> walk rest values positionals
+        | flag :: _ when flag.StartsWith "-" -> Error(sprintf "Unknown option: %s" flag)
+        | item :: rest -> walk rest values (item :: positionals)
+    let target (values: Map<string, string>) : Sde.Cli.Events.Target =
+        { DecisionId = values.TryFind "--decision"; PacketId = values.TryFind "--packet"; WorkItemId = values.TryFind "--work-item" }
+    let parsed command = Parsed { Command = command; Global = globals }
+    match walk argv Map.empty [] with
+    | Error message -> ParseFailed(message + "\n" + eventsUsage)
+    | Ok _ when List.contains "--help" argv || List.contains "-h" argv -> Parsed { Command = Help(Some "events"); Global = globals }
+    | Ok(values, [ "events"; "record-execution" ]) ->
+        match values.TryFind "--status" with
+        | None -> ParseFailed("Missing required option: --status\n" + eventsUsage)
+        | Some status ->
+            parsed (EventsRecordExecution
+                { Events = values.TryFind "--events"; Target = target values; Status = status
+                  DurationMs = values.TryFind "--duration-ms"; Executor = values.TryFind "--executor"; Source = values.TryFind "--source" })
+    | Ok(values, [ "events"; "record-verification" ]) ->
+        match values.TryFind "--dokimos-receipt", values.TryFind "--verdict", values.TryFind "--verifier" with
+        | Some receipt, None, None ->
+            parsed (EventsRecordVerification
+                { Events = values.TryFind "--events"; Target = target values
+                  Verdict = Sde.Cli.Events.DokimosReceipt receipt; Commit = values.TryFind "--commit" })
+        | None, Some verdict, Some verifier ->
+            parsed (EventsRecordVerification
+                { Events = values.TryFind "--events"; Target = target values
+                  Verdict = Sde.Cli.Events.Manual(verdict, verifier, values.TryFind "--scope"); Commit = values.TryFind "--commit" })
+        | _ -> ParseFailed("Give either --dokimos-receipt FILE, or --verdict with --verifier\n" + eventsUsage)
+    | Ok(values, [ "events"; "summarize" ]) -> parsed (EventsSummarize { Events = values.TryFind "--events" })
+    | _ -> ParseFailed eventsUsage
 
 let parse (argv: string list) : ParseResult =
     let globalsOf (args: string list) =
@@ -214,6 +356,8 @@ let parse (argv: string list) : ParseResult =
     match argv |> List.tryFind (fun arg -> not (arg.StartsWith "-")) with
     | Some "boundary" -> parseBoundary (globalsOf argv) argv
     | Some "ecir" -> parseEcir (globalsOf argv) argv
+    | Some "verification" -> parseVerification (globalsOf argv) argv
+    | Some "events" -> parseEvents (globalsOf argv) argv
     | _ ->
 
     // Flags are recognised anywhere, before or after the command name, so
