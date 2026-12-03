@@ -99,9 +99,9 @@ let ``recognition still refuses decision-record schemas beyond its supported ver
     let baseline = timerInput ()
     let input =
         { baseline with
-            Records = baseline.Records |> Option.map (fun records -> { records with SchemaVersion = "ordo.construction-decisions/5" }) }
+            Records = baseline.Records |> Option.map (fun records -> { records with SchemaVersion = "ordo.construction-decisions/6" }) }
     match recognize BuiltIn.registry None input with
-    | Error problems -> Assert.Contains(UnsupportedRecordsSchema "ordo.construction-decisions/5", problems)
+    | Error problems -> Assert.Contains(UnsupportedRecordsSchema "ordo.construction-decisions/6", problems)
     | Ok _ -> failwith "unsupported decision-record schema was accepted"
 
 /// Recognition runs before generation, so it must accept every record
@@ -125,6 +125,7 @@ let private recognitionOf (dir: string) (file: string) (cohort: string) (approve
 [<InlineData("time-entry-timer", "construction-decisions-v2.json", "COH-TIMER", "DEC-TIMER-STATES", "ordo.construction-decisions/2")>]
 [<InlineData("gate-synthetic", "construction-decisions-v3.json", "COH-GATE", "DEC-GATE", "ordo.construction-decisions/3")>]
 [<InlineData("gate-persisted-synthetic", "construction-decisions-v4.json", "COH-GATE", "DEC-GATE", "ordo.construction-decisions/4")>]
+[<InlineData("gate-document-synthetic", "construction-decisions-v5.json", "COH-GATE", "DEC-GATE", "ordo.construction-decisions/5")>]
 let ``recognition accepts real records of every version the reader supports`` (dir: string, file: string, cohort: string, approved: string, version: string) =
     let schema, result = recognitionOf dir file cohort approved
     Assert.Equal(version, schema)
@@ -269,7 +270,7 @@ let ``a decided disposition recorded on a non-decision node is blocked, never ap
                                     | RecordedTransitionEffect(c, None, k, p) ->
                                         RecordedTransitionEffect(c, Some Ordo.Core.ConstructionPlan.EffectFailureDisposition.Remain, k, p)
                                     | p -> p)) }
-                    | StateModel _ | ConflictResolution _ | EffectPolicies _ | Persistence _ -> x) }
+                    | StateModel _ | ConflictResolution _ | EffectPolicies _ | Persistence _ | Document _ -> x) }
     let report = run (inputOf (blueprint ()) (Some decided))
     match outcomeOf "L131-L144" report with
     | Blocked [ UnusableContent(p, defects) ] ->
