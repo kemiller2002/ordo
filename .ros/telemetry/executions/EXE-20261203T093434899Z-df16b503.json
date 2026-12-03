@@ -9,9 +9,9 @@
     "localId": "GH-17"
   },
   "instanceId": "pxi-e8310e8fe48b4a348f232eb7a77663b2",
-  "status": "finalized",
+  "status": "active",
   "startedAt": "2026-12-03T09:34:34.899Z",
-  "finalizedAt": "2026-12-03T09:35:35.622Z",
+  "finalizedAt": null,
   "identity": {
     "provider": "anthropic",
     "model": null,
@@ -418,29 +418,13 @@
     {
       "metricId": "time.wall_ms",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "calculated",
-        "name": "ros",
-        "mechanism": "timestamp-difference"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "time.active_ms",
@@ -489,29 +473,13 @@
     {
       "metricId": "time.blocked_ms",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "calculated",
-        "name": "ros-work-lifecycle",
-        "mechanism": "block-resume-intervals"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "time.human_interruption_ms",
@@ -669,30 +637,14 @@
     },
     {
       "metricId": "agent.resumes",
-      "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:34.000Z",
+      "status": "unknown",
+      "reason": "runtime capability not reported or mapped",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "calculated",
-        "name": "ros-work-protocol",
-        "mechanism": "resume-transition"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:34.000Z",
-      "recordedAt": "2026-12-03T09:35:34.000Z",
-      "history": [
-        {
-          "status": "unknown",
-          "reason": "runtime capability not reported or mapped",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "agent.human_escalations",
@@ -999,326 +951,134 @@
     {
       "metricId": "git.ending_dirty_files",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-status",
-        "mechanism": "porcelain-v1"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "git.commits_created",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "git.files_added",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "git.files_modified",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "git.files_deleted",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "git.files_renamed",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "git.binary_files_changed",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "git.lines_added",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "git.lines_deleted",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "tests.added",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "tests.modified",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "tests.removed",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "tests.count_before",
@@ -1587,29 +1347,13 @@
     {
       "metricId": "documentation.files_changed",
       "status": "derived",
-      "reason": "normalized measurement recorded",
-      "discoveredAt": "2026-12-03T09:35:35.622Z",
+      "reason": "Praxis can derive this metric when its preconditions hold",
+      "discoveredAt": "2026-12-03T09:34:34.899Z",
       "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "lastAssessedAt": "2026-12-03T09:35:35.622Z",
-      "recordedAt": "2026-12-03T09:35:35.622Z",
-      "history": [
-        {
-          "status": "derived",
-          "reason": "Praxis can derive this metric when its preconditions hold",
-          "source": {
-            "type": "environment",
-            "name": "runtime-identity",
-            "mechanism": "whitelisted-claude-environment"
-          },
-          "discoveredAt": "2026-12-03T09:34:34.899Z",
-          "lastAssessedAt": "2026-12-03T09:34:34.899Z",
-          "recordedAt": "2026-12-03T09:34:34.899Z"
-        }
-      ]
+        "type": "environment",
+        "name": "runtime-identity",
+        "mechanism": "whitelisted-claude-environment"
+      }
     },
     {
       "metricId": "quality.false_leads",
@@ -1731,326 +1475,6 @@
       },
       "collectedAt": "2026-12-03T09:34:34.899Z",
       "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-6f0246ccc13da837c0b2c8a1",
-      "id": "agent.resumes",
-      "value": 1,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "calculated",
-        "name": "ros-work-protocol",
-        "mechanism": "resume-transition"
-      },
-      "collectedAt": "2026-12-03T09:35:34.000Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-d0bbf9afed5337e1fca9b9c7",
-      "id": "time.wall_ms",
-      "value": 60723,
-      "unit": "milliseconds",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "calculated",
-        "name": "ros",
-        "mechanism": "timestamp-difference"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-136df723328a42bcadab8557",
-      "id": "time.blocked_ms",
-      "value": 0,
-      "unit": "milliseconds",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "calculated",
-        "name": "ros-work-lifecycle",
-        "mechanism": "block-resume-intervals"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-141dc2517dc210588fad3f7b",
-      "id": "git.ending_dirty_files",
-      "value": 1,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "maximum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-status",
-        "mechanism": "porcelain-v1"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-4082cc8681a39cf98b9073e7",
-      "id": "git.commits_created",
-      "value": 1,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-13f9c263b954a31315d406b4",
-      "id": "git.files_added",
-      "value": 1,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-91fc35728320a440f0a06cb4",
-      "id": "git.files_modified",
-      "value": 0,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-757433eba77ac43cea572221",
-      "id": "git.files_deleted",
-      "value": 0,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-2a90ec4285bb0eedbd9fa8c0",
-      "id": "git.files_renamed",
-      "value": 0,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-8b1b6acb712e45efad0695fa",
-      "id": "git.binary_files_changed",
-      "value": 0,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-93064cb663b4ed7bfc7b53b3",
-      "id": "git.lines_added",
-      "value": 1572,
-      "unit": "lines",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-fac572ba043d0b100b41673d",
-      "id": "git.lines_deleted",
-      "value": 0,
-      "unit": "lines",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-e4af47588c291a0b9ec548d9",
-      "id": "tests.added",
-      "value": 0,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-5bf7755c0527cbc03364024d",
-      "id": "tests.modified",
-      "value": 0,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-61bcc3ddc589581e50acc18f",
-      "id": "tests.removed",
-      "value": 0,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
-    },
-    {
-      "measurementId": "MEAS-3ef178c34b213274b1301e88",
-      "id": "documentation.files_changed",
-      "value": 0,
-      "unit": "count",
-      "currency": null,
-      "quality": "derived",
-      "confidence": null,
-      "scope": "execution",
-      "aggregation": "sum",
-      "dimensions": {},
-      "pricing": null,
-      "source": {
-        "type": "ros-git",
-        "name": "git-diff",
-        "mechanism": "git-diff-from-clean-execution-baseline"
-      },
-      "collectedAt": "2026-12-03T09:35:35.622Z",
-      "schemaVersion": "1.0.0"
     }
   ],
   "rawTelemetry": [],
@@ -2063,27 +1487,6 @@
         "name": "ros",
         "mechanism": "work-lifecycle"
       }
-    },
-    {
-      "type": "work.abandoned",
-      "occurredAt": "2026-12-03T09:35:34.000Z",
-      "reason": "Opened with the default type 'task' in error; PR #17 is documentation-only (its original item WI-0039 was mechanical). Continued as GH-17-DOCS.",
-      "source": {
-        "type": "ros-clock",
-        "name": "ros",
-        "mechanism": "work-lifecycle"
-      },
-      "eventId": "TEVT-6847adf1e80898d309e8746c"
-    },
-    {
-      "type": "execution.finalized",
-      "occurredAt": "2026-12-03T09:35:35.622Z",
-      "source": {
-        "type": "ros-clock",
-        "name": "ros",
-        "mechanism": "work-lifecycle"
-      },
-      "eventId": "TEVT-3003735aff51aacad05846d8"
     }
   ],
   "repository": {
@@ -2095,39 +1498,8 @@
       "dirty": false,
       "dirtyPaths": []
     },
-    "end": {
-      "available": true,
-      "repository": "ordo",
-      "branch": "claude/read-execute-input-docs-ieq3al",
-      "commit": "76efb4ebd6683f546901d5a4aaee438e4f8cca8f",
-      "dirty": true,
-      "dirtyPaths": [
-        ".ros/telemetry/executions/EXE-20261203T093434899Z-df16b503.json"
-      ]
-    },
-    "changeSummary": {
-      "available": true,
-      "mechanism": "git-diff-from-clean-execution-baseline",
-      "startCommit": "e86fb7b8085fbb1c212c1b9e8b1b63bc994cac2a",
-      "endCommit": "76efb4ebd6683f546901d5a4aaee438e4f8cca8f",
-      "branch": "claude/read-execute-input-docs-ieq3al",
-      "commits": 1,
-      "counts": {
-        "added": 1,
-        "modified": 0,
-        "deleted": 0,
-        "renamed": 0
-      },
-      "linesAdded": 1572,
-      "linesDeleted": 0,
-      "binaryFiles": 0,
-      "tests": {
-        "added": 0,
-        "modified": 0,
-        "removed": 0
-      },
-      "documentationFilesChanged": 0
-    }
+    "end": null,
+    "changeSummary": null
   },
   "scope": {
     "initial": {},
@@ -2140,8 +1512,7 @@
     "requirements": [],
     "acceptanceCriteria": [],
     "commits": [
-      "e86fb7b8085fbb1c212c1b9e8b1b63bc994cac2a",
-      "76efb4ebd6683f546901d5a4aaee438e4f8cca8f"
+      "e86fb7b8085fbb1c212c1b9e8b1b63bc994cac2a"
     ],
     "pullRequests": [],
     "experiments": [],

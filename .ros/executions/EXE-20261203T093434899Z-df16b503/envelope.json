@@ -50,8 +50,8 @@
   "humanOnlyTransitions": [],
   "parentExecution": null,
   "startedAt": "2026-12-03T09:34:35.255Z",
-  "state": "abandoned",
-  "stateReason": "Opened with the default type 'task' in error; PR #17 is documentation-only (its original item WI-0039 was mechanical). Continued as GH-17-DOCS.",
+  "state": "active",
+  "stateReason": null,
   "origin": {
     "kind": "work-transition",
     "reference": "work.begin"
