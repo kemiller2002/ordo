@@ -4,7 +4,7 @@
   "repository": "ordo",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-02T05:49:57.408Z",
-  "updatedAt": "2026-12-03T09:22:07.000Z",
+  "updatedAt": "2026-12-03T10:17:00Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -3192,6 +3192,31 @@
         }
       },
       "completedAt": "2026-10-14T08:59:00Z"
+    },
+    {
+      "id": "CONSTRUCT-010-RECOGNITION-V4",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/PatternRecognition.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Construction.Tests/PatternRecognitionTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "src/Ordo.Core/ConstructionDecisions.fs"
+        }
+      ],
+      "updatedAt": "2026-12-03T10:17:00Z",
+      "telemetryExecutionIds": [
+        "EXE-20261203T095653330Z-1871cb09"
+      ],
+      "completedAt": "2026-12-03T10:17:00Z"
     }
   ]
 }

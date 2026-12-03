@@ -51,6 +51,11 @@ let DecisionsSchemaVersion4 = "ordo.construction-decisions/4"
 [<Literal>]
 let DecisionsSchemaVersion5 = "ordo.construction-decisions/5"
 
+/// Every record version this build reads. Recognition and generation accept
+/// exactly these; anything else is refused, never upgraded.
+let SupportedDecisionsSchemaVersions =
+    [ DecisionsSchemaVersion; DecisionsSchemaVersion2; DecisionsSchemaVersion3; DecisionsSchemaVersion4; DecisionsSchemaVersion5 ]
+
 type RecordedState = { Name: string; Role: StateRole }
 
 type RecordedTransition =
@@ -196,6 +201,19 @@ type DecisionRecord = { NodeId: string; Content: DecisionContent }
 /// The record set as read. Approved means approved by the operator and bound
 /// by digest; it is still checked against the prepared cohort and blueprint
 /// before anything is generated from it.
+/// The slot a record occupies on its node. A node holds at most one record
+/// per slot: one structural record (a state model or port contract), so a
+/// decision fixes structure once, and at most one of each other content kind,
+/// so the same decision can also settle conflicts or state a policy.
+/// Recognition and default-plan generation both apply this rule.
+let recordSlot content =
+    match content with
+    | StateModel _ | PortContract _ -> "structural"
+    | ConflictResolution _ -> "conflictResolution"
+    | EffectPolicies _ -> "effectPolicies"
+    | Persistence _ -> "persistence"
+    | Document _ -> "document"
+
 type ApprovedDecisionRecords =
     { SchemaVersion: string
       /// The canonical blueprint digest the records were approved against.
@@ -531,7 +549,7 @@ let readDecisionRecords (input: string) : Result<ApprovedDecisionRecords, string
         let! p = fields "$" [ "schemaVersion"; "blueprintDigest"; "cohortId"; "records" ] [] json
         let! schema = textField "$" "schemaVersion" p
         let! () =
-            if List.contains schema [ DecisionsSchemaVersion; DecisionsSchemaVersion2; DecisionsSchemaVersion3; DecisionsSchemaVersion4; DecisionsSchemaVersion5 ] then Ok()
+            if List.contains schema SupportedDecisionsSchemaVersions then Ok()
             else fail "$.schemaVersion" ("unsupported " + schema)
         // Version 3 keeps every version 2 requirement.
         let second = schema <> DecisionsSchemaVersion

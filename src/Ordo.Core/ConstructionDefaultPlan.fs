@@ -412,14 +412,8 @@ let private envelopeRefusals (view: PreparedCohortView) (blueprintDigest: string
 
 let private nodeRefusals (view: PreparedCohortView) (records: ApprovedDecisionRecords) =
     let nodes = view.Blueprint.Nodes |> List.map (fun n -> n.Id, n) |> Map.ofList
-    // A node holds at most one structural record and at most one conflict
-    // resolution, so a decision can both fix structure and settle conflicts.
-    // Structural content (a state model or port contract) is one kind; every
-    // other content kind is its own, at most once per node.
-    let isResolution r =
-        match r.Content with
-        | StateModel _ | PortContract _ -> "structural"
-        | other -> contentKind other
+    // A node holds at most one record per slot (ConstructionDecisions.recordSlot).
+    let isResolution r = recordSlot r.Content
     let duplicates =
         records.Records |> List.countBy (fun r -> r.NodeId, isResolution r) |> List.filter (fun (_, n) -> n > 1)
         |> List.map (fst >> fst >> DuplicateRecord)
