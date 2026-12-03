@@ -43,13 +43,13 @@ The contract's canonical JSON digest is what a pin binds. The claim function
 is code, so its digest cannot see changes to it. The rule is: **any change to
 what a pattern claims or generates is a new version.**
 
-Initial library. All three wrap `ordo.default-plan/3`; no new generator was added.
+Initial library. All three wrap `ordo.default-plan/4`; no new generator was added.
 
 | Pattern | Claims | Kind |
 |---|---|---|
-| `ordo.state-machine@1` | requirements cited by `stateModel` transitions on an approved decision node | constructs |
-| `ordo.transition-effect-port@1` | requirements cited by a `transitionEffect` port | interface only; the effect body is handwritten |
-| `ordo.current-time-port@1` | requirements cited by a `currentTime` port | interface only |
+| `ordo.state-machine@2` | requirements cited by `stateModel` transitions on an approved decision node | constructs |
+| `ordo.transition-effect-port@2` | requirements cited by a `transitionEffect` port | interface only; the effect body is handwritten |
+| `ordo.current-time-port@2` | requirements cited by a `currentTime` port | interface only |
 
 Further patterns are admitted only on the evidence in
 `research/pattern-construction/pattern-ranking.md`. A pattern that raises total
