@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "protocolVersion": "1.0.0",
-  "repository": "state-directed-engineering",
-  "actor": "ros-bootstrap",
+  "repository": "ordo",
+  "actor": "anthropic/claude-code",
   "startedAt": "2026-09-02T05:49:57.408Z",
-  "updatedAt": "2026-09-18T18:57:40.410Z",
+  "updatedAt": "2026-12-01T18:24:41Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -498,10 +498,12 @@
     {
       "id": "WI-0035",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
+      "state": "abandoned",
+      "semanticState": "abandoned",
       "evidence": [],
-      "updatedAt": "2026-09-17T06:51:26.370Z"
+      "updatedAt": "2026-10-11T07:43:28.101Z",
+      "abandonedAt": "2026-10-11T07:43:28.101Z",
+      "abandonedReason": "GH-62: reconcile stale live active state with the same backlog obligation's recorded 2026-09-17 abandonment. Original start matches the backlog creation interval and no later reuse/start exists. This is an effective-current cancellation, not research completion or reconstructed historical telemetry."
     },
     {
       "id": "WI-0036",
@@ -553,13 +555,2362 @@
       "completedAt": "2026-09-18T17:45:06.079Z"
     },
     {
+      "id": "GH-18",
+      "type": "research",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "research-record",
+          "path": "research/journals/JR-SDE-2026-0005--ordo-next-pass-requirements-governance.md"
+        }
+      ],
+      "updatedAt": "2026-09-20T06:27:29.059Z",
+      "completedAt": "2026-09-20T06:27:29.059Z",
+      "conclusion": "accepted"
+    },
+    {
+      "id": "GH-20",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/StateIdentity.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Wire.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Decisions/Request.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Transition.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/CoreTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/WireTests.fs"
+        }
+      ],
+      "updatedAt": "2026-09-20T06:44:51.924Z",
+      "completedAt": "2026-09-20T06:44:51.924Z"
+    },
+    {
+      "id": "GH-21",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Evidence.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Decisions/Request.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/CoreTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/DecisionTests.fs"
+        }
+      ],
+      "updatedAt": "2026-09-20T06:56:03.555Z",
+      "completedAt": "2026-09-20T06:56:03.555Z"
+    },
+    {
+      "id": "GH-22",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "research-record",
+          "path": "research/experiments/EX-SDE-2026-0006--scoped-coverage-representation-spike.md"
+        },
+        {
+          "type": "decision-record",
+          "path": "research/decisions/DF-SDE-2026-0014--represent-context-coverage-as-first-class-claims.md"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Coverage.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Decisions/Contract.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Decisions/Request.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Decisions/Resolve.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/CoreTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/SliceTests.fs"
+        }
+      ],
+      "updatedAt": "2026-09-20T11:58:41.887Z",
+      "completedAt": "2026-09-20T11:58:41.887Z"
+    },
+    {
+      "id": "GH-23",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ExternalEffect.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Obligation.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Capability.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Wire.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/CoreTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/WireTests.fs"
+        }
+      ],
+      "updatedAt": "2026-09-20T12:08:29.554Z",
+      "completedAt": "2026-09-20T12:08:29.554Z"
+    },
+    {
+      "id": "GH-24",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "research-record",
+          "path": "research/experiments/EX-SDE-2026-0007--negative-knowledge-representation-spike.md"
+        },
+        {
+          "type": "decision-record",
+          "path": "research/decisions/DF-SDE-2026-0015--represent-negative-search-observations-as-typed-evidence-content.md"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/NegativeKnowledge.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Wire.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/CoreTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/WireTests.fs"
+        }
+      ],
+      "updatedAt": "2026-09-20T13:06:54.929Z",
+      "completedAt": "2026-09-20T13:06:54.929Z"
+    },
+    {
+      "id": "GH-25",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Decisions/Observation.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Decisions/Resolve.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/SliceTests.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "distribution/DISTRIBUTION-MAP.json"
+        },
+        {
+          "type": "implementation",
+          "path": "distribution/package.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Sde.Core.Tests/LifecycleTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "distribution/scripts/test-package.mjs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/executable-ordo-traceability.md"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/releases/SDE-1.3.0-ROS-HANDOFF.md"
+        }
+      ],
+      "updatedAt": "2026-09-20T14:55:07.272Z",
+      "completedAt": "2026-09-20T14:55:07.272Z"
+    },
+    {
+      "id": "GH-44",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Execution.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Receipt.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Evaluator.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ExecutionRole.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/MutationBoundary.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Authorization.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ExecutionWire.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "schemas/ordo-execution.v1.schema.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ExecutionGovernanceTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/execution-governance.md"
+        }
+      ],
+      "updatedAt": "2026-09-29T11:45:00.663Z",
+      "completedAt": "2026-09-29T11:45:00.663Z"
+    },
+    {
+      "id": "GH-46",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".github/workflows/release.yml"
+        },
+        {
+          "type": "implementation",
+          "path": ".github/workflows/native-release.yml"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/release-trigger-guard.yml"
+        },
+        {
+          "type": "documentation",
+          "path": "README.md"
+        }
+      ],
+      "updatedAt": "2026-09-29T12:49:16.970Z",
+      "completedAt": "2026-09-29T12:49:16.970Z"
+    },
+    {
+      "id": "GH-52",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/BoundaryAmplification.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/BoundaryAmplificationWire.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Sde.Cli/Boundary.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "schemas/ordo-boundary-amplification.v1.schema.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/BoundaryAmplificationTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Sde.Core.Tests/BoundaryCommandTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/fixtures/boundary-amplification/praxis-usage-pacing/changed.json"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/boundary-amplification.md"
+        },
+        {
+          "type": "documentation",
+          "path": "research/decisions/DF-SDE-2026-0016--detect-boundary-amplification-as-a-chartered-workstream.md"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/operations/ros-identity-correction-2026-10-05.md"
+        }
+      ],
+      "updatedAt": "2026-10-05T09:39:18.352Z",
+      "completedAt": "2026-10-05T09:39:18.352Z"
+    },
+    {
       "id": "WI-0039",
       "type": "mechanical",
       "state": "complete",
       "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/ros.json"
+        },
+        {
+          "type": "documentation",
+          "path": "AGENTS.md"
+        }
+      ],
+      "updatedAt": "2026-10-06T12:21:53.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T122007674Z-2d0503dc"
+      ],
+      "latestCheckpoint": {
+        "id": "a17b4ca246cb6e046eded60a",
+        "recordedAt": "2026-10-06T12:21:51.000Z",
+        "executionId": "EXE-20261006T122007674Z-2d0503dc",
+        "repository": "ordo",
+        "branch": "chore/praxis-3.7.1-ordo-pin",
+        "commit": "dacbc7c896e01f5b6a96ce32885f842fd8f9bd61",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "chore/praxis-3.7.1-ordo-pin",
+        "remoteCommit": "dacbc7c896e01f5b6a96ce32885f842fd8f9bd61",
+        "summary": "Praxis 3.7.1 upgrade applied, AGENTS refreshed, verified, pushed",
+        "nextAction": "complete",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T12:21:53.000Z"
+    },
+    {
+      "id": "WI-0040",
+      "type": "default",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Sde.Core/ToolchainPin.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Sde.Core.Tests/ToolchainPinTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-06T12:46:28.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T122236887Z-4f6d6dd6"
+      ],
+      "latestCheckpoint": {
+        "id": "de8ba20bae77a738743fe8e5",
+        "recordedAt": "2026-10-06T12:46:27.000Z",
+        "executionId": "EXE-20261006T122236887Z-4f6d6dd6",
+        "repository": "ordo",
+        "branch": "chore/praxis-3.7.1-ordo-pin",
+        "commit": "f4fa2f9e5f4f00cf083eff9090abb195d3ce50ef",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "chore/praxis-3.7.1-ordo-pin",
+        "remoteCommit": "f4fa2f9e5f4f00cf083eff9090abb195d3ce50ef",
+        "summary": "toolchain pin implemented with tests, release bump moves own pin, pushed",
+        "nextAction": "complete",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T12:46:28.000Z"
+    },
+    {
+      "id": "RELEASE-1-4-1",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
       "evidence": [],
-      "updatedAt": "2026-09-18T18:57:40.410Z",
-      "completedAt": "2026-09-18T18:57:40.410Z"
+      "updatedAt": "2026-10-06T12:53:35.301Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T125333535Z-61a4dc8a"
+      ],
+      "latestCheckpoint": {
+        "id": "e9c286e15d27b5c142ad8ae5",
+        "recordedAt": "2026-10-06T12:53:34.807Z",
+        "executionId": "EXE-20261006T125333535Z-61a4dc8a",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "b2cd43bbee710246f8cff51f0404a3fa006b79ea",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "b2cd43bbee710246f8cff51f0404a3fa006b79ea",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.4.0 to 1.4.1",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T12:53:35.301Z"
+    },
+    {
+      "id": "WI-0041",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Sde.Core/Lifecycle.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Sde.Core.Tests/VerifyGateTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-06T14:36:18.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T142743541Z-fcc0a255"
+      ],
+      "latestCheckpoint": {
+        "id": "44c0304ab41f332072f1fe51",
+        "recordedAt": "2026-10-06T14:36:17.000Z",
+        "executionId": "EXE-20261006T142743541Z-fcc0a255",
+        "repository": "ordo",
+        "branch": "feat/verify-integrity-only",
+        "commit": "eefe91b1cd175764544427b9bbca90478438e800",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "feat/verify-integrity-only",
+        "remoteCommit": "eefe91b1cd175764544427b9bbca90478438e800",
+        "summary": "add verify --integrity-only split gate with typed failures: implemented, tested, pushed",
+        "nextAction": "complete, PR, merge when green",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T14:36:18.000Z"
+    },
+    {
+      "id": "RELEASE-1-4-2",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-06T14:50:09.353Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T145007346Z-540343cd"
+      ],
+      "latestCheckpoint": {
+        "id": "9990460434ab34f049200fef",
+        "recordedAt": "2026-10-06T14:50:08.720Z",
+        "executionId": "EXE-20261006T145007346Z-540343cd",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "93876c0bc3e61db804d577ddd43585a8b2bf42cb",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "93876c0bc3e61db804d577ddd43585a8b2bf42cb",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.4.1 to 1.4.2",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T14:50:09.353Z"
+    },
+    {
+      "id": "WI-0042",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/ros.json"
+        }
+      ],
+      "updatedAt": "2026-10-06T16:40:13.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T163723446Z-a70d04ac"
+      ],
+      "latestCheckpoint": {
+        "id": "12190edf6dfb537347dbc484",
+        "recordedAt": "2026-10-06T16:40:12.000Z",
+        "executionId": "EXE-20261006T163723446Z-a70d04ac",
+        "repository": "ordo",
+        "branch": "chore/praxis-3.7.2-final",
+        "commit": "96fcbf73010f8f9ec245809cf0189e40af232cb7",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "chore/praxis-3.7.2-final",
+        "remoteCommit": "96fcbf73010f8f9ec245809cf0189e40af232cb7",
+        "summary": "toolchain upgrade applied, verified, pushed",
+        "nextAction": "complete, PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T16:40:13.000Z"
+    },
+    {
+      "id": "WI-0043",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ExecutionContract.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ExecutionContractTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-06T20:55:51.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T205520095Z-643c9008"
+      ],
+      "latestCheckpoint": {
+        "id": "aee28a891a6748ba28af3a41",
+        "recordedAt": "2026-10-06T20:55:42.000Z",
+        "executionId": "EXE-20261006T205520095Z-643c9008",
+        "repository": "ordo",
+        "branch": "ordo-core-package",
+        "commit": "4fe4df74ea2f4f284f49c936c97878faef64c1ff",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "ordo-core-package",
+        "remoteCommit": "4fe4df74ea2f4f284f49c936c97878faef64c1ff",
+        "summary": "Ordo.Core packable, release asset ordo-core.nupkg, ExecutionContract reader with tests",
+        "nextAction": "Merge, then release through release.yml",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T20:55:51.000Z"
+    },
+    {
+      "id": "RELEASE-1-5-0",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-06T21:25:34.872Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T212532884Z-281c2ddd"
+      ],
+      "latestCheckpoint": {
+        "id": "bc1c497610992908224ad39c",
+        "recordedAt": "2026-10-06T21:25:34.132Z",
+        "executionId": "EXE-20261006T212532884Z-281c2ddd",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "3a2dbdf5be4970b38875499ae3ac8c0684ea55a8",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "3a2dbdf5be4970b38875499ae3ac8c0684ea55a8",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.4.2 to 1.5.0",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T21:25:34.872Z"
+    },
+    {
+      "id": "GH-61",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionIr.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionIrTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/ecir-v1.md"
+        }
+      ],
+      "updatedAt": "2026-10-11T07:45:53.483Z",
+      "telemetryExecutionIds": [
+        "EXE-20261011T073712704Z-a851bd5a"
+      ],
+      "latestCheckpoint": {
+        "id": "91dd0e667bd1e382b36bc583",
+        "recordedAt": "2026-10-11T07:45:46.967Z",
+        "executionId": "EXE-20261011T073712704Z-a851bd5a",
+        "repository": "ordo",
+        "branch": "feat/ecir-dependency-readiness",
+        "commit": "e02bfe0d340249a09a25504ca63d7305a4d1067b",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo.git"
+        },
+        "remoteBranch": "feat/ecir-dependency-readiness",
+        "remoteCommit": "e02bfe0d340249a09a25504ca63d7305a4d1067b",
+        "summary": "Published exact tested transitive readiness and opaque preparation source. Four reproduced bypasses now refuse; 257 full Ordo.Tests pass, one live test skipped. Native state mismatch GH-62 reconciled and validation passes; runtime/package pins unchanged.",
+        "nextAction": "Review Ordo PR and native net8 CI; qualify released Ordo semantics before Praxis runtime consumption.",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-11T07:45:53.483Z",
+      "conclusion": "Published first semantic prevention slice; CI and host/package qualification remain tracked separately."
+    },
+    {
+      "id": "GH-59",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionIr.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionIrWire.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionIrTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionIrWireTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/ecir-v1.md"
+        }
+      ],
+      "updatedAt": "2026-10-12T12:48:02.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261012T124148226Z-c430fce6"
+      ],
+      "latestCheckpoint": {
+        "id": "c8689f2b392acc47bc1d315e",
+        "recordedAt": "2026-10-12T12:47:56.000Z",
+        "executionId": "EXE-20261012T124148226Z-c430fce6",
+        "repository": "ordo",
+        "branch": "feat/gh-59-61-ecir-hardening",
+        "commit": "7f970a2c617aa3913b888541c1efc17d44315a85",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "feat/gh-59-61-ecir-hardening",
+        "remoteCommit": "7f970a2c617aa3913b888541c1efc17d44315a85",
+        "summary": "ECIR foundation verified; rationale-authorization, cycle-detection, supersession-loop and blueprint-pinning gaps closed with failing-first tests",
+        "nextAction": "Open PR, then implement typed construction plan (GH-64)",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-12T12:48:02.000Z"
+    },
+    {
+      "id": "GH-64",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionPlan.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionPlanWire.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionPlanTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionPlanAdversarialTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/construction-plan-v1.md"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-SDE-2026-0018--constrain-construction-to-a-typed-vocabulary.md"
+        }
+      ],
+      "updatedAt": "2026-10-12T13:03:07.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261012T125044669Z-9fb1c008"
+      ],
+      "latestCheckpoint": {
+        "id": "c7ffeb22b9a0ce4d8b8ac7cd",
+        "recordedAt": "2026-10-12T13:03:00.000Z",
+        "executionId": "EXE-20261012T125044669Z-9fb1c008",
+        "repository": "ordo",
+        "branch": "feat/gh-64-construction-plan",
+        "commit": "870548ef0d4e25d886dc816e93bee5756c2ac669",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "feat/gh-64-construction-plan",
+        "remoteCommit": "870548ef0d4e25d886dc816e93bee5756c2ac669",
+        "summary": "Typed construction vocabulary, strict wire, validation against prepared cohorts, fixture, adversarial and compile-negative tests",
+        "nextAction": "Implement Ordo.Construction deterministic workflow constructor (GH-65)",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-12T13:03:07.000Z"
+    },
+    {
+      "id": "GH-65",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Construction/Construction.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Construction/Emit.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Construction.Tests/TimerSmokeTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Construction.Tests/EngineTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Construction.Tests/CompileNegativeTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/construction-engine-v1.md"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-SDE-2026-0019--generate-four-tier-workflow-structure-deterministically.md"
+        }
+      ],
+      "updatedAt": "2026-10-12T13:17:41.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261012T130500312Z-ff47f231"
+      ],
+      "latestCheckpoint": {
+        "id": "d73bb8ce2723562454cb785b",
+        "recordedAt": "2026-10-12T13:17:35.000Z",
+        "executionId": "EXE-20261012T130500312Z-ff47f231",
+        "repository": "ordo",
+        "branch": "feat/gh-65-construction-engine",
+        "commit": "74350fc36b395de26dfb8dc910ff201c12869daf",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "feat/gh-65-construction-engine",
+        "remoteCommit": "74350fc36b395de26dfb8dc910ff201c12869daf",
+        "summary": "Ordo.Construction engine, goldens, time-entry smoke test, compile-negative and purity tests, docs and CI",
+        "nextAction": "PR review/merge; Praxis #242 consumes construct/planWrites",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-12T13:17:41.000Z"
+    },
+    {
+      "id": "GH-69",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Construction/Ordo.Construction.fsproj"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Construction.Tests/EngineTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-12T16:36:31.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261012T162058040Z-ad4aff38"
+      ],
+      "latestCheckpoint": {
+        "id": "b5b344408ae5cfdf9a9cf73d",
+        "recordedAt": "2026-10-12T16:36:28.000Z",
+        "executionId": "EXE-20261012T162058040Z-ad4aff38",
+        "repository": "ordo",
+        "branch": "feat/gh-69-construction-package",
+        "commit": "0c50bce13bfc065ca0f3d646cd86791ef28d593a",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "feat/gh-69-construction-package",
+        "remoteCommit": "0c50bce13bfc065ca0f3d646cd86791ef28d593a",
+        "summary": "Ordo.Construction packable as EchelonFoundry.Ordo.Construction (only Ordo.Core dependency); native-release packs ordo-construction.nupkg with checksums; release input declares it; packaging test added. CI green on PR 70.",
+        "nextAction": "Merge PR 70 and cut the minor release so Praxis 242 can pin ordo-core and ordo-construction.",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-12T16:36:31.000Z"
+    },
+    {
+      "id": "RELEASE-1-6-0",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-12T16:55:29.182Z",
+      "telemetryExecutionIds": [
+        "EXE-20261012T165527282Z-db2aec44"
+      ],
+      "latestCheckpoint": {
+        "id": "bbb8ff7a7c95103d8801aec2",
+        "recordedAt": "2026-10-12T16:55:28.544Z",
+        "executionId": "EXE-20261012T165527282Z-db2aec44",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "1614007faa957115a81a5cf1f1f9ec090ba6444b",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "1614007faa957115a81a5cf1f1f9ec090ba6444b",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.5.0 to 1.6.0",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-12T16:55:29.182Z"
+    },
+    {
+      "id": "CONSTRUCT-VOCAB-2",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Construction/Emit.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionPlan.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Construction.Tests/EffectFailureTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionPlanAdversarialTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-12T19:07:25.529Z",
+      "telemetryExecutionIds": [
+        "EXE-20261012T184706791Z-71fb8dee"
+      ],
+      "latestCheckpoint": {
+        "id": "ec618061a4c536c8ae735b2c",
+        "recordedAt": "2026-10-12T18:59:27.779Z",
+        "executionId": "EXE-20261012T184706791Z-71fb8dee",
+        "repository": "ordo",
+        "branch": "construct/effect-failure-disposition",
+        "commit": "760b9c6501f43ee0408b699acb19a0ade0fa50ff",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct/effect-failure-disposition",
+        "remoteCommit": "760b9c6501f43ee0408b699acb19a0ade0fa50ff",
+        "summary": "Vocabulary 2 model, reader, validation, generator and tests committed (Ordo.Tests construction-plan 106 pass, Ordo.Construction.Tests 54 pass)",
+        "nextAction": "Docs, schema, decision record, version bump, full suite, PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-12T19:07:25.529Z"
+    },
+    {
+      "id": "CONSTRUCT-VOCAB-2-DECISION",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionPlan.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionPlanAdversarialTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionPlanTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-12T19:15:17.513Z",
+      "telemetryExecutionIds": [
+        "EXE-20261012T190938992Z-699c43cb"
+      ],
+      "latestCheckpoint": {
+        "id": "7fff02650e9d508771ea3b4c",
+        "recordedAt": "2026-10-12T19:15:10.398Z",
+        "executionId": "EXE-20261012T190938992Z-699c43cb",
+        "repository": "ordo",
+        "branch": "construct/effect-failure-disposition",
+        "commit": "23a48213c65befbf5f2e793ad843bbdaf1703553",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct/effect-failure-disposition",
+        "remoteCommit": "23a48213c65befbf5f2e793ad843bbdaf1703553",
+        "summary": "Decided dispositions require a required decision (EffectDispositionWithoutDecision); fixtures, docs and DF-SDE-2026-0020 updated; full suite and praxis validate pass",
+        "nextAction": "Complete work item and commit Praxis state",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-12T19:15:17.513Z"
+    },
+    {
+      "id": "WI-0044",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionPlanConsensus.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionPlanConsensusTests.fs"
+        },
+        {
+          "type": "decision-record",
+          "path": "research/decisions/DF-SDE-2026-0021--combine-independent-plans-without-a-winner.md"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/construction-plan-consensus.md"
+        }
+      ],
+      "updatedAt": "2026-10-12T21:48:19.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261012T212905057Z-9b1bcf75"
+      ],
+      "latestCheckpoint": {
+        "id": "2eaa3cfc82a2709bae6d7435",
+        "recordedAt": "2026-10-12T21:48:14.000Z",
+        "executionId": "EXE-20261012T212905057Z-9b1bcf75",
+        "repository": "ordo",
+        "branch": "construct/plan-consensus",
+        "commit": "260ae40e817216f86183e416a973a4981f69f673",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct/plan-consensus",
+        "remoteCommit": "260ae40e817216f86183e416a973a4981f69f673",
+        "summary": "Consensus implementation, tests, docs and DF-SDE-2026-0021 committed and pushed; all suites pass; validate passes",
+        "nextAction": "Complete WI-0044, commit Praxis state, open draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-12T21:48:19.000Z"
+    },
+    {
+      "id": "CONSTRUCT-008-ORDO",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionDefaultPlan.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionDecisions.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionDefaultPlanTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Construction.Tests/DefaultPlanConstructionTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/construction-default-plan.md"
+        }
+      ],
+      "updatedAt": "2026-10-13T07:43:13.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T072152985Z-4642acf4"
+      ],
+      "latestCheckpoint": {
+        "id": "ffb5b17fb52e0a4d280c50f2",
+        "recordedAt": "2026-10-13T07:43:02.000Z",
+        "executionId": "EXE-20261013T072152985Z-4642acf4",
+        "repository": "ordo",
+        "branch": "construct/default-plan",
+        "commit": "0cc597aab073c3c648fb0aec602665501a4f5866",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct/default-plan",
+        "remoteCommit": "0cc597aab073c3c648fb0aec602665501a4f5866",
+        "summary": "Default-plan generator, decision/obligation wires, layout naming, tests, docs and 1.8.0 bump pushed; full suites pass; nupkgs packed",
+        "nextAction": "Lead opens the PR and Praxis consumes EchelonFoundry.Ordo.Core/Construction 1.8.0",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T07:43:13.000Z"
+    },
+    {
+      "id": "CONSTRUCT-009-LEDGER",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionLedger.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionLedgerTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-13T08:25:30Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T081007749Z-2f085b0f"
+      ],
+      "latestCheckpoint": {
+        "id": "10749707abd5190e18ea6a33",
+        "recordedAt": "2026-10-13T08:24:30Z",
+        "executionId": "EXE-20261013T081007749Z-2f085b0f",
+        "repository": "ordo",
+        "branch": "construct/requirements-ledger",
+        "commit": "81bab6d09aaae66d6c6fa27e4ccdb69581014748",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct/requirements-ledger",
+        "remoteCommit": "81bab6d09aaae66d6c6fa27e4ccdb69581014748",
+        "summary": "Requirements ledger, tests, docs and 1.9.0 bump committed and pushed",
+        "nextAction": "Program lead opens the PR stacked on construct/default-plan",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T08:25:30Z"
+    },
+    {
+      "id": "CONSTRUCT-009-LEDGER-FIX",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionLedger.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionLedgerTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-13T09:29:27Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T092917790Z-7c055e18"
+      ],
+      "completedAt": "2026-10-13T09:29:27Z"
+    },
+    {
+      "id": "CONSTRUCT-010-CLASSIFY",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionClassification.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionClassificationTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Construction.Tests/ClassifiedConstructionTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/decision-classification.md"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-SDE-2026-0022--classify-every-construction-choice.md"
+        }
+      ],
+      "updatedAt": "2026-10-13T20:52:25.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T204919043Z-6855fd51"
+      ],
+      "latestCheckpoint": {
+        "id": "99c0aeae5618b3beab53ee5c",
+        "recordedAt": "2026-10-13T20:52:24.000Z",
+        "executionId": "EXE-20261013T204919043Z-6855fd51",
+        "repository": "ordo",
+        "branch": "construct-010/decision-classification",
+        "commit": "87e2c5c657decb17504117cacefd877d22000145",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct-010/decision-classification",
+        "remoteCommit": "87e2c5c657decb17504117cacefd877d22000145",
+        "summary": "Decision classification, vocabulary 3, decisions v2, generator /3, tests and docs",
+        "nextAction": "PR review; then phase 7 coverage report",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T20:52:25.000Z"
+    },
+    {
+      "id": "CONSTRUCT-010-COVERAGE",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionCoverage.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionCoverageTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/coverage-report.md"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-SDE-2026-0023--advise-construction-route-by-structure-ratio.md"
+        }
+      ],
+      "updatedAt": "2026-10-13T21:01:09.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T205411288Z-a99db3f1"
+      ],
+      "latestCheckpoint": {
+        "id": "f3011ab7a2a833c9e0e63efb",
+        "recordedAt": "2026-10-13T21:01:08.000Z",
+        "executionId": "EXE-20261013T205411288Z-a99db3f1",
+        "repository": "ordo",
+        "branch": "construct-010/coverage-report",
+        "commit": "09f58180e0a9576abd5a949981b9ddca1c8417f3",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct-010/coverage-report",
+        "remoteCommit": "09f58180e0a9576abd5a949981b9ddca1c8417f3",
+        "summary": "Coverage report, structure-ratio route recommendation, calibration fixtures, tests, docs",
+        "nextAction": "PR review; then phase 2 vocabulary increments",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T21:01:09.000Z"
+    },
+    {
+      "id": "CONSTRUCT-010-VOCAB-4",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Construction/Emit.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionVocabulary4Tests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/refusal-codes-and-branching.md"
+        }
+      ],
+      "updatedAt": "2026-10-13T21:54:13.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T210230431Z-892ee45c"
+      ],
+      "latestCheckpoint": {
+        "id": "f982627945ef6a0d99cf3f39",
+        "recordedAt": "2026-10-13T21:22:45.000Z",
+        "executionId": "EXE-20261013T210230431Z-892ee45c",
+        "repository": "ordo",
+        "branch": "construct-010/vocabulary-4",
+        "commit": "407ce56d1f7e35b7bcfc3fa6bc9c3ced6ed6b6c2",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct-010/vocabulary-4",
+        "remoteCommit": "407ce56d1f7e35b7bcfc3fa6bc9c3ced6ed6b6c2",
+        "summary": "Vocabulary 4 typed refusal codes and branching transitions implemented (generator ordo.construction/4), pushed as 407ce56",
+        "nextAction": "Open stacked PR and report checkpoint to the CONSTRUCT-010 lead",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T21:54:13.000Z"
+    },
+    {
+      "id": "CONSTRUCT-010-COVERAGE-ROUTES",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionCoverage.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionCoverageTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/coverage-report.md"
+        }
+      ],
+      "updatedAt": "2026-10-13T21:26:49.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T212528591Z-324e0c0a"
+      ],
+      "latestCheckpoint": {
+        "id": "9f21f18ea4e56c147045a415",
+        "recordedAt": "2026-10-13T21:26:39.000Z",
+        "executionId": "EXE-20261013T212528591Z-324e0c0a",
+        "repository": "ordo",
+        "branch": "construct-010/coverage-report",
+        "commit": "13a7b4262206f2474774af250025beb61c38f031",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct-010/coverage-report",
+        "remoteCommit": "13a7b4262206f2474774af250025beb61c38f031",
+        "summary": "Brief's A+/B wording and structured fitted calibration points in the coverage report (13a7b4262206f2474774af250025beb61c38f031)",
+        "nextAction": "Merge into vocabulary-4 branch",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T21:26:49.000Z"
+    },
+    {
+      "id": "CONSTRUCT-010-CONFLICT-RESOLUTION",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionDefaultPlan.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionConflictResolutionTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/construction-default-plan.md"
+        }
+      ],
+      "updatedAt": "2026-10-13T21:57:01.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T215345974Z-e4c4e8f2"
+      ],
+      "latestCheckpoint": {
+        "id": "5fd6e80a65224c9b3130e5ff",
+        "recordedAt": "2026-10-13T21:57:01.000Z",
+        "executionId": "EXE-20261013T215345974Z-e4c4e8f2",
+        "repository": "ordo",
+        "branch": "construct-010/conflict-resolution",
+        "commit": "3a9068365043cda1ac8d76a7350aabc0c66b584f",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct-010/conflict-resolution",
+        "remoteCommit": "3a9068365043cda1ac8d76a7350aabc0c66b584f",
+        "summary": "conflictResolution decision kind with generation, ledger and coverage effect (3a90683)",
+        "nextAction": "Open stacked PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T21:57:01.000Z"
+    },
+    {
+      "id": "WI-0045",
+      "type": "task",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-10-13T20:15:40Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T201541554Z-f5f8cd90"
+      ],
+      "latestCheckpoint": {
+        "id": "149b24ff0684835dbda88739",
+        "recordedAt": "2026-10-13T20:36:10Z",
+        "executionId": "EXE-20261013T201541554Z-f5f8cd90",
+        "repository": "ordo",
+        "branch": "claude/ordo-pattern-discovery-rd6l7x",
+        "commit": "c9a0b2768827462bf3dc84edf250abd356337cae",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "claude/ordo-pattern-discovery-rd6l7x",
+        "remoteCommit": "c9a0b2768827462bf3dc84edf250abd356337cae",
+        "summary": "Registry, recognition, packets, completion validator, CLI and 33 tests pushed",
+        "nextAction": "Open draft PR; add research-backed patterns after ranking; Praxis/Dokimos integration",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
+    },
+    {
+      "id": "RELEASE-1-10-0",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-13T21:53:54.184Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T215352150Z-b75acfc4"
+      ],
+      "latestCheckpoint": {
+        "id": "95114f89fbab50d02e417459",
+        "recordedAt": "2026-10-13T21:53:53.451Z",
+        "executionId": "EXE-20261013T215352150Z-b75acfc4",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "e033adbfb042f4c629c28eed898e94e1a013c375",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "e033adbfb042f4c629c28eed898e94e1a013c375",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.9.0 to 1.10.0",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T21:53:54.184Z"
+    },
+    {
+      "id": "CONSTRUCT-010-DECISIONS-V3",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionDefaultPlan.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionDecisionsV3Tests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/refusal-codes-and-branching.md"
+        }
+      ],
+      "updatedAt": "2026-10-13T22:20:19.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T221709934Z-039c3bde"
+      ],
+      "latestCheckpoint": {
+        "id": "07304a68595c00b7e853f845",
+        "recordedAt": "2026-10-13T22:20:19.000Z",
+        "executionId": "EXE-20261013T221709934Z-039c3bde",
+        "repository": "ordo",
+        "branch": "construct-010/decisions-v3",
+        "commit": "e482580d23fdc877cfb69458723f07ab7e88bc47",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "construct-010/decisions-v3",
+        "remoteCommit": "e482580d23fdc877cfb69458723f07ab7e88bc47",
+        "summary": "Decision records /3 generate vocabulary 4 default plans (e482580)",
+        "nextAction": "Open stacked PR; start increment 2",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T22:20:19.000Z"
+    },
+    {
+      "id": "RELEASE-1-15-0",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-14T01:03:25.295Z",
+      "telemetryExecutionIds": [
+        "EXE-20261014T010323431Z-eb6d6469"
+      ],
+      "latestCheckpoint": {
+        "id": "469c1960275f6c482ab0ea2c",
+        "recordedAt": "2026-10-14T01:03:24.561Z",
+        "executionId": "EXE-20261014T010323431Z-eb6d6469",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "06d2c31ae998cbdec7c29effadcc47c865e5d696",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "06d2c31ae998cbdec7c29effadcc47c865e5d696",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.14.0 to 1.15.0",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-14T01:03:25.295Z"
+    },
+    {
+      "id": "GH-93",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/PatternRecognition.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Construction.Tests/PatternRecognitionTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-14T21:02:35.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261014T151300721Z-e975c017",
+        "EXE-20261014T210158168Z-93aedbb0"
+      ],
+      "latestCheckpoint": {
+        "id": "4bc1c7c14a8bf00ba8246c4d",
+        "recordedAt": "2026-10-14T21:02:30.000Z",
+        "executionId": "EXE-20261014T210158168Z-93aedbb0",
+        "repository": "ordo",
+        "branch": "fix/recognition-versioned-records-20261014",
+        "commit": "7400fd49df2c498bdf6cdd0aceabe52d266e3b1b",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo.git"
+        },
+        "remoteBranch": "fix/recognition-versioned-records-20261014",
+        "remoteCommit": "7400fd49df2c498bdf6cdd0aceabe52d266e3b1b",
+        "summary": "Added direct wrong-cohort and duplicate-record refusal coverage; supported /1, /2 and /3 recognition remains exact and unsupported versions fail closed; construction suite passed 116/116.",
+        "nextAction": "Complete GH-93, rebuild registry, validate, and confirm every GitHub Actions check on the final SHA.",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-14T21:02:35.000Z",
+      "conclusion": "Recognition accepts only the /1, /2 and /3 decision-record schemas supported by the reader while preserving exact blueprint/cohort binding, duplicate, authorization and unknown-version refusal. Local Ordo.Construction.Tests: 116 passed, 0 failed, 0 skipped. Final cross-platform and distribution validation remains the PR check gate."
+    },
+    {
+      "id": "RELEASE-1-16-1",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-15T12:35:28.980Z",
+      "telemetryExecutionIds": [
+        "EXE-20261015T123526366Z-07644482"
+      ],
+      "latestCheckpoint": {
+        "id": "c9354e1beb1af8940c66c00e",
+        "recordedAt": "2026-10-15T12:35:28.058Z",
+        "executionId": "EXE-20261015T123526366Z-07644482",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "8837017e597362cb44521e3f2212500ce615db5d",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "8837017e597362cb44521e3f2212500ce615db5d",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.16.0 to 1.16.1",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-15T12:35:28.980Z"
+    },
+    {
+      "id": "INGEST-REQS-20261018",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "research/requirements/RQ-SDE-2026-0001--visual-intent-decisions.md"
+        },
+        {
+          "type": "implementation",
+          "path": "research/requirements/RQ-SDE-2026-0002--versioned-constructibility-contracts.md"
+        },
+        {
+          "type": "implementation",
+          "path": "research/requirements/RQ-SDE-2026-0003--design-by-construction.md"
+        },
+        {
+          "type": "tests",
+          "path": "docs/verification/requirements-ingestion-2026-10-18.md"
+        }
+      ],
+      "updatedAt": "2026-10-18T12:59:02.094Z",
+      "telemetryExecutionIds": [
+        "EXE-20261018T124842421Z-f3f0c468"
+      ],
+      "latestCheckpoint": {
+        "id": "b2a47c85c44221ab3e046b59",
+        "recordedAt": "2026-10-18T12:58:40.554Z",
+        "executionId": "EXE-20261018T124842421Z-f3f0c468",
+        "stepId": "STEP-20261018T124851202Z-ec4ff615",
+        "repository": "ordo",
+        "branch": "codex/ingest-outstanding-requirements-20261018",
+        "commit": "a443db75b52676c0174040ee92bd40cbfec25ef5",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo.git"
+        },
+        "remoteBranch": "codex/ingest-outstanding-requirements-20261018",
+        "remoteCommit": "a443db75b52676c0174040ee92bd40cbfec25ef5",
+        "summary": "Ordo visual, reliability, and Design by Construction sources ingested",
+        "nextAction": "Complete the ingestion work item and open the review PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-18T12:59:02.094Z",
+      "conclusion": "All authorized source documents for this repository were canonically ingested; implementation requirements remain open."
+    },
+    {
+      "id": "PRAXIS-EXECUTIONS-COMPAT-20261018",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-18T13:03:46.707Z",
+      "telemetryExecutionIds": [
+        "EXE-20261018T130141712Z-23e5ad77"
+      ],
+      "latestCheckpoint": {
+        "id": "c645a6c63e8bd251832076ae",
+        "recordedAt": "2026-10-18T13:03:27.682Z",
+        "executionId": "EXE-20261018T130141712Z-23e5ad77",
+        "repository": "ordo",
+        "branch": "codex/ingest-outstanding-requirements-20261018",
+        "commit": "0d15c0f9b7674f2716b4ef0f13901c02b5d68898",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo.git"
+        },
+        "remoteBranch": "codex/ingest-outstanding-requirements-20261018",
+        "remoteCommit": "0d15c0f9b7674f2716b4ef0f13901c02b5d68898",
+        "summary": "Aligned attribution policy with Praxis-managed execution state and verified pinned/current validators",
+        "nextAction": "Complete compatibility work and verify PR checks",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-18T13:03:46.707Z",
+      "conclusion": "Praxis-managed .ros/executions state is excluded from product attribution; pinned and current validator behavior was checked."
+    },
+    {
+      "id": "ORDO-REL-001",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructibilityContract.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionIrWireTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionIrFixtureTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-18T18:31:43.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261018T181926238Z-8b2fd10d"
+      ],
+      "latestCheckpoint": {
+        "id": "7302bc8e0b793d2ca341a1da",
+        "recordedAt": "2026-10-18T18:31:18.000Z",
+        "executionId": "EXE-20261018T181926238Z-8b2fd10d",
+        "stepId": "STEP-20261018T182038000Z-f30c9f3e",
+        "repository": "ordo",
+        "branch": "codex/implement-constructibility-contracts-20261018",
+        "commit": "d190cdd086e35aa950048c5fccddf152aea4ab6b",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo.git"
+        },
+        "remoteBranch": "codex/implement-constructibility-contracts-20261018",
+        "remoteCommit": "d190cdd086e35aa950048c5fccddf152aea4ab6b",
+        "summary": "Strict versioned constructibility contract, scoped authorization validation, fixtures, docs, and tests implemented and pushed",
+        "nextAction": "Open the pull request and verify hosted Praxis, F#, distribution, and native-release checks",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-18T18:31:43.000Z"
+    },
+    {
+      "id": "ORDO-REL-002",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructibilityContract.fs"
+        },
+        {
+          "type": "tests",
+          "path": "examples/ecir/consumer/expectations.json"
+        }
+      ],
+      "updatedAt": "2026-10-19T14:13:04.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261019T141304392Z-129c0ae8"
+      ],
+      "completedAt": "2026-10-19T14:13:04.000Z",
+      "conclusion": "Orchestrator re-ran dotnet test tests/Ordo.Tests on f50b63e: 536 passed, 1 skipped (baseline 529/1). Praxis consumer reproduces digests (8/8 ordo contract tests)."
+    },
+    {
+      "id": "ORDO-REL-003",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructibilityContract.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/ConstructionIr.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructibilityAdmissionTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "examples/ecir/consumer/expectations.json"
+        }
+      ],
+      "updatedAt": "2026-10-19T23:02:26Z",
+      "telemetryExecutionIds": [
+        "EXE-20261019T220242362Z-224aead7"
+      ],
+      "latestCheckpoint": {
+        "id": "fb7ea3068a070c1e87dc63b9",
+        "recordedAt": "2026-10-19T22:16:18Z",
+        "executionId": "EXE-20261019T220242362Z-224aead7",
+        "repository": "ordo",
+        "branch": "claude/echelon-reliability-integration-g8x7vn",
+        "commit": "1f39ff027109a6cc356607b9936f7473ee6773d5",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "claude/echelon-reliability-integration-g8x7vn",
+        "remoteCommit": "1f39ff027109a6cc356607b9936f7473ee6773d5",
+        "summary": "UNRESOLVED_CONFLICT admission rule, requirement-scoped readiness (assessReadiness, validateRequirementScope), sde ecir check --requirement/--authorized-decision, corpus +2 admission +10 readiness cases; Ordo.Tests 541 passed 1 skipped, Sde.Core.Tests 154 passed",
+        "nextAction": "Complete ORDO-REL-003 after Praxis PRAXIS-REL-008 consumes the corpus",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-19T23:02:26Z",
+      "conclusion": "Admission refuses a modeled requirement linking an unresolved conflict (ORDO.CONTRACT.UNRESOLVED_CONFLICT); manifest-free requirement-scoped readiness (assessReadiness, sde ecir check --requirement/--authorized-decision); corpus extended; Ordo.Tests 536->541 passed (1 skipped), Sde.Core.Tests 153->154; consumed by Praxis PRAXIS-REL-008"
+    },
+    {
+      "id": "RELEASE-1-17-0",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-20T01:03:03.914Z",
+      "telemetryExecutionIds": [
+        "EXE-20261020T010301473Z-48261664"
+      ],
+      "latestCheckpoint": {
+        "id": "e79f19c2a3898300a250866d",
+        "recordedAt": "2026-10-20T01:03:03.010Z",
+        "executionId": "EXE-20261020T010301473Z-48261664",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "bbecb5e0d47009c85d9f294a166690a6d45dfdb3",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "bbecb5e0d47009c85d9f294a166690a6d45dfdb3",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.16.1 to 1.17.0",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-20T01:03:03.914Z"
+    },
+    {
+      "id": "RELEASE-1-18-0",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-27T18:01:20.365Z",
+      "telemetryExecutionIds": [
+        "EXE-20261027T180117951Z-1f1d3674"
+      ],
+      "latestCheckpoint": {
+        "id": "25abd48aee1a9adc55ffd005",
+        "recordedAt": "2026-10-27T18:01:19.560Z",
+        "executionId": "EXE-20261027T180117951Z-1f1d3674",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "2212db17cc58d991842d90f9f58d98a39d0c9a4b",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "2212db17cc58d991842d90f9f58d98a39d0c9a4b",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.17.0 to 1.18.0",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-27T18:01:20.365Z"
+    },
+    {
+      "id": "WI-0047",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/VerificationPlanWire.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/VerificationSchedule.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/VerificationScheduleTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Sde.Core.Tests/VerificationCommandTests.fs"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-SDE-2026-0026--bind-evidence-freshness-per-policy.md"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/architecture/verification-schedule.md"
+        }
+      ],
+      "updatedAt": "2026-10-28T01:11:19.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261028T005653390Z-07e5a75a"
+      ],
+      "latestCheckpoint": {
+        "id": "ab6e118f9991fcc74299ae81",
+        "recordedAt": "2026-10-28T01:11:13.000Z",
+        "executionId": "EXE-20261028T005653390Z-07e5a75a",
+        "repository": "ordo",
+        "branch": "claude/eii-g-policy-aware-freshness",
+        "commit": "7177c63440db9f8ff7a3f9dd30180b380775744a",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo.git"
+        },
+        "remoteBranch": "claude/eii-g-policy-aware-freshness",
+        "remoteCommit": "7177c63440db9f8ff7a3f9dd30180b380775744a",
+        "summary": "Policy-aware freshness implemented (DF-SDE-2026-0026), 16 new tests, docs updated; full suite 947 passed/1 skipped",
+        "nextAction": "Complete WI-0047, rebuild registry, validate, push Praxis state",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-28T01:11:19.000Z",
+      "conclusion": "Policy-aware freshness bindings implemented per DF-SDE-2026-0026; negative controls pass; R5 replay: 0 reusable / 0 stale under old and new (plan binds no tests; evidence carries no input digest)"
+    },
+    {
+      "id": "RELEASE-1-19-0",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-28T12:35:49.811Z",
+      "telemetryExecutionIds": [
+        "EXE-20261028T123547495Z-b18d8715"
+      ],
+      "latestCheckpoint": {
+        "id": "36a3d4060fbee16806a092a8",
+        "recordedAt": "2026-10-28T12:35:48.939Z",
+        "executionId": "EXE-20261028T123547495Z-b18d8715",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "4f047fc89180e750576c880bdfc8a17f17646d94",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "4f047fc89180e750576c880bdfc8a17f17646d94",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.18.0 to 1.19.0",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-28T12:35:49.811Z"
+    },
+    {
+      "id": "WI-0048",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/DecisionEvents.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Construction.Tests/DecisionEventsTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Sde.Core.Tests/DecisionEventCommandTests.fs"
+        }
+      ],
+      "updatedAt": "2026-11-02T12:05:23.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261102T113626516Z-0e0b6917"
+      ],
+      "completedAt": "2026-11-02T12:05:23.000Z"
+    },
+    {
+      "id": "RELEASE-1-20-0",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-11-02T13:49:22.281Z",
+      "telemetryExecutionIds": [
+        "EXE-20261102T134919855Z-0410ff75"
+      ],
+      "latestCheckpoint": {
+        "id": "c6daf7e4e40e1397c348a2ce",
+        "recordedAt": "2026-11-02T13:49:21.384Z",
+        "executionId": "EXE-20261102T134919855Z-0410ff75",
+        "repository": "ordo",
+        "branch": "main",
+        "commit": "55beac07a3b335d65b3e0170fc355e9b82dffc61",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "main",
+        "remoteCommit": "55beac07a3b335d65b3e0170fc355e9b82dffc61",
+        "summary": "Bumped the Ordo version and its toolchain pin from 1.19.0 to 1.20.0",
+        "nextAction": "Run final completion transition",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-02T13:49:22.281Z"
+    },
+    {
+      "id": "WI-0049",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "docs/architecture/ordo-decision-events.md"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Sde.Core.Tests/DecisionEventCommandTests.fs"
+        }
+      ],
+      "updatedAt": "2026-11-02T13:56:00.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261102T135538316Z-8e39fe67"
+      ],
+      "completedAt": "2026-11-02T13:56:00.000Z",
+      "conclusion": "Documentation-only status change. The documented behaviour's tests ran green in the Ordo 1.20.0 release workflow (run 41455666284), which produced tag v1.20.0; no code changed here."
+    },
+    {
+      "id": "WI-0050",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/praxis-validation.yml"
+        }
+      ],
+      "updatedAt": "2026-11-25T18:35:06.119Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T181432185Z-a8b9389f"
+      ],
+      "latestCheckpoint": {
+        "id": "dbe6557a9d8430a522e2a6a4",
+        "recordedAt": "2026-11-25T18:34:53Z",
+        "executionId": "EXE-20261125T181432185Z-a8b9389f",
+        "repository": "ordo",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "4863438ab7368b60935b463da36ef5a992ff5a14",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "4863438ab7368b60935b463da36ef5a992ff5a14",
+        "summary": "Ordo's Praxis toolchain moved to 3.25.0 via praxis upgrade; all F# suites, distribution build and package checks pass; release bump script rehearsed green against a local bare remote under Praxis 3.25.0",
+        "nextAction": "complete the work item and open a draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-25T18:35:06.119Z"
+    },
+    {
+      "id": "WI-0051",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/ros.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Sde.Core.Tests"
+        }
+      ],
+      "updatedAt": "2026-11-26T00:35:37.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261126T003055826Z-48195a9b"
+      ],
+      "latestCheckpoint": {
+        "id": "69165fde1a51391ffaaa8104",
+        "recordedAt": "2026-11-26T00:35:34.000Z",
+        "executionId": "EXE-20261126T003055826Z-48195a9b",
+        "repository": "ordo",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "602daa968cd592fd602d2c6a2fc5dbc08c89ef37",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "602daa968cd592fd602d2c6a2fc5dbc08c89ef37",
+        "summary": "Moved Ordo's own Praxis toolchain to 3.26.0 (echelon-current 1.43.0) via praxis upgrade; Sde.Core tests 165/165, praxis registry check and validate pass.",
+        "nextAction": "Open draft PR and watch CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-26T00:35:37.000Z"
+    },
+    {
+      "id": "GH-76",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "site/assets/css/ordo.css"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Site/Diagrams.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/ui-conformance/site.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "docs/ui-conformance/evidence.json"
+        }
+      ],
+      "updatedAt": "2026-10-14T08:25:25.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261014T002833753Z-d0df46a2"
+      ],
+      "latestCheckpoint": {
+        "id": "077678f1141ebe07628f4332",
+        "recordedAt": "2026-10-14T08:25:20.000Z",
+        "executionId": "EXE-20261014T002833753Z-d0df46a2",
+        "repository": "ordo",
+        "branch": "feat/ui-conformance-2026-10",
+        "commit": "f886c91d671587b0dcad7740c2d55d9a85283688",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "feat/ui-conformance-2026-10",
+        "remoteCommit": "f886c91d671587b0dcad7740c2d55d9a85283688",
+        "summary": "Ordo site fixes (CSS, Diagrams.fs), tests/ui-conformance suite (446/446 passing), blocking pages.yml job, baseline and final evidence in docs/ui-conformance; merged with main",
+        "nextAction": "Complete GH-76, commit Praxis state, mark PR #89 ready",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-14T08:25:25.000Z"
+    },
+    {
+      "id": "WI-0052",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".github/workflows/pages.yml"
+        },
+        {
+          "type": "implementation",
+          "path": ".github/workflows/sde-distribution.yml"
+        }
+      ],
+      "updatedAt": "2026-11-30T12:17:23Z",
+      "telemetryExecutionIds": [
+        "EXE-20261130T121657337Z-458084d3"
+      ],
+      "completedAt": "2026-11-30T12:17:23Z"
+    },
+    {
+      "id": "WI-0053",
+      "type": "engineering",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "global.json"
+        },
+        {
+          "type": "ci",
+          "path": ".github/workflows/sde-distribution.yml"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Sde.Core.Tests/Sde.Core.Tests.fsproj"
+        }
+      ],
+      "updatedAt": "2026-11-30T13:23:50Z",
+      "telemetryExecutionIds": [
+        "EXE-20261130T122814890Z-7453f24d"
+      ],
+      "latestCheckpoint": {
+        "id": "d052a8d0b59028ec872099f4",
+        "recordedAt": "2026-11-30T13:13:21Z",
+        "executionId": "EXE-20261130T122814890Z-7453f24d",
+        "repository": "ordo",
+        "branch": "fix/pin-dotnet-sdk-10",
+        "commit": "87542a4753506e193609abd5648dd18120522de0",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "fix/pin-dotnet-sdk-10",
+        "remoteCommit": "87542a4753506e193609abd5648dd18120522de0",
+        "summary": "global.json pins SDK 10.0.x (latestFeature); all 10 setup-dotnet steps read it; PR #116 CI green on every workflow (setup-dotnet installed SDK 10.0.404)",
+        "nextAction": "complete WI-0053, then port the pin into PR #89's branch",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-30T13:23:50Z",
+      "conclusion": "SDK pinned to 10.0.x (latestFeature). PR #116 CI on 87542a4 green on every workflow, including all F# suites; setup-dotnet installed SDK 10.0.404. SDK 11 migration deferred to WI-0054 / GH-115."
+    },
+    {
+      "id": "WI-0055",
+      "type": "engineering",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".github/workflows/pages.yml"
+        },
+        {
+          "type": "tests",
+          "path": "tests/ui-conformance/package.json"
+        }
+      ],
+      "updatedAt": "2026-11-30T13:31:10Z",
+      "telemetryExecutionIds": [
+        "EXE-20261130T132541389Z-e35b2500"
+      ],
+      "latestCheckpoint": {
+        "id": "541525b9d2e80be7f422d775",
+        "recordedAt": "2026-11-30T13:31:08Z",
+        "executionId": "EXE-20261130T132541389Z-e35b2500",
+        "repository": "ordo",
+        "branch": "feat/ui-conformance-2026-10",
+        "commit": "a6970ac362d11c129a751aa1e808a2431840f36e",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "feat/ui-conformance-2026-10",
+        "remoteCommit": "a6970ac362d11c129a751aa1e808a2431840f36e",
+        "summary": "#116 merged into the branch (0c1008c); UI conformance job installs the global.json SDK; #89 CI on a6970ac green including UI conformance",
+        "nextAction": "complete WI-0055, registry build, validate, push",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-30T13:31:10Z",
+      "conclusion": "UI conformance job reads global.json; #89 CI on a6970ac green on every check, including UI conformance and F# build and tests"
+    },
+    {
+      "id": "WI-0056",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "scripts/install-native.sh"
+        },
+        {
+          "type": "tests",
+          "path": "tests/installer/test-install-native.sh"
+        }
+      ],
+      "updatedAt": "2026-12-01T18:24:41Z",
+      "telemetryExecutionIds": [
+        "EXE-20261201T182424513Z-28436bd5"
+      ],
+      "completedAt": "2026-12-01T18:24:41Z"
     }
   ]
 }

@@ -4,7 +4,7 @@ title: Executable Ordo v0.1 requirement traceability
 status: draft
 version: 0.1.0
 created: 2026-09-18
-updated: 2026-09-18
+updated: 2026-09-20
 related_documents:
   - docs/architecture/executable-ordo.md
   - research/decisions/DF-SDE-2026-0006--introduce-executable-ordo-primitives.md
@@ -102,6 +102,115 @@ assembly-level check behind it.
 | ORDO-0205, 3-073, 3-075, 3-076 — functional core, async and cancellation only at the boundary | Implemented | only `Resolve`, `Replay` and the adapter are asynchronous | `SliceTests` — cancellation |
 | ORDO-4101, 4102, 3-077 — no reflection-heavy design | Already satisfied | no reflection outside the architecture tests | `ArchitectureTests` |
 | ORDO-4201, 3-238 — no paid service for build or test | Implemented | the live test skips itself | the suite |
+
+## GH-20 next-pass implementation — versioned state identity
+
+Authority: `DF-SDE-2026-0007`, `DF-SDE-2026-0013`.
+
+| Requirement | Status | Implementation | Test |
+|---|---|---|---|
+| Domain-defined state-view schema identity/version | Implemented | `StateViewSchema` in `src/Ordo.Core/StateIdentity.fs` | `CoreTests` — constructor rules and schema-version identity |
+| Fingerprint entire selected view plus schema identity/version | Implemented | `StateFingerprint.ofView` hashes the canonical schema+view envelope | `CoreTests` — field-order stability, relevant changes, schema changes, ambient-state projection |
+| No selective invalidation/fingerprinting | Implemented by absence | Ordo receives a domain-selected view and hashes all of it | `CoreTests` — ambient state outside the projected view has no effect |
+| State-snapshot wire v2 | Implemented | `StateSnapshotSchemaVersion = 2`; explicit `viewSchema` member | `WireTests` — v2 round trip and tamper rejection |
+| Immutable v1 historical readability | Implemented | v1 decoder verifies the original view-only fingerprint and returns `ViewSchema=None`; re-encoding preserves v1 | `WireTests` — legacy fixture |
+| Legacy history cannot authorize new work | Implemented | `DecisionRequest.create` refuses unversioned state; `Transition.evaluate` emits `UnversionedCurrentState` | `WireTests`, `CoreTests` |
+| Unrelated wire records remain schema v1 | Implemented | state snapshots version independently; evidence/obligation wire schema remains v1 | `WireTests` — existing schema-version refusal test remains scoped to `SchemaVersion` |
+
+The migration is intentionally non-destructive: no v1 record is rewritten or re-fingerprinted under v2 semantics. A new action requires recapturing current state with a current `StateViewSchema`.
+
+## GH-21 next-pass implementation — derived evidence closure
+
+Authority: `DF-SDE-2026-0009`.
+
+| Requirement | Status | Implementation | Test |
+|---|---|---|---|
+| Deterministic transitive closure of selected evidence | Implemented | `EvidenceDependency.closure` in `src/Ordo.Core/Evidence.fs` | `CoreTests` — dependency-first ordering and caller-order independence |
+| Valid shared dependencies | Implemented | visited-set traversal deduplicates shared inputs without treating them as cycles | `CoreTests` — shared dependency case |
+| Missing Derived input refused | Implemented | `MissingEvidenceDependency` | `CoreTests`; `DecisionTests` request-boundary rejection |
+| Direct self-cycle refused | Implemented | `EvidenceDependencyCycle` with repeated start/end id | `CoreTests` |
+| Multi-node cycle refused | Implemented | path-aware Derived traversal | `CoreTests` — A -> B -> C -> A |
+| Duplicate evidence identity refused | Implemented | `DuplicateEvidenceId` before traversal | `CoreTests` |
+| New decision requests require structurally closed provenance | Implemented | `DecisionRequest.create` maps dependency errors to `InvalidEvidenceDependencies` | `DecisionTests` |
+| No generic relationship graph | Implemented by scope | only `EvidenceKind.Derived` is traversed; correction/supersession/history relations are untouched | source/API surface |
+
+Closure validation is structural, not epistemic: it does not claim that a derivation is correct, only that its declared inputs exist and form a reconstructable acyclic derivation.
+
+## GH-22 next-pass implementation — scoped context coverage
+
+Authority: `DF-SDE-2026-0008`, `DF-SDE-2026-0014`, `EX-SDE-2026-0006`.
+
+| Requirement | Status | Implementation | Test |
+|---|---|---|---|
+| Contract/domain-defined named scopes | Implemented | `CoverageScope` in `src/Ordo.Core/Coverage.fs` | `CoreTests` |
+| Complete / Partial / Unknown are distinct | Implemented | closed `CoverageStatus` union | `CoreTests`, `WireTests` |
+| Multiple scopes per decision | Implemented | `DecisionRequest.Coverage : ContextCoverageClaim list` | Strata mixed-dimension slice test |
+| Coverage backed by provenance | Implemented | every claim requires one or more Evidence IDs; request construction verifies they exist | `DecisionTests`, `WireTests` |
+| Contract may require Complete named scope | Implemented | `DecisionContract.RequiredCoverage` / `requiringCoverage` | `SliceTests` |
+| Required missing/Partial/Unknown coverage stops provider execution | Implemented | `InsufficientCoverage` and `Resolve.execute` preflight | `SliceTests` |
+| Partial != Unknown | Implemented | distinct `CoveragePartial` / `CoverageUnknown` failures | Strata and Time Tracking scenario tests |
+| Provider sees coverage explicitly | Implemented | `ProviderCoverage`, separate `<coverage>` block in Anthropic adapter | `AdapterTests`, `SliceTests` |
+| Stable wire vocabulary | Implemented | `ordo.context-coverage` and `ordo.coverage-requirement` schema v1 | `WireTests` |
+| No global completeness flag or inference | Implemented by API shape | only explicit scoped claims can be Complete | source/API surface |
+| Evidence-only alternative rejected | Governed | EX-SDE-2026-0006 / DF-SDE-2026-0014 | repository-backed spike |
+
+The Strata scenario proves one request may legitimately contain `relations = Complete` and `relation_access = Partial`. The Time Tracking scenario proves an unreadable current reference catalog is `Unknown`, not an empty Complete catalog. Inactive historical references and restore-overlap rules remain ordinary domain state rather than being absorbed into coverage.
+
+## GH-23 next-pass implementation — unknown effects and Capability trust boundary
+
+Authority: `DF-SDE-2026-0010`, `DF-SDE-2026-0011`.
+
+| Requirement | Status | Implementation | Test |
+|---|---|---|---|
+| Succeeded / Failed / Unknown remain distinct | Implemented | `ExternalEffectOutcome` in `src/Ordo.Core/ExternalEffect.fs` | `CoreTests` |
+| Unknown always creates reconciliation work | Implemented | `ExternalEffect.recordOutcome` -> `ReconciliationRequired` + `ReconcileExternalEffect` | `CoreTests` |
+| Blind retry is not inferred | Implemented | `RetrySafetyNotEstablished` is the default semantic value | `CoreTests` |
+| Retry may be considered only when host supplies external-contract proof | Implemented | `RetrySafeByExternalContract basis` / `mayRepeatBeforeReconciliation` | `CoreTests` |
+| Retry safety does not erase reconciliation | Implemented | Unknown always creates obligation independent of retry-safety value | `CoreTests` |
+| Reconciliation can gate later domain action | Implemented | existing obligation-aware transition requirement consumes named reconciliation obligation | `CoreTests` |
+| Effect identity survives wire obligation form | Implemented | `reconcile-external-effect` token + `effectId` | `WireTests` |
+| Ordo performs no effect/probe I/O | Implemented by boundary | `ExternalEffect` is pure Core semantics only | architecture tests |
+| Capability explicitly means host-supplied semantic authority | Implemented | `Capability.fs` public comments and architecture docs | source/API review |
+| Capability remains independent from provider/confidence | Preserved | existing `CapabilitySet` and Gate/Transition checks unchanged | invariant/architecture tests |
+
+The application still owns effect execution, idempotency-key mechanics, compensation, reconciliation probes, and storage-specific conflict behavior. Ordo only preserves the semantic fact that the outcome is Unknown and that reconciliation remains required.
+
+## GH-24 next-pass implementation — negative knowledge
+
+Authority: `DF-SDE-2026-0012`, `DF-SDE-2026-0015`, `EX-SDE-2026-0007`.
+
+| Requirement | Status | Implementation | Test |
+|---|---|---|---|
+| Reusable negative observation has typed minimum provenance | Implemented | `NegativeObservation` in `src/Ordo.Core/NegativeKnowledge.fs` | `CoreTests` |
+| Target, scope, method, state reference required | Implemented | smart constructor | `CoreTests` |
+| Query optional; exclusions/errors explicit | Implemented | typed fields | `WireTests` |
+| Evidence owns identity/source/time/basis | Preserved | NegativeObservation is Evidence content, not a new EvidenceKind | API shape |
+| Coverage owns completeness | Preserved | `ContextCoverageClaim` paired by scope + EvidenceId provenance | `CoreTests` |
+| Partial/Unknown cannot support absence | Implemented | `NegativeObservationCoverageNotComplete` | Strata/Time Tracking scenario tests |
+| Scope mismatch cannot support absence | Implemented | `NegativeObservationScopeMismatch` | `CoreTests` |
+| Unrelated Evidence cannot support absence | Implemented | provenance must cite the Evidence ID and the Evidence content must equal the supplied `NegativeObservation`; `NegativeObservationNotCoverageProvenance` / `NegativeObservationEvidenceContentMismatch` | `CoreTests` |
+| Stable reusable content wire | Implemented | `ordo.negative-observation` schema v1 | `WireTests` |
+| No universal absence/status ontology | Implemented by scope | no new EvidenceKind or Absent/Unavailable/NotCompared union | source/API surface |
+
+Strata's not-compared false-clean case is explicitly not a NegativeObservation because the comparison did not run. Time Tracking's failed reference pull cannot support absence because coverage is Unknown. HelixNote's Measurement.UnitMissing remains a domain fact about source omission, not a search observation.
+
+## GH-25 next-pass implementation — observation v2 and SDE 1.3.0 distribution
+
+Authority: `DF-SDE-2026-0013`, `docs/architecture/ordo-next-pass-implementation-plan.md`.
+
+| Requirement | Status | Implementation | Test |
+|---|---|---|---|
+| New observation semantics use a new wire schema | Implemented | `ResolutionObservation.SchemaVersion = 2` | `SliceTests` asserts schema v2 |
+| Audit records identify the state-view schema used | Implemented | `ResolutionObservation.StateViewSchema` and `stateViewSchema` wire member | `SliceTests` |
+| Scoped coverage is present in observations/audit output | Implemented | `ResolutionObservation.Coverage`; emitted even when incomplete coverage stops provider execution | `SliceTests` partial and mixed-scope cases |
+| Existing state-snapshot v1 history remains historical | Preserved | state-snapshot v1 decoding/round-trip remains unchanged; new authorization still requires a versioned snapshot | `WireTests` legacy fixture |
+| SDE distribution carries accepted decision/evidence doctrine | Implemented | `distribution/DISTRIBUTION-MAP.json` -> `.sde/architecture/DECISION-AND-EVIDENCE-SEMANTICS.md` | `LifecycleTests`, packed-artifact test |
+| SDE package minor version reflects additive methodology change | Implemented | `@echelon-foundry/sde` 1.3.0 | version/contract/package tests |
+| 1.2.0 -> 1.3.0 upgrade is additive and dry-runnable | Implemented | payload replacement only; configuration remains v2 | `LifecycleTests` release-specific dry-run/apply case |
+| Package matrix and documented quick start | Release gate | GitHub Actions `SDE distribution` | Ubuntu Node 18/20/22, macOS Node 22, Windows Node 22, quick start |
+| Live provider | Explicitly separate | no live-provider result is inferred from normal CI | `LiveAdapterTests` remains opt-in |
+
+The SDE package version and executable Ordo wire versions remain independent. SDE 1.3.0 installs methodology; `ordo.resolution-observation` schema v2 identifies the new audit shape. Neither version is used as a substitute for the other.
 
 ## Class B — before ROS integration
 

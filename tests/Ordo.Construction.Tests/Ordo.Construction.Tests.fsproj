@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Ordo.Construction.Tests</AssemblyName>
+    <RootNamespace>Ordo.Construction.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <GenerateProgramFile>true</GenerateProgramFile>
+  </PropertyGroup>
+
+  <!--
+    The golden outputs are compiled here, in tier order, under the
+    repository's TreatWarningsAsErrors. That is the "generated F# compiles"
+    evidence, and it lets behavior tests call the generated code with
+    ordinary types. GoldenTests prove the engine still produces these exact
+    bytes; a golden file is never edited to make a test pass.
+  -->
+  <ItemGroup>
+    <Compile Include="Golden/time-entry-timer/generated/Timer/Timer.Model.g.fs" />
+    <Compile Include="Golden/time-entry-timer/generated/Timer/Timer.Transition.g.fs" />
+    <Compile Include="Golden/time-entry-timer/generated/Timer/Timer.Orchestration.g.fs" />
+    <Compile Include="Golden/door-synthetic/generated/Door/Door.Model.g.fs" />
+    <Compile Include="Golden/door-synthetic/generated/Door/Door.Transition.g.fs" />
+    <Compile Include="Golden/door-synthetic/generated/Door/Door.Orchestration.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v2-remain/generated/TimerRemain/TimerRemain.Model.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v2-remain/generated/TimerRemain/TimerRemain.Transition.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v2-remain/generated/TimerRemain/TimerRemain.Orchestration.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v2-proceed/generated/TimerProceed/TimerProceed.Model.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v2-proceed/generated/TimerProceed/TimerProceed.Transition.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v2-proceed/generated/TimerProceed/TimerProceed.Orchestration.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v2-unresolved/generated/TimerUnresolved/TimerUnresolved.Model.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v2-unresolved/generated/TimerUnresolved/TimerUnresolved.Transition.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v2-unresolved/generated/TimerUnresolved/TimerUnresolved.Orchestration.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v3-open/generated/TimerOpen/TimerOpen.Model.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v3-open/generated/TimerOpen/TimerOpen.Transition.g.fs" />
+    <Compile Include="Golden/time-entry-timer-v3-open/generated/TimerOpen/TimerOpen.Orchestration.g.fs" />
+    <Compile Include="Golden/gate-synthetic-v4/generated/Gate/Gate.Model.g.fs" />
+    <Compile Include="Golden/gate-synthetic-v4/generated/Gate/Gate.Transition.g.fs" />
+    <Compile Include="../Ordo.Tests/FsiProbe.fs" Link="FsiProbe.fs" />
+    <Compile Include="Fixtures.fs" />
+    <Compile Include="GoldenTests.fs" />
+    <Compile Include="EngineTests.fs" />
+    <Compile Include="TimerSmokeTests.fs" />
+    <Compile Include="DoorBehaviorTests.fs" />
+    <Compile Include="EffectFailureTests.fs" />
+    <Compile Include="CompileNegativeTests.fs" />
+    <Compile Include="DefaultPlanConstructionTests.fs" />
+    <Compile Include="ClassifiedConstructionTests.fs" />
+    <Compile Include="CodedBranchingConstructionTests.fs" />
+    <Compile Include="PatternRecognitionTests.fs" />
+    <Compile Include="DecisionEventsTests.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Ordo.Core/Ordo.Core.fsproj" />
+    <ProjectReference Include="../../src/Ordo.Construction/Ordo.Construction.fsproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>

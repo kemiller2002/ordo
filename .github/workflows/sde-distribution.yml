@@ -37,12 +37,15 @@ env:
 jobs:
   unit-tests:
     name: F# build and tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
+          # global.json pins the SDK (10.0.x); 8.0.x supplies the net8.0
+          # runtime the projects target and their tests run on.
           dotnet-version: "8.0.x"
+          global-json-file: global.json
       - name: Build the execution package
         run: npm run build:payload
         working-directory: distribution
@@ -51,7 +54,7 @@ jobs:
 
   pack:
     name: Build all runtimes and pack
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Every supported platform's executable cross-compiles from this one
     # Linux job, so the published tarball is produced once and the matrix
     # below tests that exact artifact rather than a per-OS rebuild.
@@ -59,7 +62,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
+          # global.json pins the SDK (10.0.x); 8.0.x supplies the net8.0
+          # runtime the projects target and their tests run on.
           dotnet-version: "8.0.x"
+          global-json-file: global.json
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -130,14 +136,17 @@ jobs:
   quick-start:
     name: Documented quick start works from the packed artifact
     needs: pack
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # The commands in README.md's quick start are executed here exactly as
     # documented, so a README example cannot drift from what the package does.
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
+          # global.json pins the SDK (10.0.x); 8.0.x supplies the net8.0
+          # runtime the projects target and their tests run on.
           dotnet-version: "8.0.x"
+          global-json-file: global.json
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

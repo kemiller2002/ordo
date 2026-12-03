@@ -28,6 +28,8 @@ let overview (version: string) =
       "  verify      Validate that the capability is correctly installed. Read-only."
       "  upgrade     Move an existing installation to this release's version."
       "  doctor      Diagnose problems and explain how to fix them. Read-only."
+      "  boundary    `boundary assess`: report boundary amplification for one work item. Read-only."
+      "  verification `verification schedule`: deterministic schedule over an admitted verification plan. Read-only."
       ""
       "Options:" ]
     @ commonOptions
@@ -39,6 +41,7 @@ let overview (version: string) =
         "  3  no packaged executable for this platform"
         "  4  the packaged executable could not be started"
         "  5  --check found that changes are required"
+        "  6  boundary assess: an input document is unreadable or invalid"
         ""
         "Examples:"
         sprintf "  npx %s init" Packaging.packageName
@@ -115,6 +118,15 @@ let private verifyHelp =
       "Options:"
       "  --strict        Treat structural findings as failures, and require the"
       "                  installation to be at the current configuration version."
+      "  --integrity-only"
+      "                  The adoption gate. Fail closed on every installation-"
+      "                  integrity condition: not installed, missing, modified or"
+      "                  undeclared managed files, an unusable structural"
+      "                  configuration, an older configuration version, an"
+      "                  installed version other than this CLI's, and a"
+      "                  .echelon/toolchain.json ordo pin that is absent or names"
+      "                  another release. Structural findings are reported as"
+      "                  review signals and do not fail. Excludes --strict."
       "  --json          Emit the report as JSON."
       "  --verbose       List every finding and problem in full."
       ""
@@ -124,7 +136,8 @@ let private verifyHelp =
       ""
       "Examples:"
       "  sde verify"
-      "  sde verify --strict --json" ]
+      "  sde verify --strict --json"
+      "  sde verify --integrity-only --json" ]
 
 let private upgradeHelp =
     [ "sde upgrade"
@@ -178,6 +191,99 @@ let private doctorHelp =
       "  sde doctor"
       "  sde doctor --json" ]
 
+let private boundaryHelp =
+    [ "sde boundary assess"
+      ""
+      "Report whether one work item's change crossed architectural boundaries"
+      "it did not declare. Read-only; needs no installation."
+      ""
+      Args.boundaryUsage
+      ""
+      "Inputs (repository-owned, versioned JSON):"
+      "  --map FILE        ordo.boundary-map/1: path globs to boundaries and layers,"
+      "                    import indicators, orchestration globs."
+      "  --expected FILE   ordo.boundary-expectation/1: the work item's declared"
+      "                    boundaries, optional write set and approved expansions."
+      "  --changed FILE    ordo.changed-files/1, or plain text with one path per"
+      "                    line (for example `git diff --name-only base...HEAD`)."
+      "  --policy FILE     ordo.boundary-policy/1 threshold overrides (optional;"
+      "                    defaults apply otherwise)."
+      "  --root DIR        Read changed F#/C# files under DIR to extract imports."
+      "  --json            Emit one ordo.boundary-amplification/1 document."
+      ""
+      "Every changed path is classified into a boundary or reported as"
+      "unclassified. Signals ORDO-BA-001..010 carry their evidence; the risk"
+      "level (low, elevated, high) and the recommendation (no-action,"
+      "consider-split-along, require-design-review) are advisory. An approved"
+      "expansion downgrades the recommendation and stays visible."
+      ""
+      "Exit codes:"
+      "  0  assessed (whatever the risk level; gating is the consumer's decision)"
+      "  2  arguments were not understood"
+      "  6  an input document is unreadable, malformed or inconsistent"
+      ""
+      "Examples:"
+      "  git diff --name-only origin/main...HEAD > changed.txt"
+      "  sde boundary assess --map .ordo/boundaries.json --expected expectation.json --changed changed.txt --json" ]
+
+let private verificationHelp =
+    [ "sde verification schedule"
+      ""
+      "Orders the work an admitted indy-init.verification-plan/1 implies and emits one"
+      "ordo.verification-schedule/1 document (canonical JSON, no timestamp: the same"
+      "inputs always give the same bytes). Praxis admits the plan; this command"
+      "schedules it and grants nothing."
+      ""
+      Args.verificationUsage
+      ""
+      "  --plan FILE               the admitted plan"
+      "  --expected-digest HEX     refuse a plan whose planIdentity.digest differs"
+      "  --evidence-manifest FILE  causa.acceptance-evidence-manifest/1; each entry's"
+      "                            bytes are checked against its sha256"
+      "  --source-sha SHA          candidate source commit evidence must be bound to"
+      "  --run-id ID               run evidence must belong to"
+      "  --reuse-context FILE      ordo.verification-reuse-context/1 (rehearsalId and"
+      "                            per-requirement inputDigests): lets deterministic"
+      "                            evidence of another run count when its input"
+      "                            digest, plan digest and rehearsal id all match"
+      "  --output FILE             also write the schedule to FILE"
+      ""
+      "Ranking: most mandatory (P0) acceptance unblocked first, then most transitive"
+      "dependents, then requirement id. Ranking never removes a requirement;"
+      "dependency cycles are reported. Exit 0 scheduled, 1 refused, 2 usage."
+      ""
+      "Freshness (DF-SDE-2026-0026): FP-LIVE-PER-COMMIT, FP-REVIEW-PER-COMMIT and"
+      "FP-PROCESS-THIS-RUN evidence binds to integrity, runId and sourceSha and is never"
+      "reused. FP-DETERMINISTIC-INPUT-DIGEST"
+      "evidence binds to the same, or is reused when the plan declares the policy"
+      "reusable and the evidence carries input_digest, plan_digest and rehearsal_id"
+      "matching the reuse context and plan. An unknown policy refuses the plan." ]
+
+let private eventsHelp =
+    [ "sde events"
+      ""
+      "Ordo decision events (ordo.decision-event/1): an append-only JSONL log of"
+      "pattern evaluation, selection, agent execution and independent verification,"
+      "each a separate event. `sde ecir recognize --events FILE` (or the"
+      "ORDO_DECISION_EVENTS environment variable) records evaluation and selection;"
+      "nothing else is ever recorded on anyone's behalf. A selection is not an"
+      "execution, and an execution is not a verification."
+      ""
+      Args.eventsUsage
+      ""
+      "  record-execution     what an executor reports it did with a decision or packet"
+      "  record-verification  an independent verdict, typed or read from a Dokimos"
+      "                       receipt (dokimos.completion-verification or"
+      "                       dokimos.recognition-audit/1)"
+      "  summarize            ordo.decision-summary/1: counts, match rate, fallback,"
+      "                       and what is unknown (unexecuted, unverified, corrupt)"
+      ""
+      "Only identifiers, enumerations, digests, counts and durations are written:"
+      "never requirement text, prompts or source content. Identifiers that look like"
+      "credentials are refused. Correlation comes from ORDO_RUN_ID/PRAXIS_TELEMETRY_RUN_ID,"
+      "ORDO_SESSION_ID/CLAUDE_CODE_SESSION_ID and ORDO_WORK_ITEM/PRAXIS_WORK_ITEM."
+      "A recognition never fails because its events could not be written; it warns." ]
+
 let forCommand (name: string) (version: string) =
     match name with
     | "init" -> initHelp
@@ -186,4 +292,7 @@ let forCommand (name: string) (version: string) =
     | "upgrade"
     | "update" -> upgradeHelp
     | "doctor" -> doctorHelp
+    | "boundary" -> boundaryHelp
+    | "verification" -> verificationHelp
+    | "events" -> eventsHelp
     | _ -> overview version

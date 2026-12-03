@@ -45,6 +45,7 @@ env:
 
 jobs:
   validate:
+    if: vars.NPM_PUBLISH_ENABLED == 'true'
     name: Validate (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -55,7 +56,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
+          # global.json pins the SDK (10.0.x); 8.0.x supplies the net8.0
+          # runtime the projects target and their tests run on.
           dotnet-version: "8.0.x"
+          global-json-file: global.json
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -78,7 +82,7 @@ jobs:
   publish:
     name: Publish
     needs: validate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: distribution
@@ -86,7 +90,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
+          # global.json pins the SDK (10.0.x); 8.0.x supplies the net8.0
+          # runtime the projects target and their tests run on.
           dotnet-version: "8.0.x"
+          global-json-file: global.json
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

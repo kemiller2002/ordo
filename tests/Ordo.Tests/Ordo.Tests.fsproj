@@ -26,6 +26,25 @@
     <Compile Include="LiveAdapterTests.fs" />
     <Compile Include="ArchitectureTests.fs" />
     <Compile Include="InvariantTests.fs" />
+    <Compile Include="ExecutionGovernanceTests.fs" />
+    <Compile Include="BoundaryAmplificationTests.fs" />
+    <Compile Include="ExecutionContractTests.fs" />
+    <Compile Include="ConstructionIrTests.fs" />
+    <Compile Include="ConstructionIrWireTests.fs" />
+    <Compile Include="ConstructionIrFixtureTests.fs" />
+    <Compile Include="ConstructibilityAdmissionTests.fs" />
+    <Compile Include="FsiProbe.fs" />
+    <Compile Include="ConstructionPlanTests.fs" />
+    <Compile Include="ConstructionPlanAdversarialTests.fs" />
+    <Compile Include="ConstructionClassificationTests.fs" />
+    <Compile Include="ConstructionCoverageTests.fs" />
+    <Compile Include="ConstructionVocabulary4Tests.fs" />
+    <Compile Include="ConstructionConflictResolutionTests.fs" />
+    <Compile Include="ConstructionDecisionsV3Tests.fs" />
+    <Compile Include="ConstructionPlanConsensusTests.fs" />
+    <Compile Include="ConstructionDefaultPlanTests.fs" />
+    <Compile Include="ConstructionLedgerTests.fs" />
+    <Compile Include="VerificationScheduleTests.fs" />
   </ItemGroup>
 
   <ItemGroup>

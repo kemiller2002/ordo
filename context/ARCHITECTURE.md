@@ -15,6 +15,8 @@ root README links here rather than creating a competing `SDE-MAP.md`.
 | Distribution package | generated execution package and installer/verifier | `distribution/` | `distribution/DISTRIBUTION-MAP.json` and `distribution/README.md` |
 | Public website | the Ordo site: content, evidence manifest, generator, validator | `site/`, `src/Ordo.Site/`, `tests/Ordo.Site.Tests/` | `site/README.md` |
 | Executable Ordo | runtime primitives for resolution modes, evidence, capabilities, obligations, bounded decisions, transitions and observation | `src/Ordo.Core/`, `src/Ordo.Decisions/`, `src/Ordo.Providers.Anthropic/`, `tests/Ordo.Tests/` | `docs/architecture/executable-ordo.md` |
+| Construction by design | ECIR, typed construction plans and the deterministic Four-Tier workflow constructor | `src/Ordo.Core/Construction*.fs`, `src/Ordo.Construction/`, `tests/Ordo.Construction.Tests/`, `tests/fixtures/construction/` | `docs/architecture/ecir-v1.md`, `docs/architecture/construction-plan-v1.md`, `docs/architecture/construction-plan-consensus.md`, `docs/architecture/construction-default-plan.md`, `docs/architecture/construction-engine-v1.md` |
+| Verification scheduling | deterministic schedule over an admitted compiled verification plan: blockers, dependencies, cycles, stale evidence, parallel waves | `src/Ordo.Core/VerificationSchedule*.fs`, `src/Ordo.Core/VerificationPlanWire.fs`, `src/Sde.Cli/Verification.fs`, `tests/Ordo.Tests/VerificationScheduleTests.fs`, `tests/fixtures/verification-plan/` | `docs/architecture/verification-schedule.md` |
 | Supplied source documents | verbatim externally supplied inputs this repository executed, kept as provenance rather than as governance | `input-documents/` | `input-documents/README.md` |
 
 This repository contains methodology domains rather than application
@@ -93,6 +95,43 @@ belongs to whichever ROS work item executes the validation.
   prohibited per `framework/policies/OUTPUT-POLICY.md`).
 - Feature manifests and nested agent instructions are navigation layers. They
   point to semantic authority and must not restate it.
+- `Ordo.Construction` depends on `Ordo.Core` only, performs no file,
+  network or process effects, and accepts only a `ValidatedPlan`; asserted in
+  `tests/Ordo.Construction.Tests/EngineTests.fs`.
+- Under construction vocabulary 2, the plan declares what a failed or unknown
+  effect means (`onFailure`) and the generated orchestration applies it;
+  handwritten host code does not decide it (`DF-SDE-2026-0020`); asserted in
+  `tests/Ordo.Construction.Tests/EffectFailureTests.fs`.
+- Combining independent plans (`ConstructionPlanConsensus.combine`) keeps
+  only structure every draft proposed, turns any other proposal into an
+  explicit unresolved disagreement, keeps every question, never votes by
+  majority and refuses rather than repairs an invalid result
+  (`DF-SDE-2026-0021`); asserted in
+  `tests/Ordo.Tests/ConstructionPlanConsensusTests.fs`.
+- A default plan (`ConstructionDefaultPlan.generateDefaultPlan`) is generated
+  only from the prepared cohort, approved `ordo.construction-decisions/1`
+  records and the vocabulary. What they leave open becomes a typed
+  `ordo.construction-obligations/1` obligation, and a missing essential
+  decision is a refusal. Asserted in
+  `tests/Ordo.Tests/ConstructionDefaultPlanTests.fs`.
+- The requirements ledger (`ConstructionLedger.buildLedger`,
+  `ordo.requirements-ledger/1`) gives every manifest requirement exactly one
+  derived row with resolution classes and a final disposition. Nothing is
+  implemented outside a supplied plan or without independent acceptance, and
+  no open domain decision is closed without a program-level approved
+  decision. Asserted in `tests/Ordo.Tests/ConstructionLedgerTests.fs`.
+- The verification schedule (`VerificationSchedule.schedule`,
+  `ordo.verification-schedule/1`) is a pure function of the admitted plan and
+  the caller-supplied subject: same inputs, same bytes. It keeps every plan
+  requirement (the priority heuristic orders, never excludes), reports
+  dependency cycles and dependencies outside the plan instead of dropping
+  them, and never counts stale evidence as satisfying an obligation.
+  Freshness is bound per policy (`DF-SDE-2026-0026`): only
+  FP-DETERMINISTIC-INPUT-DIGEST evidence may be reused across runs, and only
+  when its input digest, plan digest and rehearsal id all match supplied
+  current values; an unknown policy refuses the plan. Plan
+  admission (identity, digest, provenance) stays with Praxis. Asserted in
+  `tests/Ordo.Tests/VerificationScheduleTests.fs`.
 - Executable Ordo must not depend on ROS, and `Ordo.Core` must not depend on
   any model-provider SDK. Both are asserted against the loaded assemblies in
   `tests/Ordo.Tests/ArchitectureTests.fs` rather than by review.

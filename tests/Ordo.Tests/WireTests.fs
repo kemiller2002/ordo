@@ -6,6 +6,8 @@ open Xunit
 open Ordo.Core.Json
 open Ordo.Core.Identifiers
 open Ordo.Core.Evidence
+open Ordo.Core.Coverage
+open Ordo.Core.NegativeKnowledge
 open Ordo.Core.Obligation
 open Ordo.Core.StateIdentity
 open Ordo.Core.Wire
@@ -57,14 +59,116 @@ let ``a requirement with no freshness rule round-trips as having none`` () =
     | Error error -> failwithf "decoding failed: %A" error
 
 [<Fact>]
+let ``coverage requirement and claim keep their scope status and provenance on the wire`` () =
+    let scope = ok (CoverageScope.create "strata.relations")
+    let requirement = CoverageRequirement.complete scope "relations must be complete"
+    let claim = ok (ContextCoverageClaim.create scope Partial [ diagnosticEvidence.Id; diffEvidence.Id ])
+
+    match roundTrip encodeCoverageRequirement decodeCoverageRequirement requirement with
+    | Ok decoded -> Assert.Equal(requirement, decoded)
+    | Error error -> failwithf "coverage requirement decoding failed: %A" error
+
+    match roundTrip encodeContextCoverageClaim decodeContextCoverageClaim claim with
+    | Ok decoded ->
+        Assert.Equal(claim.Scope, decoded.Scope)
+        Assert.Equal(Partial, decoded.Status)
+        Assert.Equal<EvidenceId list>(claim.Provenance, decoded.Provenance)
+    | Error error -> failwithf "coverage claim decoding failed: %A" error
+
+[<Fact>]
+let ``coverage wire refuses unknown statuses and claims with no provenance`` () =
+    let scope = ok (CoverageScope.create "scope")
+    let claim = ok (ContextCoverageClaim.create scope Complete [ diagnosticEvidence.Id ])
+
+    let unknownStatus =
+        match encodeContextCoverageClaim claim with
+        | JObject members ->
+            JObject(
+                members
+                |> List.map (fun (name, value) ->
+                    if name = "status" then name, JString "mostly-complete" else name, value)
+            )
+        | other -> other
+
+    match decodeContextCoverageClaim unknownStatus with
+    | Error(UnknownVariant("status", "mostly-complete")) -> ()
+    | other -> failwithf "expected unknown coverage status refusal, got %A" other
+
+    let noProvenance =
+        match encodeContextCoverageClaim claim with
+        | JObject members ->
+            JObject(
+                members
+                |> List.map (fun (name, value) ->
+                    if name = "provenanceEvidenceIds" then name, JArray [] else name, value)
+            )
+        | other -> other
+
+    match decodeContextCoverageClaim noProvenance with
+    | Error(InvalidField("$.provenanceEvidenceIds", _)) -> ()
+    | other -> failwithf "expected empty coverage provenance refusal, got %A" other
+
+[<Fact>]
+let ``negative observation preserves target method state exclusions and errors on the wire`` () =
+    let scope = ok (CoverageScope.create "repository.files")
+    let observation =
+        ok (
+            NegativeObservation.create
+                "config.json"
+                scope
+                "git-tree-scan"
+                (Some "path=config.json")
+                "commit:abc123"
+                [ "vendor/" ]
+                [ "submodule unavailable" ]
+        )
+
+    match roundTrip encodeNegativeObservation decodeNegativeObservation observation with
+    | Ok decoded ->
+        Assert.Equal(observation.Target, decoded.Target)
+        Assert.Equal(observation.Scope, decoded.Scope)
+        Assert.Equal(observation.Method, decoded.Method)
+        Assert.Equal(observation.Query, decoded.Query)
+        Assert.Equal(observation.StateReference, decoded.StateReference)
+        Assert.Equal<string list>(observation.Exclusions, decoded.Exclusions)
+        Assert.Equal<string list>(observation.Errors, decoded.Errors)
+    | Error error -> failwithf "negative observation decoding failed: %A" error
+
+[<Fact>]
+let ``negative observation wire refuses malformed minimum fields`` () =
+    let scope = ok (CoverageScope.create "scope")
+    let observation = ok (NegativeObservation.create "target" scope "method" None "state" [] [])
+
+    let noTarget =
+        match encodeNegativeObservation observation with
+        | JObject members ->
+            JObject(
+                members
+                |> List.map (fun (name, value) ->
+                    if name = "target" then name, JString "" else name, value)
+            )
+        | other -> other
+
+    match decodeNegativeObservation noTarget with
+    | Error(InvalidField("$", _)) -> ()
+    | other -> failwithf "expected empty negative target refusal, got %A" other
+
+[<Fact>]
 let ``a state snapshot is refused if its stored fingerprint disagrees with its view`` () =
     let snapshot = snapshotOf (siteState "Transition.fs" Unclassified "r1")
 
     match roundTrip encodeStateSnapshot decodeStateSnapshot snapshot with
     | Ok decoded ->
+        Assert.Equal(snapshot.ViewSchema, decoded.ViewSchema)
         Assert.Equal(snapshot.Fingerprint, decoded.Fingerprint)
         Assert.Equal(snapshot.View, decoded.View)
     | Error error -> failwithf "decoding failed: %A" error
+
+    match encodeStateSnapshot snapshot with
+    | JObject members ->
+        Assert.Contains(("schemaVersion", JInt(int64 StateSnapshotSchemaVersion)), members)
+        Assert.Contains(members, fun (name, _) -> name = "viewSchema")
+    | other -> failwithf "expected a state snapshot object, got %A" other
 
     let tampered =
         match encodeStateSnapshot snapshot with
@@ -82,6 +186,93 @@ let ``a state snapshot is refused if its stored fingerprint disagrees with its v
     match decodeStateSnapshot tampered with
     | Error(InvalidField("$.fingerprint", _)) -> ()
     | other -> failwithf "expected the tampered view to be refused, got %A" other
+
+
+[<Fact>]
+let ``changing only the declared view schema invalidates a stored current fingerprint`` () =
+    let snapshot = snapshotOf (siteState "Transition.fs" Unclassified "r1")
+
+    let tampered =
+        match encodeStateSnapshot snapshot with
+        | JObject members ->
+            JObject(
+                members
+                |> List.map (fun (name, value) ->
+                    if name = "viewSchema" then
+                        match value with
+                        | JObject schemaMembers ->
+                            name,
+                            JObject(
+                                schemaMembers
+                                |> List.map (fun (schemaName, schemaValue) ->
+                                    if schemaName = "version" then schemaName, JInt 2L else schemaName, schemaValue)
+                            )
+                        | _ -> name, value
+                    else
+                        name, value)
+            )
+        | other -> other
+
+    match decodeStateSnapshot tampered with
+    | Error(InvalidField("$.fingerprint", _)) -> ()
+    | other -> failwithf "expected the changed view schema to invalidate the fingerprint, got %A" other
+
+[<Fact>]
+let ``a schema-v1 state snapshot stays readable as legacy history and stays schema-v1 when re-encoded`` () =
+    // sha256 over the schema-v1 canonical view: renderCanonical (JString "legacy")
+    let legacy =
+        JObject
+            [ "schema", JString "ordo.state-snapshot"
+              "schemaVersion", JInt 1L
+              "fingerprint", JString "sha256:e4c13c4401d43136853edf41d4fa114389d5228b7f01ca06038e4ec9b73796ea"
+              "revision", JNull
+              "takenAt", JString(Ordo.Core.Clock.toWire now)
+              "view", JString "legacy" ]
+
+    match decodeStateSnapshot legacy with
+    | Ok decoded ->
+        Assert.Equal(None, decoded.ViewSchema)
+        Assert.False(StateSnapshot.isVersioned decoded)
+        Assert.Equal(JString "legacy", decoded.View)
+
+        match encodeStateSnapshot decoded with
+        | JObject members ->
+            Assert.Contains(("schemaVersion", JInt 1L), members)
+            Assert.DoesNotContain(members, fun (name, _) -> name = "viewSchema")
+        | other -> failwithf "expected a legacy state snapshot object, got %A" other
+
+        match
+            Ordo.Decisions.Request.DecisionRequest.create
+                (ok (DecisionRequestId.create "legacy-request"))
+                (ok (ResolutionId.create "legacy-resolution"))
+                changeClassContract
+                decoded
+                fullEvidence
+                now
+        with
+        | Error(Ordo.Decisions.Request.UnversionedStateSnapshot contract) ->
+            Assert.Equal(changeClassContract.Id, contract)
+        | other -> failwithf "expected a legacy state snapshot to be refused for a new decision, got %A" other
+    | Error error -> failwithf "legacy decoding failed: %A" error
+
+[<Fact>]
+let ``a future state-snapshot wire version is refused without affecting v1 evidence records`` () =
+    let snapshot = snapshotOf (siteState "Transition.fs" Unclassified "r1")
+
+    let future =
+        match encodeStateSnapshot snapshot with
+        | JObject members ->
+            JObject(
+                members
+                |> List.map (fun (name, value) ->
+                    if name = "schemaVersion" then name, JInt 99L else name, value)
+            )
+        | other -> other
+
+    match decodeStateSnapshot future with
+    | Error(UnsupportedSchemaVersion(99, supported)) ->
+        Assert.Equal<int list>([ 1; StateSnapshotSchemaVersion ], supported)
+    | other -> failwithf "expected the future state-snapshot schema to be refused, got %A" other
 
 [<Fact>]
 let ``a schema version this build does not understand is refused, not guessed at`` () =
@@ -129,6 +320,7 @@ let ``every obligation kind has a distinct stable token`` () =
           HumanReview "x"
           RunVerification "x"
           InvestigateFailure "x"
+          ReconcileExternalEffect (ok (ExternalEffectId.create "effect-x"))
           Custom "x" ]
 
     for kind in kinds do
@@ -148,6 +340,15 @@ let ``every obligation kind has a distinct stable token`` () =
             | _ -> failwith "an obligation kind did not encode as an object")
 
     Assert.Equal(List.length tokens, tokens |> List.distinct |> List.length)
+
+[<Fact>]
+let ``reconciliation obligation wire preserves external effect identity`` () =
+    let effectId = ok (ExternalEffectId.create "github-write-42")
+    let kind = ReconcileExternalEffect effectId
+
+    match decodeObligationKind (encodeObligationKind kind) with
+    | Ok(ReconcileExternalEffect decoded) -> Assert.Equal(effectId, decoded)
+    | other -> failwithf "expected reconciliation obligation round trip, got %A" other
 
 [<Fact>]
 let ``wire tokens do not follow the F# case names they were written from`` () =

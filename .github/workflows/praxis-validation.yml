@@ -1,4 +1,4 @@
-name: ROS validation
+name: Praxis validation
 
 on:
   pull_request:
@@ -9,17 +9,19 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - run: ./ros registry check
-      - run: ./ros validate
+      # ./praxis installs and runs the Praxis version this project pins; it
+      # needs only a POSIX shell and curl (no Node.js, npm or .NET).
+      - run: ./praxis registry check
+      - run: ./praxis validate
         env:
+          PRAXIS_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+          # Compatibility: Praxis releases pinned from before the rename read
+          # only the legacy name (DF-ROS-2026-A050).
           ROS_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
 
       # A research record is only as good as the tool that produced its
@@ -29,7 +31,10 @@ jobs:
       # reach a published figure unnoticed.
       - uses: actions/setup-dotnet@v4
         with:
+          # global.json pins the SDK (10.0.x); 8.0.x supplies the net8.0
+          # runtime the projects target and their tests run on.
           dotnet-version: "8.0.x"
+          global-json-file: global.json
       - run: dotnet test tests/Ordo.Complexity.Tests/Ordo.Complexity.Tests.fsproj --nologo
       # EX-SDE-2026-0003's rework figures come from this tool, and it replaces
       # hand-classified numbers that cannot be audited. Two defects in it were
@@ -44,3 +49,11 @@ jobs:
       # in it needs a network or an API key; the one live-provider test skips
       # itself unless ORDO_LIVE_PROVIDER_TESTS is set.
       - run: dotnet test tests/Ordo.Tests/Ordo.Tests.fsproj --nologo
+
+      # The deterministic construction engine (GH-65): golden byte-for-byte
+      # regeneration, the generated F# compiled under TreatWarningsAsErrors,
+      # behavior of the generated time-entry timer against expectations
+      # written from the original requirement text, compile-negative probes
+      # run through `dotnet fsi`, and metadata checks that the engine itself
+      # performs no file, network or process effects.
+      - run: dotnet test tests/Ordo.Construction.Tests/Ordo.Construction.Tests.fsproj --nologo

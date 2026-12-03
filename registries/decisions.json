@@ -31,7 +31,11 @@
     "created": "2026-09-02",
     "id": "DF-SDE-2026-0003",
     "path": "research/decisions/DF-SDE-2026-0003--defer-boundary-amplification-optimization.md",
-    "status": "accepted",
+    "status": "superseded",
+    "superseded_by": [
+      "DF-SDE-2026-0016"
+    ],
+    "supersedes": [],
     "tags": [
       "governance",
       "bca",
@@ -39,7 +43,7 @@
     ],
     "title": "Defer solving the 4.0 Boundary Change Amplification finding during this migration",
     "type": "decision-record",
-    "updated": "2026-09-02"
+    "updated": "2026-10-05"
   },
   {
     "created": "2026-09-05",
@@ -119,5 +123,724 @@
     "title": "Introduce executable Ordo primitives as three F# projects, with the decision boundary provider-neutral and one adapter",
     "type": "decision-record",
     "updated": "2026-09-18"
+  },
+  {
+    "created": "2026-09-20",
+    "id": "DF-SDE-2026-0007",
+    "path": "research/decisions/DF-SDE-2026-0007--adopt-minimal-versioned-semantic-state-views.md",
+    "related_documents": [
+      "research/packages/RP-SDE-2026-0004--ordo-next-pass-requirements.md",
+      "research/evidence/EV-SDE-2026-0011--ordo-next-pass-pre-upgrade-baseline.md",
+      "doctrine/DECISION-AND-EVIDENCE-SEMANTICS.md",
+      "doctrine/FOUR-TIER-ARCHITECTURE.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "ordo",
+      "gh-18",
+      "next-pass",
+      "state-identity"
+    ],
+    "title": "Adopt minimal, versioned, semantically complete state views for Ordo decisions",
+    "type": "decision-record",
+    "updated": "2026-09-20"
+  },
+  {
+    "created": "2026-09-20",
+    "id": "DF-SDE-2026-0008",
+    "path": "research/decisions/DF-SDE-2026-0008--adopt-scoped-context-coverage-semantics.md",
+    "related_documents": [
+      "research/packages/RP-SDE-2026-0004--ordo-next-pass-requirements.md",
+      "research/evidence/EV-SDE-2026-0011--ordo-next-pass-pre-upgrade-baseline.md",
+      "doctrine/DECISION-AND-EVIDENCE-SEMANTICS.md",
+      "doctrine/FOUR-TIER-ARCHITECTURE.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "ordo",
+      "gh-18",
+      "next-pass",
+      "coverage"
+    ],
+    "title": "Adopt scoped context coverage semantics without a global completeness flag",
+    "type": "decision-record",
+    "updated": "2026-09-20"
+  },
+  {
+    "created": "2026-09-20",
+    "id": "DF-SDE-2026-0009",
+    "path": "research/decisions/DF-SDE-2026-0009--validate-derived-evidence-as-an-acyclic-closed-dependency-set.md",
+    "related_documents": [
+      "research/packages/RP-SDE-2026-0004--ordo-next-pass-requirements.md",
+      "research/evidence/EV-SDE-2026-0011--ordo-next-pass-pre-upgrade-baseline.md",
+      "doctrine/DECISION-AND-EVIDENCE-SEMANTICS.md",
+      "doctrine/FOUR-TIER-ARCHITECTURE.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "ordo",
+      "gh-18",
+      "next-pass",
+      "evidence"
+    ],
+    "title": "Validate derived evidence as an acyclic closed dependency set",
+    "type": "decision-record",
+    "updated": "2026-09-20"
+  },
+  {
+    "created": "2026-09-20",
+    "id": "DF-SDE-2026-0010",
+    "path": "research/decisions/DF-SDE-2026-0010--adopt-unknown-effect-reconciliation-invariant.md",
+    "related_documents": [
+      "research/packages/RP-SDE-2026-0004--ordo-next-pass-requirements.md",
+      "research/evidence/EV-SDE-2026-0011--ordo-next-pass-pre-upgrade-baseline.md",
+      "doctrine/DECISION-AND-EVIDENCE-SEMANTICS.md",
+      "doctrine/FOUR-TIER-ARCHITECTURE.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "ordo",
+      "gh-18",
+      "next-pass",
+      "effects",
+      "reconciliation"
+    ],
+    "title": "Adopt unknown external-effect outcome as a reconciliation invariant",
+    "type": "decision-record",
+    "updated": "2026-09-20"
+  },
+  {
+    "created": "2026-09-20",
+    "id": "DF-SDE-2026-0011",
+    "path": "research/decisions/DF-SDE-2026-0011--clarify-ordo-capability-as-semantic-authority-not-authentication.md",
+    "related_documents": [
+      "research/packages/RP-SDE-2026-0004--ordo-next-pass-requirements.md",
+      "research/evidence/EV-SDE-2026-0011--ordo-next-pass-pre-upgrade-baseline.md",
+      "doctrine/DECISION-AND-EVIDENCE-SEMANTICS.md",
+      "doctrine/FOUR-TIER-ARCHITECTURE.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "ordo",
+      "gh-18",
+      "next-pass",
+      "capability",
+      "authority"
+    ],
+    "title": "Clarify Ordo Capability as semantic authority, not authentication or object capability security",
+    "type": "decision-record",
+    "updated": "2026-09-20"
+  },
+  {
+    "created": "2026-09-20",
+    "id": "DF-SDE-2026-0012",
+    "path": "research/decisions/DF-SDE-2026-0012--adopt-scoped-negative-knowledge-discipline.md",
+    "related_documents": [
+      "research/packages/RP-SDE-2026-0004--ordo-next-pass-requirements.md",
+      "research/evidence/EV-SDE-2026-0011--ordo-next-pass-pre-upgrade-baseline.md",
+      "doctrine/DECISION-AND-EVIDENCE-SEMANTICS.md",
+      "doctrine/FOUR-TIER-ARCHITECTURE.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "ordo",
+      "gh-18",
+      "next-pass",
+      "negative-knowledge"
+    ],
+    "title": "Adopt scoped negative-knowledge discipline and refuse unqualified not-found claims",
+    "type": "decision-record",
+    "updated": "2026-09-20"
+  },
+  {
+    "created": "2026-09-20",
+    "id": "DF-SDE-2026-0013",
+    "path": "research/decisions/DF-SDE-2026-0013--separate-sde-release-and-ordo-wire-versioning.md",
+    "related_documents": [
+      "research/packages/RP-SDE-2026-0004--ordo-next-pass-requirements.md",
+      "doctrine/DECISION-AND-EVIDENCE-SEMANTICS.md",
+      "docs/releasing.md",
+      "distribution/DISTRIBUTION-MAP.json",
+      "docs/architecture/ordo-next-pass-implementation-plan.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "ordo",
+      "sde",
+      "gh-18",
+      "distribution",
+      "versioning",
+      "migration"
+    ],
+    "title": "Release governed Ordo methodology additively while versioning executable wire semantics independently",
+    "type": "decision-record",
+    "updated": "2026-09-20"
+  },
+  {
+    "created": "2026-09-20",
+    "id": "DF-SDE-2026-0014",
+    "path": "research/decisions/DF-SDE-2026-0014--represent-context-coverage-as-first-class-claims.md",
+    "related_documents": [
+      "research/decisions/DF-SDE-2026-0008--adopt-scoped-context-coverage-semantics.md",
+      "research/experiments/EX-SDE-2026-0006--scoped-coverage-representation-spike.md",
+      "doctrine/DECISION-AND-EVIDENCE-SEMANTICS.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "ordo",
+      "gh-22",
+      "coverage"
+    ],
+    "title": "Represent context coverage as first-class scoped claims backed by evidence provenance",
+    "type": "decision-record",
+    "updated": "2026-09-20"
+  },
+  {
+    "created": "2026-09-20",
+    "id": "DF-SDE-2026-0015",
+    "path": "research/decisions/DF-SDE-2026-0015--represent-negative-search-observations-as-typed-evidence-content.md",
+    "related_documents": [
+      "research/decisions/DF-SDE-2026-0012--adopt-scoped-negative-knowledge-discipline.md",
+      "research/experiments/EX-SDE-2026-0007--negative-knowledge-representation-spike.md",
+      "doctrine/DECISION-AND-EVIDENCE-SEMANTICS.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "ordo",
+      "gh-24",
+      "negative-knowledge"
+    ],
+    "title": "Represent reusable negative search observations as typed Evidence content paired with scoped coverage",
+    "type": "decision-record",
+    "updated": "2026-09-20"
+  },
+  {
+    "created": "2026-10-05",
+    "id": "DF-SDE-2026-0016",
+    "path": "research/decisions/DF-SDE-2026-0016--detect-boundary-amplification-as-a-chartered-workstream.md",
+    "related_documents": [
+      "research/decisions/DF-SDE-2026-0003--defer-boundary-amplification-optimization.md",
+      "research/hypotheses/HY-SDE-2026-0004--hardening-reduces-boundary-volume.md",
+      "research/theories/TH-SDE-2026-0004--detection-vs-construction-optimization.md",
+      "method/QUALITY-GUARDS-PROPOSAL.md",
+      "docs/architecture/boundary-amplification.md",
+      "schemas/ordo-boundary-amplification.v1.schema.json"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [
+      "DF-SDE-2026-0003"
+    ],
+    "tags": [
+      "architecture",
+      "bca",
+      "gh-52",
+      "ordo-qual-001",
+      "ordo-qual-008",
+      "construction-quality"
+    ],
+    "title": "Charter boundary amplification as its own workstream and start with evidence-based detection",
+    "type": "decision-record",
+    "updated": "2026-10-05"
+  },
+  {
+    "created": "2026-10-11",
+    "id": "DF-SDE-2026-0017",
+    "path": "research/decisions/DF-SDE-2026-0017--prepare-cohorts-after-transitive-readiness.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261011T073712704Z-a851bd5a": {
+          "actor": {
+            "id": "openai/codex",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "openai",
+            "runtime": "codex"
+          },
+          "at": "2026-10-11T07:41:54.341Z",
+          "last": "2026-10-11T07:44:34.971Z",
+          "operations": [
+            "created",
+            "modified"
+          ],
+          "reason": "Record dependency-readiness bypass reproduction and opaque preparation boundary"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/ecir-v1.md",
+      "src/Ordo.Core/ConstructionIr.fs",
+      "tests/Ordo.Tests/ConstructionIrTests.fs"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "ecir",
+      "prevention",
+      "readiness",
+      "gh-61"
+    ],
+    "title": "Prepare cohorts only after transitive dependency readiness checks",
+    "type": "decision-record",
+    "updated": "2026-10-11"
+  },
+  {
+    "created": "2026-10-12",
+    "id": "DF-SDE-2026-0018",
+    "path": "research/decisions/DF-SDE-2026-0018--constrain-construction-to-a-typed-vocabulary.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261012T125044669Z-9fb1c008": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-12T13:02:41.000Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record the typed construction vocabulary decision for GH-64"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/construction-plan-v1.md",
+      "docs/architecture/ecir-v1.md",
+      "src/Ordo.Core/ConstructionPlan.fs",
+      "src/Ordo.Core/ConstructionPlanWire.fs",
+      "schemas/ordo-construction-plan.v1.schema.json",
+      "tests/Ordo.Tests/ConstructionPlanTests.fs",
+      "tests/Ordo.Tests/ConstructionPlanAdversarialTests.fs"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "ecir",
+      "construction",
+      "prevention",
+      "gh-64",
+      "gh-65"
+    ],
+    "title": "Constrain agent construction to a typed, versioned vocabulary bound to a prepared ECIR cohort",
+    "type": "decision-record",
+    "updated": "2026-10-12"
+  },
+  {
+    "created": "2026-10-12",
+    "id": "DF-SDE-2026-0019",
+    "path": "research/decisions/DF-SDE-2026-0019--generate-four-tier-workflow-structure-deterministically.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261012T130500312Z-ff47f231": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-12T13:15:43.000Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record the deterministic construction engine decision for GH-65"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/construction-engine-v1.md",
+      "docs/architecture/construction-plan-v1.md",
+      "research/decisions/DF-SDE-2026-0018--constrain-construction-to-a-typed-vocabulary.md",
+      "src/Ordo.Construction/Construction.fs",
+      "tests/Ordo.Construction.Tests/TimerSmokeTests.fs"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "construction",
+      "four-tier",
+      "determinism",
+      "gh-65"
+    ],
+    "title": "Generate Four-Tier finite-state workflow structure deterministically from validated plans",
+    "type": "decision-record",
+    "updated": "2026-10-12"
+  },
+  {
+    "created": "2026-10-12",
+    "id": "DF-SDE-2026-0020",
+    "path": "research/decisions/DF-SDE-2026-0020--require-a-declared-effect-failure-disposition.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261012T184706791Z-71fb8dee": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-12T19:03:39.294Z",
+          "evidence": [
+            "tests/Ordo.Construction.Tests/EffectFailureTests.fs"
+          ],
+          "operations": [
+            "created"
+          ],
+          "reason": "Record the vocabulary 2 effect-failure disposition decision (CONSTRUCT-VOCAB-2)"
+        },
+        "EXE-20261012T190938992Z-699c43cb": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-12T19:13:06.712Z",
+          "evidence": [
+            "tests/Ordo.Tests/ConstructionPlanAdversarialTests.fs"
+          ],
+          "operations": [
+            "modified"
+          ],
+          "reason": "Require an authorized decision for remain and proceed dispositions (CONSTRUCT-VOCAB-2-DECISION)"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/construction-plan-v1.md",
+      "docs/architecture/construction-engine-v1.md",
+      "research/decisions/DF-SDE-2026-0018--constrain-construction-to-a-typed-vocabulary.md",
+      "research/decisions/DF-SDE-2026-0019--generate-four-tier-workflow-structure-deterministically.md",
+      "schemas/ordo-construction-plan.vocabulary-2.schema.json",
+      "src/Ordo.Core/ConstructionPlan.fs",
+      "src/Ordo.Construction/Emit.fs",
+      "tests/Ordo.Construction.Tests/EffectFailureTests.fs"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "construction",
+      "vocabulary",
+      "effects",
+      "four-tier",
+      "construct-vocab-2"
+    ],
+    "title": "Require a declared effect-failure disposition in construction vocabulary 2",
+    "type": "decision-record",
+    "updated": "2026-10-12"
+  },
+  {
+    "created": "2026-10-12",
+    "id": "DF-SDE-2026-0021",
+    "path": "research/decisions/DF-SDE-2026-0021--combine-independent-plans-without-a-winner.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261012T212905057Z-9b1bcf75": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-12T21:45:37.815Z",
+          "evidence": [
+            "tests/Ordo.Tests/ConstructionPlanConsensusTests.fs"
+          ],
+          "operations": [
+            "created"
+          ],
+          "reason": "Record the construction-plan consensus decision (WI-0044)"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/construction-plan-consensus.md",
+      "docs/architecture/construction-plan-v1.md",
+      "research/decisions/DF-SDE-2026-0018--constrain-construction-to-a-typed-vocabulary.md",
+      "research/decisions/DF-SDE-2026-0020--require-a-declared-effect-failure-disposition.md",
+      "src/Ordo.Core/ConstructionPlanConsensus.fs",
+      "tests/Ordo.Tests/ConstructionPlanConsensusTests.fs",
+      "tests/fixtures/construction/time-entry-timer-pilot-01/README.md"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "construction",
+      "consensus",
+      "plans",
+      "unresolved",
+      "plan-consensus"
+    ],
+    "title": "Combine independent construction plans without choosing a winner",
+    "type": "decision-record",
+    "updated": "2026-10-12"
+  },
+  {
+    "created": "2026-10-13",
+    "id": "DF-SDE-2026-0022",
+    "path": "research/decisions/DF-SDE-2026-0022--classify-every-construction-choice.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261013T204919043Z-6855fd51": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-13T20:49:43.000Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record CONSTRUCT-010 phase 4 decision classification"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/decision-classification.md",
+      "docs/architecture/construction-plan-v1.md",
+      "docs/architecture/construction-default-plan.md",
+      "src/Ordo.Core/ConstructionClassification.fs",
+      "tests/Ordo.Tests/ConstructionClassificationTests.fs",
+      "tests/Ordo.Construction.Tests/ClassifiedConstructionTests.fs"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "construction",
+      "classification",
+      "construct-010",
+      "opt-14"
+    ],
+    "title": "Classify every construction choice; generate only required, approved and implied choices",
+    "type": "decision-record",
+    "updated": "2026-10-13"
+  },
+  {
+    "created": "2026-10-13",
+    "id": "DF-SDE-2026-0023",
+    "path": "research/decisions/DF-SDE-2026-0023--advise-construction-route-by-structure-ratio.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261013T205411288Z-a99db3f1": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-13T20:58:48.000Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record CONSTRUCT-010 phase 7 coverage report and route calibration"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/coverage-report.md",
+      "src/Ordo.Core/ConstructionCoverage.fs",
+      "tests/Ordo.Tests/ConstructionCoverageTests.fs",
+      "tests/fixtures/construction/coverage-calibration/README.md"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "construction",
+      "coverage",
+      "route",
+      "construct-010"
+    ],
+    "title": "Report construction coverage before execution and advise the route by structure ratio",
+    "type": "decision-record",
+    "updated": "2026-10-13"
+  },
+  {
+    "created": "2026-10-13",
+    "id": "DF-SDE-2026-0024",
+    "path": "research/decisions/DF-SDE-2026-0024--type-refusal-codes-and-branching-transitions.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261013T210230431Z-892ee45c": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-13T21:20:17.000Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record CONSTRUCT-010 phase 2 vocabulary 4: typed refusal codes and branching transitions"
+        },
+        "EXE-20261013T221709934Z-039c3bde": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-13T22:20:16.000Z",
+          "operations": [
+            "modified"
+          ],
+          "reason": "Default plans generate vocabulary 4 from decision records /3"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/refusal-codes-and-branching.md",
+      "schemas/ordo-construction-plan.vocabulary-4.schema.json",
+      "src/Ordo.Core/ConstructionPlan.fs",
+      "src/Ordo.Construction/Emit.fs",
+      "tests/Ordo.Tests/ConstructionVocabulary4Tests.fs",
+      "tests/Ordo.Construction.Tests/CodedBranchingConstructionTests.fs"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "construction",
+      "vocabulary",
+      "refusal-codes",
+      "branching",
+      "construct-010"
+    ],
+    "title": "Type refusal codes and branching transitions in plan vocabulary 4",
+    "type": "decision-record",
+    "updated": "2026-10-13"
+  },
+  {
+    "created": "2026-10-13",
+    "id": "DF-SDE-2026-0025",
+    "path": "research/decisions/DF-SDE-2026-0025--link-decisions-to-the-conflicts-they-settle.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261013T215345974Z-e4c4e8f2": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-13T21:54:13.000Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record the typed decision-to-conflict link for CONSTRUCT-010"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/construction-default-plan.md",
+      "src/Ordo.Core/ConstructionDecisions.fs",
+      "src/Ordo.Core/ConstructionDefaultPlan.fs",
+      "src/Ordo.Core/ConstructionLedger.fs",
+      "tests/Ordo.Tests/ConstructionConflictResolutionTests.fs"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "construction",
+      "decisions",
+      "conflicts",
+      "ledger",
+      "construct-010"
+    ],
+    "title": "Link approved decisions to the blueprint conflicts they settle",
+    "type": "decision-record",
+    "updated": "2026-10-13"
+  },
+  {
+    "created": "2026-10-28",
+    "id": "DF-SDE-2026-0026",
+    "path": "research/decisions/DF-SDE-2026-0026--bind-evidence-freshness-per-policy.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261028T005653390Z-07e5a75a": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-10-28T01:08:21.000Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record owner-approved policy-aware freshness binding (EII Workstream G)"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/verification-schedule.md",
+      "src/Ordo.Core/VerificationPlanWire.fs",
+      "src/Ordo.Core/VerificationSchedule.fs",
+      "src/Sde.Cli/Verification.fs",
+      "tests/Ordo.Tests/VerificationScheduleTests.fs",
+      "tests/Sde.Core.Tests/VerificationCommandTests.fs",
+      ".praxis/inbox/documents/2026-10-28-EII-G-policy-aware-freshness.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "verification",
+      "freshness",
+      "evidence-reuse",
+      "incremental-verification",
+      "eii-g"
+    ],
+    "title": "Bind verification evidence freshness per policy, reusing deterministic evidence only by content identity",
+    "type": "decision-record",
+    "updated": "2026-10-28"
   }
 ]
