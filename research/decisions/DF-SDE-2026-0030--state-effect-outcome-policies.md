@@ -1,5 +1,5 @@
 ---
-id: DF-SDE-2026-0026
+id: DF-SDE-2026-0030
 title: State what failed and unknown effect outcomes mean, separately, in plan vocabulary 5
 status: draft
 type: decision-record
@@ -27,6 +27,16 @@ provenance:
         model: unknown
         runtime: claude-code
       reason: "Record CONSTRUCT-010 phase 2 increment 2 effect outcome policies"
+    EXE-20261203T092208270Z-5a17fda7:
+      operations: [modified]
+      at: 2026-12-03T09:22:12.267Z
+      actor:
+        kind: agent
+        id: anthropic/claude-code
+        provider: anthropic
+        model: unknown
+        runtime: claude-code
+      reason: "Renumber from DF-SDE-2026-0026, which main assigned to policy-aware freshness"
 ---
 
 # Context

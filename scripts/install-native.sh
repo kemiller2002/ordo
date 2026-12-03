@@ -29,10 +29,70 @@ done
 command -v curl >/dev/null 2>&1 || { echo "curl is required." >&2; exit 1; }
 command -v tar >/dev/null 2>&1 || { echo "tar is required." >&2; exit 1; }
 
+# Bounded retries for transient download failures only. Every request here is
+# an idempotent GET into a fresh file, so repeating it is safe.
+#   ECHELON_INSTALL_RETRIES      retries after the first attempt (0-10, default 5)
+#   ECHELON_INSTALL_RETRY_DELAY  base seconds between attempts, multiplied by the
+#                                attempt number (0-60, default 3)
+RETRIES="${ECHELON_INSTALL_RETRIES:-5}"
+RETRY_DELAY="${ECHELON_INSTALL_RETRY_DELAY:-3}"
+case "$RETRIES" in ''|*[!0-9]*) echo "ECHELON_INSTALL_RETRIES must be an integer from 0 to 10." >&2; exit 2 ;; esac
+case "$RETRY_DELAY" in ''|*[!0-9]*) echo "ECHELON_INSTALL_RETRY_DELAY must be an integer from 0 to 60." >&2; exit 2 ;; esac
+[ "$RETRIES" -le 10 ] || { echo "ECHELON_INSTALL_RETRIES must be an integer from 0 to 10." >&2; exit 2; }
+[ "$RETRY_DELAY" -le 60 ] || { echo "ECHELON_INSTALL_RETRY_DELAY must be an integer from 0 to 60." >&2; exit 2; }
+
+# Classify one finished attempt as ok, transient or permanent.
+# $1 = curl exit status, $2 = final HTTP status (000 for non-HTTP schemes such as file://).
+classify_download() {
+  if [ "$1" -eq 0 ]; then
+    case "$2" in
+      2??|000) echo ok ;;
+      408|429|5??|618) echo transient ;;  # 618: expired signed release-asset URL (jwt:expired)
+      *) echo permanent ;;                # 3xx leftovers, 401, 403, 404, 410, other 4xx
+    esac
+  else
+    case "$1" in
+      5|6|7|18|28|35|52|55|56|92) echo transient ;;  # resolve, connect, partial, timeout, TLS handshake, empty reply, reset, h2 stream
+      *) echo permanent ;;  # unsupported/malformed URL, certificate failure, unreadable local file, ...
+    esac
+  fi
+}
+
+# fetch URL DEST: download with bounded retries; on failure print the last
+# diagnostics and exit 1.
+fetch() {
+  fetch_url="$1"
+  fetch_dest="$2"
+  fetch_attempt=1
+  fetch_max=$((RETRIES + 1))
+  while :; do
+    fetch_rc=0
+    fetch_code="$(curl -sSL --connect-timeout 15 --max-time 300 -w '%{http_code}' -o "$fetch_dest" "$fetch_url" 2>"$tmp/curl.err")" || fetch_rc=$?
+    fetch_kind="$(classify_download "$fetch_rc" "$fetch_code")"
+    [ "$fetch_kind" != ok ] || return 0
+    if [ "$fetch_kind" = transient ] && [ "$fetch_attempt" -lt "$fetch_max" ]; then
+      fetch_wait=$((RETRY_DELAY * fetch_attempt))
+      echo "Download attempt $fetch_attempt of $fetch_max failed (HTTP $fetch_code, curl exit $fetch_rc); retrying in ${fetch_wait}s." >&2
+      sleep "$fetch_wait"
+      fetch_attempt=$((fetch_attempt + 1))
+      continue
+    fi
+    echo "Download failed: $fetch_url" >&2
+    echo "  HTTP status: $fetch_code; curl exit status: $fetch_rc; failure is $fetch_kind; attempts: $fetch_attempt of $fetch_max." >&2
+    [ ! -s "$tmp/curl.err" ] || sed 's/^/  curl: /' "$tmp/curl.err" >&2
+    if [ "$fetch_kind" = transient ]; then
+      echo "  Retries exhausted; try again later." >&2
+    fi
+    exit 1
+  done
+}
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+
 if [ -z "$VERSION" ]; then
-  VERSION="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" |
-    sed -n 's/.*"tag_name":[[:space:]]*"v\([^"]*\)".*/\1/p' |
-    head -n 1)"
+  fetch "https://api.github.com/repos/$REPO/releases/latest" "$tmp/latest.json"
+  VERSION="$(sed -n 's/.*"tag_name":[[:space:]]*"v\([^"]*\)".*/\1/p' "$tmp/latest.json" | head -n 1)"
 fi
 
 [ -n "$VERSION" ] || { echo "Could not determine the latest Ordo version." >&2; exit 1; }
@@ -60,11 +120,9 @@ fi
 
 asset="ordo-$rid.tar.gz"
 base_url="${ECHELON_RELEASE_BASE_URL:-https://github.com/$REPO/releases/download/v$VERSION}"
-tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 
-curl -fsSL "$base_url/$asset" -o "$tmp/$asset"
-curl -fsSL "$base_url/native-checksums.txt" -o "$tmp/native-checksums.txt"
+fetch "$base_url/$asset" "$tmp/$asset"
+fetch "$base_url/native-checksums.txt" "$tmp/native-checksums.txt"
 
 expected="$(awk -v file="$asset" '$2 == file { print $1 }' "$tmp/native-checksums.txt")"
 [ -n "$expected" ] || { echo "No checksum found for $asset." >&2; exit 1; }
