@@ -36,14 +36,17 @@ concurrency:
 jobs:
   release:
     if: github.repository == 'kemiller2002/ordo' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: actions/setup-dotnet@v4
         with:
+          # global.json pins the SDK (10.0.x); 8.0.x supplies the net8.0
+          # runtime the projects target and their tests run on.
           dotnet-version: "8.0.x"
+          global-json-file: global.json
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
