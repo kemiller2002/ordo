@@ -278,11 +278,12 @@ let private recordsErrors (input: RecognitionInput) =
     | None -> []
     | Some r ->
         let blueprintDigest = ConstructionIrWire.blueprintDigest input.Blueprint
-        [ if not (List.contains r.SchemaVersion [ DecisionsSchemaVersion; DecisionsSchemaVersion2; DecisionsSchemaVersion3 ]) then
+        [ if not (List.contains r.SchemaVersion SupportedDecisionsSchemaVersions) then
               UnsupportedRecordsSchema r.SchemaVersion
           if r.BlueprintDigest <> blueprintDigest then RecordsBoundToOtherBlueprint(r.BlueprintDigest, blueprintDigest)
           if r.CohortId <> input.CohortId then RecordsBoundToOtherCohort(r.CohortId, input.CohortId)
-          for id in r.Records |> List.countBy _.NodeId |> List.filter (snd >> (<) 1) |> List.map fst do
+          // The generator's rule: one record per node and slot (recordSlot).
+          for id in r.Records |> List.countBy (fun x -> x.NodeId, recordSlot x.Content) |> List.filter (snd >> (<) 1) |> List.map (fst >> fst) |> List.distinct do
               DuplicateRecordNode id ]
 
 /// Base outcome of one requirement from its claims alone.
@@ -549,7 +550,7 @@ let recognizeWith
                 { CohortId = input.CohortId
                   ScopeNodes = scope
                   AuthorizedDecisionIds = input.AuthorizedDecisionIds
-                  StateModels = records |> List.choose (fun r -> match r.Content with StateModel m -> Some(r.NodeId, m) | PortContract _ | ConflictResolution _ -> None)
+                  StateModels = records |> List.choose (fun r -> match r.Content with StateModel m -> Some(r.NodeId, m) | PortContract _ | ConflictResolution _ | EffectPolicies _ | Persistence _ -> None)
                   ResolvedConflicts = resolvedConflicts scope input.AuthorizedDecisionIds records }
             let dispositions = input.Blueprint.Requirements |> List.map (fun r -> r.Source.Key, r.Disposition) |> Map.ofList
             let factsOf k =
@@ -563,13 +564,13 @@ let recognizeWith
                     |> List.collect (fun r ->
                         match r.Content with
                         | StateModel m -> m.Transitions |> List.filter (fun t -> List.contains k t.RequirementKeys) |> List.map (fun t -> r.NodeId, t)
-                        | PortContract _ | ConflictResolution _ -> [])
+                        | PortContract _ | ConflictResolution _ | EffectPolicies _ | Persistence _ -> [])
                   Ports =
                     records
                     |> List.collect (fun r ->
                         match r.Content with
                         | PortContract ports -> ports |> List.filter (portKeys >> List.contains k) |> List.map (fun p -> r.NodeId, p)
-                        | StateModel _ | ConflictResolution _ -> []) }
+                        | StateModel _ | ConflictResolution _ | EffectPolicies _ | Persistence _ -> []) }
             let inScope = Set.union (Set.ofList assigned) (scope |> Map.toList |> List.collect (snd >> _.RequirementKeys) |> Set.ofList)
             let evaluate k =
                 let facts = factsOf k
