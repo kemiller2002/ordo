@@ -73,6 +73,7 @@
     <Compile Include="PersistenceTests.fs" />
     <Compile Include="DocumentTests.fs" />
     <Compile Include="PatternRecognitionTests.fs" />
+    <Compile Include="DecisionEventsTests.fs" />
   </ItemGroup>
 
   <ItemGroup>

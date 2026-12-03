@@ -4,7 +4,7 @@ Status: **draft / implemented in `Ordo.Core` and `Ordo.Construction`**
 (plan vocabulary `ordo.construction-vocabulary/5`, generator
 `ordo.construction/5`). Tracking: CONSTRUCT-010 phase 2, increment 2.
 Decision:
-[`DF-SDE-2026-0026`](../../research/decisions/DF-SDE-2026-0026--state-effect-outcome-policies.md).
+[`DF-SDE-2026-0030`](../../research/decisions/DF-SDE-2026-0030--state-effect-outcome-policies.md).
 
 ## The gap
 
