@@ -218,7 +218,7 @@ let private fromElement (element: JsonElement) : Result<JsonValue, JsonError> =
                     wellFormed child property.Name
                     |> Result.bind (fun name ->
                         if seen.Contains name then
-                            Error(MalformedJson(sprintf "%s: member name repeated within one object" child))
+                            Error(MalformedJson(sprintf "%s: duplicate JSON member %s" child name))
                         else
                             go property.Value child |> Result.map (fun value -> seen.Add name, (name, value) :: members)))
                 (Set.empty, [])
