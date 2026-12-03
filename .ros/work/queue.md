@@ -13,6 +13,7 @@
 | CONSTRUCT-010-VOCAB-4 | CONSTRUCT-010-VOCAB-4 | complete |  |  |
 | CONSTRUCT-VOCAB-2 | Construction vocabulary 2: mandatory effect-failure disposition | complete |  | medium |
 | CONSTRUCT-VOCAB-2-DECISION | Vocabulary 2: a decided effect-failure disposition must cite a required decision | complete |  | medium |
+| GH-17 | GH-17 | active |  |  |
 | GH-18 | GH-18 | complete |  |  |
 | GH-20 | GH-20 | complete |  |  |
 | GH-21 | GH-21 | complete |  |  |

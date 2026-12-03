@@ -1,1 +1,2 @@
 {"entry":"transition","transition":"execution.start","state":"active","origin":"work-transition","originReference":"work.begin","actor":"anthropic/claude-code","actorKind":"agent","at":"2026-12-03T09:34:35.278Z"}
+{"entry":"transition","transition":"work.abandon","state":"abandoned","reason":"Opened with the default type 'task' in error; PR #17 is documentation-only (its original item WI-0039 was mechanical). Continued as GH-17-DOCS.","actor":"anthropic/claude-code","actorKind":"agent","at":"2026-12-03T09:35:35.911Z"}

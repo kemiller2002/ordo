@@ -4,7 +4,7 @@
   "repository": "ordo",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-02T05:49:57.408Z",
-  "updatedAt": "2026-12-03T09:34:34.000Z",
+  "updatedAt": "2026-12-03T09:35:35.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -2915,12 +2915,45 @@
     {
       "id": "GH-17",
       "type": "task",
+      "state": "abandoned",
+      "semanticState": "abandoned",
+      "evidence": [],
+      "updatedAt": "2026-12-03T09:35:34.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261203T093434899Z-df16b503"
+      ],
+      "latestCheckpoint": {
+        "id": "394a1156e339cd8d451cea78",
+        "recordedAt": "2026-12-03T09:34:48.000Z",
+        "executionId": "EXE-20261203T093434899Z-df16b503",
+        "repository": "ordo",
+        "branch": "claude/read-execute-input-docs-ieq3al",
+        "commit": "76efb4ebd6683f546901d5a4aaee438e4f8cca8f",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "claude/read-execute-input-docs-ieq3al",
+        "remoteCommit": "76efb4ebd6683f546901d5a4aaee438e4f8cca8f",
+        "summary": "Merged main into #17; input documents re-attributed under GH-17",
+        "nextAction": "Owner reviews and merges #17",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "abandonedAt": "2026-12-03T09:35:34.000Z",
+      "abandonedReason": "Opened with the default type 'task' in error; PR #17 is documentation-only (its original item WI-0039 was mechanical). Continued as GH-17-DOCS."
+    },
+    {
+      "id": "GH-17-DOCS",
+      "type": "mechanical",
       "state": "active",
       "semanticState": "active",
       "evidence": [],
-      "updatedAt": "2026-12-03T09:34:34.000Z",
+      "updatedAt": "2026-12-03T09:35:35.000Z",
       "telemetryExecutionIds": [
-        "EXE-20261203T093434899Z-df16b503"
+        "EXE-20261203T093536771Z-57027e68"
       ]
     }
   ]
