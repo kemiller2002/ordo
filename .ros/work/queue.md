@@ -10,6 +10,7 @@
 | CONSTRUCT-010-COVERAGE | CONSTRUCT-010-COVERAGE | complete |  |  |
 | CONSTRUCT-010-COVERAGE-ROUTES | CONSTRUCT-010-COVERAGE-ROUTES | complete |  |  |
 | CONSTRUCT-010-DECISIONS-V3 | CONSTRUCT-010-DECISIONS-V3 | complete |  |  |
+| CONSTRUCT-010-EFFECT-POLICY | CONSTRUCT-010-EFFECT-POLICY | complete |  |  |
 | CONSTRUCT-010-VOCAB-4 | CONSTRUCT-010-VOCAB-4 | complete |  |  |
 | CONSTRUCT-VOCAB-2 | Construction vocabulary 2: mandatory effect-failure disposition | complete |  | medium |
 | CONSTRUCT-VOCAB-2-DECISION | Vocabulary 2: a decided effect-failure disposition must cite a required decision | complete |  | medium |
@@ -104,3 +105,4 @@
 | WI-0054 | Migrate F# code to .NET SDK 11 nullness analysis (FS3262) and lift the SDK 10 pin (GH-115) | captured | dotnet | medium |
 | WI-0055 | Apply the WI-0053 SDK 10 pin to the branch-only UI conformance job (GH-76) | complete | ci | high |
 | WI-0056 | Bounded retries for transient install-native.sh download failures (HTTP 618/jwt:expired, 5xx, network) | complete |  | medium |
+| WI-0057 | Bring the CONSTRUCT-010 stack (#83-#90) up to date with main: merge main, renumber the colliding effect-policy decision to DF-SDE-2026-0030, keep main's released version | ready |  | medium |
