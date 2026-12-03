@@ -13,6 +13,8 @@
 | CONSTRUCT-010-VOCAB-4 | CONSTRUCT-010-VOCAB-4 | complete |  |  |
 | CONSTRUCT-VOCAB-2 | Construction vocabulary 2: mandatory effect-failure disposition | complete |  | medium |
 | CONSTRUCT-VOCAB-2-DECISION | Vocabulary 2: a decided effect-failure disposition must cite a required decision | complete |  | medium |
+| FEAT-ECHELON-PROVENANCE | FEAT-ECHELON-PROVENANCE | complete |  |  |
+| FEAT-ECHELON-PROVENANCE-R12 | FEAT-ECHELON-PROVENANCE-R12 | complete |  |  |
 | GH-18 | GH-18 | complete |  |  |
 | GH-20 | GH-20 | complete |  |  |
 | GH-21 | GH-21 | complete |  |  |
@@ -20,6 +22,7 @@
 | GH-23 | GH-23 | complete |  |  |
 | GH-24 | GH-24 | complete |  |  |
 | GH-25 | GH-25 | complete |  |  |
+| GH-36 | GH-36 | active |  |  |
 | GH-44 | GH-44 | complete |  |  |
 | GH-46 | GH-46 | complete |  |  |
 | GH-52 | GH-52 | complete |  |  |

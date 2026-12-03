@@ -4,7 +4,7 @@
   "repository": "ordo",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-02T05:49:57.408Z",
-  "updatedAt": "2026-12-03T09:33:43.000Z",
+  "updatedAt": "2026-12-03T10:00:36.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -2983,13 +2983,47 @@
     {
       "id": "GH-36",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-03T09:33:43.000Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Json.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ProvenanceTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/ConstructionPlanAdversarialTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-03T10:00:36.000Z",
       "telemetryExecutionIds": [
         "EXE-20261203T093344278Z-6510f7ec"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "d681ad03f3846a9d4243c0dd",
+        "recordedAt": "2026-12-03T10:00:33.000Z",
+        "executionId": "EXE-20261203T093344278Z-6510f7ec",
+        "repository": "ordo",
+        "branch": "claude/echelon-provenance-upgrade-51kzr2",
+        "commit": "11b40b970e80f4adf9bece48159cf12b1c739589",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "claude/echelon-provenance-upgrade-51kzr2",
+        "remoteCommit": "11b40b970e80f4adf9bece48159cf12b1c739589",
+        "summary": "Merged main into #36, renumbered decision to DF-SDE-2026-0031, aligned duplicate-member refusal wording; CI green",
+        "nextAction": "Owner merges #36 and closes #37",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-03T10:00:36.000Z"
     }
   ]
 }
