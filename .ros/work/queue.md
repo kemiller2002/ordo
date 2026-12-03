@@ -5,6 +5,13 @@
 | CONSTRUCT-008-ORDO | CONSTRUCT-008-ORDO | complete |  |  |
 | CONSTRUCT-009-LEDGER | CONSTRUCT-009-LEDGER | complete |  |  |
 | CONSTRUCT-009-LEDGER-FIX | CONSTRUCT-009-LEDGER-FIX | complete |  |  |
+| CONSTRUCT-010-CLASSIFY | CONSTRUCT-010-CLASSIFY | complete |  |  |
+| CONSTRUCT-010-CONFLICT-RESOLUTION | CONSTRUCT-010-CONFLICT-RESOLUTION | complete |  |  |
+| CONSTRUCT-010-COVERAGE | CONSTRUCT-010-COVERAGE | complete |  |  |
+| CONSTRUCT-010-COVERAGE-ROUTES | CONSTRUCT-010-COVERAGE-ROUTES | complete |  |  |
+| CONSTRUCT-010-DECISIONS-V3 | CONSTRUCT-010-DECISIONS-V3 | complete |  |  |
+| CONSTRUCT-010-EFFECT-POLICY | CONSTRUCT-010-EFFECT-POLICY | complete |  |  |
+| CONSTRUCT-010-VOCAB-4 | CONSTRUCT-010-VOCAB-4 | complete |  |  |
 | CONSTRUCT-VOCAB-2 | Construction vocabulary 2: mandatory effect-failure disposition | complete |  | medium |
 | CONSTRUCT-VOCAB-2-DECISION | Vocabulary 2: a decided effect-failure disposition must cite a required decision | complete |  | medium |
 | GH-18 | GH-18 | complete |  |  |
@@ -22,7 +29,21 @@
 | GH-64 | GH-64 | complete |  |  |
 | GH-65 | GH-65 | complete |  |  |
 | GH-69 | GH-69 | complete |  |  |
+| GH-76 | GH-76 | complete |  |  |
+| GH-93 | Make recognition compatible with all supported decision-record versions | complete | construction, recognition | high |
+| INGEST-REQS-20261018 | Ingest outstanding Praxis requirement sources | complete | requirements, ingestion | high |
+| ORDO-DBC-001 | Preserve Design by Construction contracts in Ordo | captured | requirements, implementation | high |
+| ORDO-REL-001 | Implement versioned constructibility contracts | complete | requirements, implementation | high |
+| ORDO-REL-002 | Close REL-ORDO-001 consumer gaps: manifest-free admission, stale-reference detection, consumer oracle | complete | requirements, implementation | high |
+| ORDO-REL-003 | Refuse unresolved conflicts and add requirement-scoped readiness to constructibility contracts (REL-GATE-002) | complete | reliability, rel-gate-002 | high |
+| PRAXIS-EXECUTIONS-COMPAT-20261018 | Exclude Praxis-managed execution state from attribution | complete | governance, compatibility | high |
 | RELEASE-1-10-0 | Release Ordo 1.10.0 | complete |  | medium |
+| RELEASE-1-15-0 | Release Ordo 1.15.0 | complete |  | medium |
+| RELEASE-1-16-1 | Release Ordo 1.16.1 | complete |  | medium |
+| RELEASE-1-17-0 | Release Ordo 1.17.0 | complete |  | medium |
+| RELEASE-1-18-0 | Release Ordo 1.18.0 | complete |  | medium |
+| RELEASE-1-19-0 | Release Ordo 1.19.0 | complete |  | medium |
+| RELEASE-1-20-0 | Release Ordo 1.20.0 | complete |  | medium |
 | RELEASE-1-4-1 | Release Ordo 1.4.1 | complete |  | medium |
 | RELEASE-1-4-2 | Release Ordo 1.4.2 | complete |  | medium |
 | RELEASE-1-5-0 | Release Ordo 1.5.0 | complete |  | medium |
@@ -74,3 +95,14 @@
 | WI-0044 | Deterministic construction-plan consensus over N independent drafts (research-documents#6, #7) | complete | construction,consensus | high |
 | WI-0045 | Pattern registry and deterministic recognition with early delegation (ORDO-PATTERN-001) | active |  | medium |
 | WI-0046 | x | abandoned |  | medium |
+| WI-0047 | EII-G: policy-aware freshness bindings for the verification schedule | complete | verification, freshness, eii | high |
+| WI-0048 | Ordo decision events: append-only JSONL observability for pattern evaluation, selection, execution and verification | complete |  | medium |
+| WI-0049 | Mark Ordo decision events as released in 1.20.0 | complete |  | medium |
+| WI-0050 | Move Ordo's own Praxis toolchain 3.7.2 -> 3.25.0 (echelon-current 1.42.0) | complete |  | medium |
+| WI-0051 | Upgrade to echelon-current 1.43.0 (Praxis 3.25.0 -> 3.26.0) | complete |  | medium |
+| WI-0052 | CI: pin Linux build/browser jobs to ubuntu-24.04; ubuntu-latest moved to 26.04, where Playwright 1.56.1 has no Chromium and the newer F# compiler rejects Sde.Core/Paths.fs (FS3262) | complete |  | medium |
+| WI-0053 | CI: pin the .NET SDK to 10.0 via global.json; SDK 11 on runners breaks the F# build | complete | ci,dotnet | high |
+| WI-0054 | Migrate F# code to .NET SDK 11 nullness analysis (FS3262) and lift the SDK 10 pin (GH-115) | captured | dotnet | medium |
+| WI-0055 | Apply the WI-0053 SDK 10 pin to the branch-only UI conformance job (GH-76) | complete | ci | high |
+| WI-0056 | Bounded retries for transient install-native.sh download failures (HTTP 618/jwt:expired, 5xx, network) | complete |  | medium |
+| WI-0057 | Bring the CONSTRUCT-010 stack (#83-#90) up to date with main: merge main, renumber the colliding effect-policy decision to DF-SDE-2026-0030, keep main's released version | ready |  | medium |

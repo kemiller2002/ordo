@@ -84,6 +84,27 @@ let ``the timer cohort gets one outcome per requirement from structured facts on
     Assert.False report.CompleteConstruction
 
 [<Fact>]
+let ``recognition accepts all versioned decision records the reader supports without changing outcomes`` () =
+    let baseline = timerInput ()
+    let expected = run baseline
+    for schema in [ DecisionsSchemaVersion; DecisionsSchemaVersion2; DecisionsSchemaVersion3 ] do
+        let input =
+            { baseline with
+                Records = baseline.Records |> Option.map (fun records -> { records with SchemaVersion = schema }) }
+        let observed = recognize BuiltIn.registry None input |> ok ("recognize " + schema)
+        Assert.Equal<Outcome list>(expected.Requirements |> List.map _.Outcome, observed.Requirements |> List.map _.Outcome)
+
+[<Fact>]
+let ``recognition still refuses decision-record schemas beyond its supported versions`` () =
+    let baseline = timerInput ()
+    let input =
+        { baseline with
+            Records = baseline.Records |> Option.map (fun records -> { records with SchemaVersion = "ordo.construction-decisions/4" }) }
+    match recognize BuiltIn.registry None input with
+    | Error problems -> Assert.Contains(UnsupportedRecordsSchema "ordo.construction-decisions/4", problems)
+    | Ok _ -> failwith "unsupported decision-record schema was accepted"
+
+[<Fact>]
 let ``recognition costs one claim evaluation per requirement and selected pattern`` () =
     let report = run (timerInput ())
     Assert.Equal(3, report.Measurements.PatternsSelected)
@@ -357,6 +378,25 @@ let ``records bound to another blueprint are refused outright`` () =
     | Error [ RecordsBoundToOtherBlueprint _ ] -> ()
     | other -> failwithf "expected RecordsBoundToOtherBlueprint, got %A" other
 
+[<Fact>]
+let ``records bound to another cohort are refused outright`` () =
+    let input = timerInput ()
+    let records = input.Records |> Option.get
+    let input = { input with Records = Some { records with CohortId = "COH-OTHER" } }
+    match recognize BuiltIn.registry None input with
+    | Error [ RecordsBoundToOtherCohort("COH-OTHER", "COH-TIMER") ] -> ()
+    | other -> failwithf "expected RecordsBoundToOtherCohort, got %A" other
+
+[<Fact>]
+let ``duplicate decision records are refused outright`` () =
+    let input = timerInput ()
+    let records = input.Records |> Option.get
+    let duplicate = records.Records |> List.head
+    let input = { input with Records = Some { records with Records = duplicate :: records.Records } }
+    match recognize BuiltIn.registry None input with
+    | Error [ DuplicateRecordNode nodeId ] -> Assert.Equal(duplicate.NodeId, nodeId)
+    | other -> failwithf "expected DuplicateRecordNode, got %A" other
+
 // ---------------------------------------------------------------------------
 // Recognition and the generator agree; one run, no retry.
 // ---------------------------------------------------------------------------
@@ -460,3 +500,52 @@ let ``every outcome carries the Phase 4 decision class, and blocked carries none
     Assert.Equal(Some "unsupported", cls "L145-L148")
     Assert.Equal(None, decisionClass (Blocked [ AwaitingPrerequisites [] ]))
     Assert.Contains("\"decisionClass\": \"approved\"", encodeReport report)
+
+// ---------------------------------------------------------------------------
+// Conflicts settled by an approved decision (`conflictResolution`, ordo#81).
+// ---------------------------------------------------------------------------
+
+/// The timer cohort with an open conflict on the session-scope requirement,
+/// and a separate decision node that may settle it.
+let private settledSessionScope (resolverKind: NodeKind) =
+    let b = blueprint ()
+    let key = keyOf "L145-L148" b
+    let conflict =
+        { Id = "CONFLICT-SESSION-SCOPE"; Kind = Conflict; RequirementKeys = [ key ]; DependsOn = []
+          Justification = Some "Is the session scope per device or per person?" }
+    let resolver =
+        { Id = "DEC-SESSION-SCOPE"; Kind = resolverKind; RequirementKeys = [ key ]; DependsOn = []
+          Justification = Some "Session scope is per person." }
+    let b2 = b |> withNode conflict |> withNode resolver
+    let r = records ()
+    let resolution = { NodeId = "DEC-SESSION-SCOPE"; Content = ConflictResolution { Conflicts = [ "CONFLICT-SESSION-SCOPE" ]; RequirementKeys = [ key ] } }
+    b2, { r with Records = r.Records @ [ resolution ] }
+
+[<Fact>]
+let ``a conflict settled by an authorized decision is no longer open, and the packet names the decision that settles it`` () =
+    let b, r = settledSessionScope Decision
+    let input = { inputOf b (Some r) with AuthorizedDecisionIds = Set.ofList [ "DEC-TIMER-STATES"; "DEC-SESSION-SCOPE" ] }
+    let report = run input
+    Assert.Equal(Delegate([], []), outcomeOf "L145-L148" report)
+    let p = report.Packets |> List.find (fun p -> p.RequirementKeys |> List.exists (fun k -> k.EndsWith "L145-L148"))
+    let resolver = p.ApprovedDecisions |> List.find (fun d -> d.NodeId = "DEC-SESSION-SCOPE")
+    Assert.Equal<string list>([ "CONFLICT-SESSION-SCOPE" ], resolver.Resolves)
+    Assert.Empty p.EscalationRequired
+    Assert.DoesNotContain(report.Decisions, fun d -> d.Gap = ConflictUnresolved "CONFLICT-SESSION-SCOPE")
+    Assert.Contains("\"resolves\"", encodePacket p)
+
+[<Fact>]
+let ``a resolution on an unapproved decision settles nothing`` () =
+    let b, r = settledSessionScope Decision
+    let report = run (inputOf b (Some r))
+    match outcomeOf "L145-L148" report with
+    | DecisionRequired(gaps, _) ->
+        Assert.Contains(ConflictUnresolved "CONFLICT-SESSION-SCOPE", gaps)
+        Assert.Contains(DecisionNotAuthorized "DEC-SESSION-SCOPE", gaps)
+    | other -> failwithf "expected DecisionRequired, got %A" other
+
+[<Fact>]
+let ``a resolution recorded on a non-decision node settles nothing`` () =
+    let b, r = settledSessionScope Contract
+    let input = { inputOf b (Some r) with AuthorizedDecisionIds = Set.ofList [ "DEC-TIMER-STATES"; "DEC-SESSION-SCOPE" ] }
+    Assert.Equal(DecisionRequired([ ConflictUnresolved "CONFLICT-SESSION-SCOPE" ], []), outcomeOf "L145-L148" (run input))
