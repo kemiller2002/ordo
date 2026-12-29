@@ -465,16 +465,21 @@ let private finished () =
     |> Result.bind (StepLedger.observe (stepId "publish") None (observed [ CommandExited("publish", 0) ]) t0)
     |> ok
 
+/// A current pass of the evaluator `envelope ()` declares.
+let private passed () =
+    let evaluator = (envelope ()).Evaluator.Value
+    Some(Evaluation.judge evaluator (Ok evaluator) VerdictPassed)
+
 [<Fact>]
 let ``completion is legal only when receipts match and no effect is unresolved`` () =
-    let incomplete = availability (snapshot (ledger RetrySafetyNotEstablished) [] None) (actor Agent) Complete
+    let incomplete = availability (snapshot (ledger RetrySafetyNotEstablished) [] (passed ())) (actor Agent) Complete
     Assert.False(incomplete.Available)
 
-    let complete = availability (snapshot (finished ()) [] None) (actor Agent) Complete
+    let complete = availability (snapshot (finished ()) [] (passed ())) (actor Agent) Complete
     Assert.True(complete.Available, String.concat "; " complete.Reasons)
 
     let effects = MutationBoundary.scopeEffects boundary [ "README.md", Some "it was quick" ]
-    let blocked = availability (snapshot (finished ()) effects None) (actor Agent) Complete
+    let blocked = availability (snapshot (finished ()) effects (passed ())) (actor Agent) Complete
     Assert.False(blocked.Available)
 
 [<Fact>]
@@ -486,7 +491,7 @@ let ``a changed evaluator blocks completion`` () =
 
 [<Fact>]
 let ``human-only transitions are unavailable to agents in the same computation`` () =
-    let snap = snapshot (finished ()) [] None
+    let snap = snapshot (finished ()) [] (passed ())
     let snap = { snap with Envelope = ExecutionEnvelope.withHumanOnly [ "execution.complete" ] snap.Envelope }
     Assert.False((availability snap (actor Agent) Complete).Available)
     Assert.True((availability snap (actor Human) Complete).Available)

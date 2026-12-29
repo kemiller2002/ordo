@@ -229,56 +229,98 @@ let ``the pilot consensus does not depend on the order of the drafts`` () =
 let private restart = transition "Restart" "Paused" "Running" (traceAt "transition:Paused/Resume")
 let private withRestart = basePlan |> add [ restart ]
 
+/// A structural disagreement that is not about a transition.
+let private invariant holdsIn =
+    DefineInvariant { InvariantDraft.Name = "elapsed is kept"; HoldsIn = holdsIn; Predicate = ExtensionPredicate; Trace = traceAt "transition:Paused/Resume" }
+
+let private withInvariant = basePlan |> add [ invariant [ "Paused" ] ]
+
+/// The refusal of a combined plan whose drafts dispute transitions
+/// (DF-SDE-2026-0032).
+let private disputed drafts =
+    match refused prepared drafts with
+    | [ DisputedTransitions(disputes, disagreements) ] -> disputes, disagreements
+    | other -> failwithf "expected disputed transitions, got %A" other
+
 [<Fact>]
-let ``an extra transition in one draft becomes a disagreement, not a construct`` () =
-    let drafts = [ basePlan; basePlan; withRestart ]
+let ``an extra construct in one draft becomes a disagreement, not a construct`` () =
+    let drafts = [ basePlan; basePlan; withInvariant ]
     let result = combineOk prepared drafts
-    Assert.DoesNotContain("transition:Paused/Restart", labels result)
+    Assert.DoesNotContain("invariant:ElapsedIsKept", labels result)
     let d = Assert.Single result.Disagreements
     Assert.Equal(Structural, d.Kind)
-    Assert.Equal("transition:Paused/Restart", d.Label)
-    Assert.Equal("DisagreementTransitionPausedRestart", d.Subject)
-    let proposer = result.Drafts |> List.find (fun x -> x.Digest = digest (validate prepared withRestart |> ok "restart")) |> _.Index
+    Assert.Equal("invariant:ElapsedIsKept", d.Label)
+    Assert.Equal("DisagreementInvariantElapsedIsKept", d.Subject)
+    let proposer = result.Drafts |> List.find (fun x -> x.Digest = digest (validate prepared withInvariant |> ok "invariant")) |> _.Index
     Assert.Equal<int list>([ proposer ], d.Proposing)
     Assert.Equal<int list>([ 1; 2; 3 ] |> List.except [ proposer ], d.NotProposing)
     let record = unresolvedIn result |> List.find (fun u -> u.Subject.Key = d.Subject)
     let others = [ 1; 2; 3 ] |> List.except [ proposer ]
     Assert.Equal(
-        sprintf "Draft %d proposed defineTransition Restart from Paused to Running. Drafts %d and %d proposed nothing for transition:Paused/Restart. Consensus does not choose between independent drafts; a person must decide."
+        sprintf "Draft %d proposed defineInvariant ElapsedIsKept holding in Paused. Drafts %d and %d proposed nothing for invariant:ElapsedIsKept. Consensus does not choose between independent drafts; a person must decide."
             proposer others[0] others[1],
         record.Question)
     Assert.Equal(None, record.Effect)
     // Requirement coverage is preserved through the record's trace.
-    let restartTrace = traceAt "transition:Paused/Resume"
-    Assert.Equal<string list>(restartTrace.RequirementKeys |> List.distinct |> List.sort, record.Trace.RequirementKeys)
+    let trace = traceAt "transition:Paused/Resume"
+    Assert.Equal<string list>(trace.RequirementKeys |> List.distinct |> List.sort, record.Trace.RequirementKeys)
     assertNothingInvented prepared drafts result
 
 [<Fact>]
-let ``two agreeing drafts do not outvote one dissent: there is no majority`` () =
-    let drafts = [ withRestart; withRestart; basePlan ]
-    let result = combineOk prepared drafts
-    Assert.DoesNotContain("transition:Paused/Restart", labels result)
-    let d = Assert.Single result.Disagreements
-    Assert.Equal(2, d.Proposing.Length)
-    Assert.Equal(1, d.NotProposing.Length)
-    let only = Assert.Single d.Proposals
-    Assert.Equal<int list>(d.Proposing, only.Drafts)
+let ``an extra transition in one draft refuses the combined plan and names the pair and the drafts`` () =
+    let drafts = [ basePlan; basePlan; withRestart ]
+    let disputes, disagreements = disputed drafts
+    let proposer = 1 + (drafts |> List.map (validate prepared >> ok "draft" >> digest) |> List.sort |> List.findIndex ((=) (digest (validate prepared withRestart |> ok "restart"))))
+    let d = Assert.Single disagreements
+    Assert.Equal(Structural, d.Kind)
+    Assert.Equal("transition:Paused/Restart", d.Label)
+    Assert.Equal("DisagreementTransitionPausedRestart", d.Subject)
+    Assert.Equal<int list>([ proposer ], d.Proposing)
+    Assert.Equal<int list>([ 1; 2; 3 ] |> List.except [ proposer ], d.NotProposing)
+    let dispute = Assert.Single disputes
+    Assert.Equal(("Paused", "Restart"), (dispute.State, dispute.Command))
+    Assert.Equal<Set<string * int list>>(
+        Set.ofList [ "it leads to Running", d.Proposing; "nothing is said, so generated code would refuse it", d.NotProposing ],
+        dispute.Positions |> List.map (fun p -> p.Says, p.Drafts) |> Set.ofList)
 
 [<Fact>]
-let ``a conflicting target drops both transitions into one disagreement`` () =
-    let other = basePlan |> replace "transition:Paused/Stop" (transition "Stop" "Paused" "Running" (traceAt "transition:Paused/Stop"))
-    let drafts = [ basePlan; other ]
+let ``two agreeing drafts do not outvote one dissent: there is no majority`` () =
+    let result = combineOk prepared [ withInvariant; withInvariant; basePlan ]
+    Assert.DoesNotContain("invariant:ElapsedIsKept", labels result)
+    let _, transitions = disputed [ withRestart; withRestart; basePlan ]
+    for d in [ Assert.Single result.Disagreements; Assert.Single transitions ] do
+        Assert.Equal(2, d.Proposing.Length)
+        Assert.Equal(1, d.NotProposing.Length)
+        let only = Assert.Single d.Proposals
+        Assert.Equal<int list>(d.Proposing, only.Drafts)
+
+[<Fact>]
+let ``conflicting variants are all dropped into one disagreement`` () =
+    let drafts = [ withInvariant; basePlan |> add [ invariant [ "Running"; "Paused" ] ] ]
     let result = combineOk prepared drafts
-    Assert.DoesNotContain("transition:Paused/Stop", labels result)
+    Assert.DoesNotContain("invariant:ElapsedIsKept", labels result)
     let d = Assert.Single result.Disagreements
+    Assert.Equal<string list>(
+        [ "defineInvariant ElapsedIsKept holding in Paused"; "defineInvariant ElapsedIsKept holding in Paused, Running" ],
+        d.Proposals |> List.map _.Variant |> List.sort)
+    Assert.Equal<int list>([ 1; 2 ], d.Proposing)
+    Assert.Empty(d.NotProposing)
+    Assert.Equal(1, unresolvedIn result |> List.filter (fun u -> u.Subject.Key = "DisagreementInvariantElapsedIsKept") |> List.length)
+    assertNothingInvented prepared drafts result
+
+[<Fact>]
+let ``a conflicting target refuses the combined plan with one disagreement`` () =
+    let other = basePlan |> replace "transition:Paused/Stop" (transition "Stop" "Paused" "Running" (traceAt "transition:Paused/Stop"))
+    let disputes, disagreements = disputed [ basePlan; other ]
+    let d = Assert.Single disagreements
     Assert.Equal("transition:Paused/Stop", d.Label)
     Assert.Equal<string list>(
         [ "defineTransition Stop from Paused to NoTimer"; "defineTransition Stop from Paused to Running" ],
         d.Proposals |> List.map _.Variant |> List.sort)
     Assert.Equal<int list>([ 1; 2 ], d.Proposing)
     Assert.Empty(d.NotProposing)
-    Assert.Equal(1, unresolvedIn result |> List.filter (fun u -> u.Subject.Key = "DisagreementTransitionPausedStop") |> List.length)
-    assertNothingInvented prepared drafts result
+    let dispute = Assert.Single disputes
+    Assert.Equal<string list>([ "it leads to NoTimer"; "it leads to Running" ], dispute.Positions |> List.map _.Says |> List.sort)
 
 [<Fact>]
 let ``a disagreement that leaves the plan invalid is refused with the disagreement list`` () =
@@ -450,16 +492,28 @@ let ``drafts bound to another cohort cannot be combined`` () =
 
 [<Fact>]
 let ``every permutation of three disagreeing drafts gives the same consensus`` () =
-    let conflicting = basePlan |> replace "transition:Paused/Stop" (transition "Stop" "Paused" "Running" (traceAt "transition:Paused/Stop"))
+    let conflicting = basePlan |> add [ invariant [ "Running" ] ]
     let reworded = basePlan |> replace "unresolved:TimerScope" (unresolved "Timer scope" None "Per person or per session?" (traceAt "unresolved:TimerScope"))
-    let drafts = [ withRestart; conflicting; reworded ]
+    let drafts = [ withInvariant; conflicting; reworded ]
     let results = permutations drafts |> List.map (combineOk prepared)
     Assert.Equal(6, results.Length)
     for result in results do
         Assert.Equal(results.Head, result)
         Assert.Equal(results.Head.Digest, result.Digest)
         Assert.Equal(canonicalJson results.Head.Plan, canonicalJson result.Plan)
-    Assert.Equal<string list>([ "transition:Paused/Restart"; "transition:Paused/Stop" ], results.Head.Disagreements |> List.map _.Label)
+    Assert.Equal<string list>([ "invariant:ElapsedIsKept" ], results.Head.Disagreements |> List.map _.Label)
+
+[<Fact>]
+let ``every permutation of three drafts that dispute transitions gives the same refusal`` () =
+    let conflicting = basePlan |> replace "transition:Paused/Stop" (transition "Stop" "Paused" "Running" (traceAt "transition:Paused/Stop"))
+    let reworded = basePlan |> replace "unresolved:TimerScope" (unresolved "Timer scope" None "Per person or per session?" (traceAt "unresolved:TimerScope"))
+    let refusals = permutations [ withRestart; conflicting; reworded ] |> List.map disputed
+    Assert.Equal(6, refusals.Length)
+    for refusal in refusals do
+        Assert.Equal(refusals.Head, refusal)
+    let disputes, disagreements = refusals.Head
+    Assert.Equal<string list>([ "transition:Paused/Restart"; "transition:Paused/Stop" ], disagreements |> List.map _.Label)
+    Assert.Equal<(string * string) list>([ "Paused", "Restart"; "Paused", "Stop" ], disputes |> List.map (fun d -> d.State, d.Command))
 
 [<Fact>]
 let ``every permutation of a refused set gives the same refusal`` () =

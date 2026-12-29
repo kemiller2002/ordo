@@ -48,6 +48,29 @@ the semantics; they do not redefine them (ORD-EXEC-140..144).
   evaluation is a separate governed execution (ORD-EXEC-003/051). An envelope
   whose role could modify its own evaluator is refused, and an envelope whose
   boundary would admit an evaluator input is refused.
+- **No verdict is not a pass.** An execution that declares an evaluator
+  cannot complete until a current passing verdict is recorded
+  ([DF-SDE-2026-0032](../../research/decisions/DF-SDE-2026-0032--block-on-missing-evidence.md)). A missing, failed, stale or unavailable
+  evaluation each blocks `execution.complete`, and the reason says what to do.
+  An execution without an evaluator is unaffected. If the evaluator cannot be
+  run, abandon the execution and start one whose evaluator can run. No
+  verdict is needed for `execution.abandon`, though a human-only rule or an
+  actor policy can keep it from an agent.
+- **A missing obligation is not a settled one.** `Transition.evaluate` refuses
+  when a required obligation is open, blocked, or was not supplied at all.
+  `UnsatisfiedObligation` names every such id;
+  `Transition.obligationReasons` says for each whether its record is missing
+  or still open, and what to do.
+- **A path has one compared spelling.** `ResourcePath` drops `.` and empty
+  segments, resolves `..` and treats `\` as `/`. Evaluator references, boundary
+  patterns and observed changes are all compared that way, so
+  `./tests/x/../gate.sh` is `tests/gate.sh` everywhere. References are stored
+  and reported as written. In a boundary pattern no wildcard matches `..`, so
+  `**` does not make anything outside the root writable. In an evaluator
+  reference wildcards do match it, so `**/gate.sh` protects `../shared/gate.sh`.
+  A reference to a directory does not protect the files in it: write
+  `tests/**`, not `tests/`. A path is compared as text only: symbolic links,
+  case-insensitive file systems and absolute paths are the host's to resolve.
 - **An explanation never widens a boundary.** `ScopeEffect.Explanation` is
   recorded and ignored. Only `MutationBoundary.expand` widens, and it needs a
   justification, an authorizer, traceable projections, and must not reach
@@ -77,6 +100,8 @@ the semantics; they do not redefine them (ORD-EXEC-140..144).
 | ORD-EXEC-110..115 | `StepLedger` | resume reuse; refusal to retry unknown effect; retry after reconciliation; occurred → observe; retry-safe contract |
 | ORD-EXEC-120..125 | `MutationBoundary.expand`, `ScopeEffect` | explanation does not widen; legal expansion |
 | ORD-EXEC-130..134 | `Authorization.fs` | human-required; evidence records exercising actor |
+| ORD-EXEC-050, 052 (completion) | `LegalActions.compute` | `MissingEvidenceTests.fs`: no verdict blocks; only a current pass completes; abandon stays available |
+| ORD-EXEC-126 (one spelling) | `ResourcePath.fs`, `MutationBoundary.classify` | `ResourcePathTests.fs` |
 | ORD-EXEC-140..144 | `Ordo.Core` purity (architecture tests), `ordo.execution/1` schema | architecture tests unchanged and green |
 
 ## What remains for hosts
@@ -106,3 +131,14 @@ Hosts consume Ordo's execution semantics instead of re-implementing them
   and the human-only transitions. `ExecutionContract.parse` validates it with
   typed refusals; every evaluator-closure reference is added to the
   boundary's evaluator references, so it is never writable (ORD-EXEC-126).
+  A reference that names nothing definite (`.`, or `..` after `**`) is refused
+  as `IndefiniteReference`, because it would look protected and match nothing.
+- **Transition names.** `humanOnly` may name only transitions that exist.
+  Ordo's own names (`LegalActionKind.transitionNames`, such as
+  `execution.complete`) are always known. A host with transitions of its own
+  passes their names: `ExecutionContract.parseWith hostTransitions text`, or
+  `fromJsonWith` for a parsed document. Any other name is refused as
+  `UnknownTransitions`, which lists the wrong names and the known ones.
+  `parse` and `fromJson` know only Ordo's names. Names are exact and
+  case-sensitive. `ExecutionEnvelope.withHumanOnly` does not check names; a
+  host that calls it directly must.

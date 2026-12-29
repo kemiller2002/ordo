@@ -58,7 +58,9 @@ pattern claimed it), `ambiguous` (`PatternSelectionRequired`), `rejected`
   An unknown Dokimos contract is refused, never guessed.
 - Missing is unknown. `sde events summarize` reports `executionUnknown`
   (selected or delegated, no execution reported), `executedButUnverified`,
-  `uncorrelated` (an execution or verdict naming no known decision),
+  `uncorrelated` (an execution or verdict naming no known decision; one that
+  gives an unknown `decisionId` is uncorrelated even if its packet or work item
+  is known),
   `incompleteRuns` (fewer evaluation events than the run says it evaluated),
   `corruptLines` and `duplicateEvents`. `matchRate` is `null`, not `0`, when
   nothing was evaluated. A missing log file is exit 3 "unavailable", never an

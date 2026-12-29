@@ -142,7 +142,7 @@ module EvaluatorIdentity =
     /// by mutation-boundary checks so evaluator artifacts stay outside an
     /// implementation's writable set even when colocated (ORD-EXEC-126).
     let contains (reference: string) (identity: EvaluatorIdentity) =
-        identity.Inputs |> List.exists (fun i -> i.Reference = reference)
+        identity.Inputs |> List.exists (fun i -> ResourcePath.same i.Reference reference)
 
 /// What a verifier observed, before Ordo decides what it may be reported as.
 type RawVerdict =

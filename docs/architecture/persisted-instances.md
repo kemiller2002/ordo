@@ -76,6 +76,13 @@ Tier 2, and then saves:
 | `session` | a caller-held `seen` set, returned updated. It does not survive reload | `Escalated`. Without a durable record, nothing can settle it |
 | `unresolved` | none generated | `Unresolved` |
 
+**Two calls with one operation id at the same time.** Both may load the record
+before either saves. One save wins; the other call reports a stale write, not
+`AlreadyApplied`, although its operation is stored. Nothing is lost: load again
+and retry, and the retry reports `AlreadyApplied`. The record keeps operation
+ids, not contents, so reusing one id for a different command is reported as
+already applied. A caller must give every distinct operation its own id.
+
 A definite `SaveFailed` is `NotSaved`. A compare-and-swap `Stale` follows
 `onStale`:
 - `StaleRevision(expected, current)`;

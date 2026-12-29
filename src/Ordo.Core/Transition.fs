@@ -41,6 +41,8 @@ type TransitionFailure =
     /// being attempted. Not a provider error and not a defect — the world
     /// moved (ORDO-2802).
     | StaleState of formedAgainst: StateFingerprint * current: StateFingerprint
+    /// Required obligations that are still open or were not supplied.
+    /// `Transition.obligationReasons` says which, and what to do.
     | UnsatisfiedObligation of ObligationId list
 
 /// A domain precondition on the source state.
@@ -136,6 +138,30 @@ module TransitionRequirement =
 [<RequireQualifiedAccess>]
 module Transition =
 
+    /// Every required obligation that is not shown to be settled: its record
+    /// is open or blocked, or was not supplied at all (`None`). Leaving a
+    /// record out never settles it (DF-SDE-2026-0032).
+    let private unmetObligations (requirement: TransitionRequirement) (context: TransitionContext) =
+        requirement.RequiredObligations
+        |> List.choose (fun id ->
+            match context.Obligations |> List.filter (fun o -> o.Id = id) with
+            | [] -> Some(id, None)
+            | supplied -> supplied |> List.tryFind Obligation.isOutstanding |> Option.map (fun o -> id, Some o))
+
+    /// Why each id in `UnsatisfiedObligation` blocks, and what to do about
+    /// it. A missing record and an open one share a failure because both
+    /// mean "not settled"; their remedies differ, so this tells them apart.
+    let obligationReasons (requirement: TransitionRequirement) (context: TransitionContext) : string list =
+        unmetObligations requirement context
+        |> List.map (fun (id, record) ->
+            let name = ObligationId.value id
+
+            match record |> Option.map _.State with
+            | None ->
+                sprintf "obligation '%s' is required but was not supplied: supply its record, or create the obligation and settle it first" name
+            | Some(Blocked reason) -> sprintf "obligation '%s' is blocked (%s): unblock and settle it, then supply the settled record" name reason
+            | Some _ -> sprintf "obligation '%s' is still open: settle it, then supply the settled record" name)
+
     /// Evaluates every check and reports every failure, rather than
     /// stopping at the first.
     ///
@@ -190,19 +216,10 @@ module Transition =
               if not (List.isEmpty wrongKind) then
                   WrongEvidenceKind wrongKind ]
 
-        let outstandingObligations =
-            let outstanding =
-                context.Obligations
-                |> List.filter Obligation.isOutstanding
-                |> List.map (fun o -> o.Id)
-                |> Set.ofList
-
-            requirement.RequiredObligations |> List.filter outstanding.Contains
-
         let obligationFailures =
-            match outstandingObligations with
+            match unmetObligations requirement context with
             | [] -> []
-            | ids -> [ UnsatisfiedObligation ids ]
+            | unmet -> [ UnsatisfiedObligation(unmet |> List.map fst) ]
 
         let policyIdentity, verdict = context.Policy
 

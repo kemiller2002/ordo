@@ -405,6 +405,22 @@ type LegalActionKind =
 [<RequireQualifiedAccess>]
 module LegalActionKind =
 
+    /// Every transition name Ordo itself can offer: exactly the names
+    /// `transitionName` returns. A host's own transitions are not here; it
+    /// passes theirs to `ExecutionContract.parseWith`.
+    let transitionNames: string list =
+        [ "step.start"
+          "step.retry"
+          "step.reconcile"
+          "step.observe"
+          "scope.resolve"
+          "scope.expand"
+          "execution.checkpoint"
+          "execution.block"
+          "execution.resume"
+          "execution.complete"
+          "execution.abandon" ]
+
     let transitionName action =
         match action with
         | StartStep _ -> "step.start"
@@ -509,11 +525,20 @@ module LegalActions =
                   yield "unknown effects require reconciliation"
               if not (List.isEmpty unresolvedEffects) then
                   yield "out-of-boundary mutations are unresolved"
+              // A declared evaluator is a promise to be judged: only its
+              // current pass completes, and no verdict is not a pass
+              // (DF-SDE-2026-0032).
               match envelope.Evaluator, snapshot.Verification with
-              | Some current, Some outcome when not (Evaluation.isCurrent current outcome) ->
-                  yield "verification is stale or its evaluator changed"
-              | Some _, Some(EvaluationOutcome.Failed(_, reason)) -> yield "verification failed: " + reason
-              | _ -> () ]
+              | None, _ -> ()
+              | Some _, None ->
+                  yield
+                      "no verdict is recorded for the declared evaluator: run the evaluator and record its verdict; if it cannot be run, abandon this execution and start one whose evaluator can"
+              | Some current, Some outcome when Evaluation.permitsAcceptance current outcome -> ()
+              | Some current, Some(EvaluationOutcome.Failed(_, reason) as outcome) when Evaluation.isCurrent current outcome ->
+                  yield sprintf "verification failed: %s; correct the cause and evaluate again" reason
+              | Some _, Some _ ->
+                  yield
+                      "verification is stale or its evaluator changed: evaluate again with the declared evaluator, or, if it was changed on purpose, start a new execution" ]
 
         let lifecycle =
             [ if not terminal then

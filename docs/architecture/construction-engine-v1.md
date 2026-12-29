@@ -160,6 +160,11 @@ under one operation id with a version compare-and-swap; an unknown save is
 reported as unknown and blocks further changes until an explicit reconcile.
 See [document persistence](document-persistence.md).
 
+**Generator `ordo.construction/7.1`** replaces generator 7 for vocabulary 7
+plans. Only `reconcile` in `<W>.Document.g.fs` changed: asking about one save
+no longer discards another save or unsaved changes. Regenerate vocabulary 7
+output to receive the correction.
+
 ## No permissive defaults
 
 Every guard, invariant and port is a handwritten extension contract.
