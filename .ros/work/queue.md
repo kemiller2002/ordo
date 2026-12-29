@@ -113,4 +113,4 @@
 | WI-0055 | Apply the WI-0053 SDK 10 pin to the branch-only UI conformance job (GH-76) | complete | ci | high |
 | WI-0056 | Bounded retries for transient install-native.sh download failures (HTTP 618/jwt:expired, 5xx, network) | complete |  | medium |
 | WI-0057 | Bring the CONSTRUCT-010 stack (#83-#90) up to date with main: merge main, renumber the colliding effect-policy decision to DF-SDE-2026-0030, keep main's released version | active |  | medium |
-| WI-0058 | Refuse on missing evidence, unknown names and disputed plans | ready |  | medium |
+| WI-0058 | Refuse on missing evidence, unknown names and disputed plans | complete |  | medium |
