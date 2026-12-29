@@ -133,8 +133,8 @@ confirmed save never clears a different pending save. Generator
 `ordo.construction/7` discarded that work; 7.1 corrects it
 ([DF-SDE-2026-0032](../../research/decisions/DF-SDE-2026-0032--block-on-missing-evidence.md)).
 
-Give every distinct operation its own id. If a save is reported `NotApplied`,
-the caller edits and reuses the id, and the first write then lands late,
+Give every distinct operation its own id. In durable scope, if a save is reported
+`NotApplied`, the caller edits and reuses the id, and the first write then lands late,
 reconcile takes the stored write for the edited one and drops the edit.
 
 The moved-version case is the plan's typed choice, not a fixed rule.
