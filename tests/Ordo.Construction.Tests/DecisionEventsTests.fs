@@ -192,6 +192,30 @@ let ``a verification that names no known decision is uncorrelated, not credited`
     Assert.Equal(1, summary.Uncorrelated)
     Assert.Empty summary.Verified
 
+[<Fact>]
+let ``an unknown decision id is uncorrelated even when the event names a known packet or work item`` () =
+    let _, events = eventsOf BuiltIn.registry (timerInput ())
+    let known = selections events |> List.map (fst >> _.Correlation)
+    let workItem = "WI-KNOWN"
+    let events = events |> List.map (fun e -> { e with Correlation = { e.Correlation with WorkItemId = Some workItem } })
+    let packet = known |> List.tryPick _.PacketId
+    let correlation = { correlationFor "odc-mistyped" with WorkItemId = Some workItem; PacketId = packet }
+    let verdict = { Verdict = VerificationVerdict.Passed; Verifier = "someone"; Scope = "completion"; ReceiptDigest = None; Commit = None }
+    let execution = { Status = ExecutionStatus.Succeeded; DurationMs = None; Executor = None }
+    let verified correlation = verificationEvent at "test" "v2" "test" correlation verdict
+    let executed correlation = executionEvent at "test" "e2" "test" correlation execution
+    let before = summarize (roundTrip events)
+    let summary = summarize (roundTrip (events @ [ executed correlation; verified correlation ]))
+    Assert.Equal(2, summary.Uncorrelated)
+    Assert.Empty summary.Verified
+    Assert.Equal(before.ExecutionUnknown, summary.ExecutionUnknown)
+    Assert.Equal(0, summary.ExecutedButUnverified)
+    // Without a decision id, the work item still joins, as documented.
+    let joined = { correlation with DecisionId = None; PacketId = None }
+    let summary = summarize (roundTrip (events @ [ executed joined; verified joined ]))
+    Assert.Equal(0, summary.Uncorrelated)
+    Assert.Equal<(string * int) list>([ "passed", 1 ], summary.Verified)
+
 // ---------------------------------------------------------------------------
 // Missing and corrupted telemetry.
 // ---------------------------------------------------------------------------

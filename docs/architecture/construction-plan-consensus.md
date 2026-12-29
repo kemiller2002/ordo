@@ -3,6 +3,8 @@
 Status: **draft / implemented in `Ordo.Core`** (`ConstructionPlanConsensus`).
 Contract owner: Ordo. Decision:
 [`DF-SDE-2026-0021`](../../research/decisions/DF-SDE-2026-0021--combine-independent-plans-without-a-winner.md).
+Amended by:
+[`DF-SDE-2026-0032`](../../research/decisions/DF-SDE-2026-0032--block-on-missing-evidence.md) (disputed transitions).
 Builds on: [construction plan v1](construction-plan-v1.md).
 Evidence: time-entry timer pilot 01 (research-documents PR #7, tracking
 research-documents#6).
@@ -70,6 +72,10 @@ most one operation per label.
 | Every draft has the label, with different operations (a conflicting transition target, a different state role, other guards, another invariant scope) | **Structural disagreement.** Every variant is dropped and becomes one record for the label |
 | Vocabulary 2: every draft has the `transitionEffect` port, differing only in `onFailure` | **Effect-disposition disagreement.** The port is kept with `onFailure: unresolved`, and the record is linked to it with `effect` |
 
+One kind of dispute is not left at that. When the drafts disagree about what
+a command does in a state, the whole combined plan is refused; see
+[disputed transitions](#disputed-transitions-refusal).
+
 ### Disagreement records
 
 A disagreement record is a `declareUnresolved` that the consensus writes:
@@ -136,6 +142,40 @@ sorted and its disagreements use canonical draft numbers. Only
 `InvalidDraft` names an input position, because a draft that does not
 validate has no digest to number it by.
 
+### Disputed transitions: refusal
+
+Dropping a disputed transition is not neutral. An unlisted pair is refused,
+by the plan's pair rule or by omission, so the dispute would become a refusal
+in generated code, with a refusal code nobody chose. When the combined plan is
+otherwise valid, `combine` therefore compares what every draft says about each
+(state, command) pair and returns `DisputedTransitions(disputes,
+disagreements)` if any pair is disputed. No plan is returned and nothing can
+be generated.
+
+Each dispute names the state, the command, and every draft's position:
+- it leads to a target (or one of several), under given guards;
+- it is refused, with a given code;
+- it is undecided, with a given question;
+- nothing is said (vocabularies 1 and 2, which have no pair rule).
+
+Different positions are a dispute. That includes two drafts that both call
+the pair undecided but ask different questions. These are not disputes:
+- one draft refuses the pair explicitly and another by its pair rule, with
+  the same code;
+- one draft leaves the pair undecided with a question and another through an
+  `undecided` pair rule.
+
+Drafts that refuse a pair with different codes are a dispute when the combined
+plan would report a code that one of them did not give.
+
+`ConstructionPlanDispute.describe` renders a dispute as one instruction:
+decide what the command does, make every draft say the same, and combine
+again. The full disagreements are returned with the disputes, so one refusal
+shows everything there is to settle.
+
+Any other disputed construct, such as an invariant or a capability binding,
+still becomes a disagreement record, as described above.
+
 ### Report: `ConsensusResult`
 
 | Member | Contents |
@@ -166,7 +206,8 @@ traces unioned.
 
 Majority voting is explicitly rejected. If two of three drafts propose an
 operation and one does not, the operation is not in the plan. It becomes a
-disagreement, the same as when only one draft proposes it. Two agreeing
+disagreement, the same as when only one draft proposes it. If the operation
+is a transition, the combined plan is refused. Two agreeing
 agents can share a bias, for example the same model, prompt or reading of
 an ambiguous source. Their agreement is not evidence that the dissent is
 wrong, and the pilot shows that the rarest observation, raised by one draft
@@ -180,6 +221,7 @@ in three, was the one that mattered. A test asserts this
   is a plan in the existing vocabulary, which `validate` checks in full.
 - It never writes a structural operation that no draft proposed. The only
   operations it writes are the `declareUnresolved` disagreement records.
+- It never turns a disputed transition into a refusal or a refusal code.
 - It never decides an effect disposition. A disputed disposition becomes
   `unresolved`, which settles nothing.
 - It binds exactly the drafts' cohort and adds no decision.
@@ -221,6 +263,8 @@ reported (results.md).
 
 - `tests/Ordo.Tests/ConstructionPlanConsensusTests.fs`: the pilot,
   synthetic disagreements, refusals, permutations and idempotence.
+- `tests/Ordo.Tests/ConstructionPlanDisputeTests.fs`: every way to dispute a
+  pair, disputed codes, and the cases that are not disputes.
 - `tests/Ordo.Tests/ConstructionPlanAdversarialTests.fs`: `validate` and
   `ConsensusResult.Plan` are the only public producers of a `ValidatedPlan`,
   and `combine` is the only producer of a `ConsensusResult`.

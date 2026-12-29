@@ -93,7 +93,8 @@ type ScopeExpansionError =
     | ProjectionWithoutScope of SemanticScope
 
 /// Glob matching without a regular-expression dependency: `*` and `?` match
-/// within a segment, `**` matches any number of whole segments.
+/// within a segment, `**` matches any number of whole segments. Pattern and
+/// path are compared in the one spelling `ResourcePath` gives them.
 [<RequireQualifiedAccess>]
 module Glob =
 
@@ -105,18 +106,27 @@ module Glob =
         | p :: rest, c :: tail when p = c -> segmentMatches rest tail
         | _ -> false
 
-    let rec private pathMatches (pattern: string list) (path: string list) =
+    let rec private pathMatches wildcardsLeaveRoot (pattern: string list) (path: string list) =
+        let matches = pathMatches wildcardsLeaveRoot
+
         match pattern, path with
         | [], [] -> true
-        | [ "**" ], _ -> true
-        | "**" :: rest, _ -> pathMatches rest path || (not (List.isEmpty path) && pathMatches pattern (List.tail path))
-        | p :: rest, segment :: tail -> segmentMatches (List.ofSeq p) (List.ofSeq segment) && pathMatches rest tail
+        | "**" :: rest, _ when matches rest path -> true
+        | "**" :: _, segment :: tail -> (wildcardsLeaveRoot || segment <> "..") && matches pattern tail
+        | p :: rest, ".." :: tail when not wildcardsLeaveRoot -> p = ".." && matches rest tail
+        | p :: rest, segment :: tail -> segmentMatches (List.ofSeq p) (List.ofSeq segment) && matches rest tail
         | _ -> false
 
-    let private split (value: string) =
-        value.Replace('\\', '/').Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries) |> List.ofArray
+    /// Whether a pattern admits a path. No wildcard matches a leading `..`,
+    /// so no pattern reaches outside the root unless it says so itself.
+    let isMatch (pattern: string) (path: string) =
+        pathMatches false (ResourcePath.segments pattern) (ResourcePath.segments path)
 
-    let isMatch (pattern: string) (path: string) = pathMatches (split pattern) (split path)
+    /// Whether a reference protects a path. Here wildcards do match `..`:
+    /// what is protected is read as widely as possible, and what is writable
+    /// as narrowly as possible.
+    let internal protects (reference: string) (path: string) =
+        pathMatches true (ResourcePath.segments reference) (ResourcePath.segments path)
 
 [<RequireQualifiedAccess>]
 module MutationBoundary =
@@ -128,7 +138,7 @@ module MutationBoundary =
 
     let private matchesEvaluator (boundary: MutationBoundary) (resource: string) =
         boundary.EvaluatorReferences
-        |> List.exists (fun r -> r = resource || Glob.isMatch r resource)
+        |> List.exists (fun r -> ResourcePath.same r resource || Glob.protects r resource)
 
     /// Classify one observed mutated resource.
     let classify (boundary: MutationBoundary) (resource: string) : MutationClassification =

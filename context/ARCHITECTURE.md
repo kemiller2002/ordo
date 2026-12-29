@@ -103,7 +103,8 @@ belongs to whichever ROS work item executes the validation.
   handwritten host code does not decide it (`DF-SDE-2026-0020`); asserted in
   `tests/Ordo.Construction.Tests/EffectFailureTests.fs`.
 - Combining independent plans (`ConstructionPlanConsensus.combine`) keeps
-  only structure every draft proposed, turns any other proposal into an
+  only structure every draft proposed, refuses while drafts dispute a
+  transition (`DF-SDE-2026-0032`), turns any other proposal into an
   explicit unresolved disagreement, keeps every question, never votes by
   majority and refuses rather than repairs an invalid result
   (`DF-SDE-2026-0021`); asserted in

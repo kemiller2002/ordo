@@ -29,6 +29,8 @@
     <Compile Include="ExecutionGovernanceTests.fs" />
     <Compile Include="BoundaryAmplificationTests.fs" />
     <Compile Include="ExecutionContractTests.fs" />
+    <Compile Include="MissingEvidenceTests.fs" />
+    <Compile Include="ResourcePathTests.fs" />
     <Compile Include="ConstructionIrTests.fs" />
     <Compile Include="ConstructionIrWireTests.fs" />
     <Compile Include="ConstructionIrFixtureTests.fs" />
@@ -47,6 +49,7 @@
     <Compile Include="ConstructionDecisionsV4Tests.fs" />
     <Compile Include="ConstructionDecisionsV5Tests.fs" />
     <Compile Include="ConstructionPlanConsensusTests.fs" />
+    <Compile Include="ConstructionPlanDisputeTests.fs" />
     <Compile Include="ConstructionDefaultPlanTests.fs" />
     <Compile Include="ConstructionLedgerTests.fs" />
     <Compile Include="VerificationScheduleTests.fs" />

@@ -6,6 +6,7 @@ open Xunit
 open Ordo.Core.ExecutionRole
 open Ordo.Core.Evaluator
 open Ordo.Core.MutationBoundary
+open Ordo.Core.Execution
 open Ordo.Core.ExecutionContract
 
 let private valid =
@@ -21,7 +22,7 @@ let private valid =
     { "kind": "gate-code", "reference": "scripts/gate.sh" },
     { "kind": "configuration", "reference": "gate.json" }
   ],
-  "humanOnly": ["complete"]
+  "humanOnly": ["execution.complete"]
 }"""
 
 let private refused (text: string) =
@@ -36,7 +37,7 @@ let ``a valid contract supplies the role, boundary, evaluator closure and human-
     | Ok contract ->
         Assert.Equal(Implementation, contract.Role)
         Assert.Equal<SemanticScope list>([ Feature "checkout" ], contract.Boundary.Scopes)
-        Assert.Equal<string list>([ "complete" ], contract.HumanOnly)
+        Assert.Equal<string list>([ "execution.complete" ], contract.HumanOnly)
         Assert.Equal(2, contract.Evaluator.Length)
         // The evaluator closure is evaluation authority and never writable.
         Assert.Equal<string list>(
@@ -89,6 +90,67 @@ let ``semantic violations are typed refusals`` () =
     match refused "{ not json" with
     | InvalidDocument _ -> ()
     | other -> failwithf "expected InvalidDocument, got %A" other
+
+let private withHumanOnly names =
+    valid.Replace("[\"execution.complete\"]", "[" + String.concat "," (names |> List.map (sprintf "\"%s\"")) + "]")
+
+let private hostNames = [ "execution.evaluate"; "execution.launch"; "execution.rebind"; "step.declare" ]
+
+[<Fact>]
+let ``every transition Ordo can offer is a known name`` () =
+    let step = match Ordo.Core.Identifiers.StepId.create "s" with Ok s -> s | Error e -> failwithf "%A" e
+    let kinds = Microsoft.FSharp.Reflection.FSharpType.GetUnionCases typeof<LegalActionKind>
+    let actions =
+        kinds
+        |> Array.map (fun case ->
+            let fields = case.GetFields() |> Array.map (fun f -> if f.PropertyType = typeof<string> then box "r" else box step)
+            Microsoft.FSharp.Reflection.FSharpValue.MakeUnion(case, fields) |> nonNull |> unbox<LegalActionKind>)
+    Assert.Equal<Set<string>>(actions |> Array.map LegalActionKind.transitionName |> Set.ofArray, Set.ofList LegalActionKind.transitionNames)
+
+    match ExecutionContract.parse (withHumanOnly LegalActionKind.transitionNames) with
+    | Ok contract -> Assert.Equal<string list>(LegalActionKind.transitionNames, contract.HumanOnly)
+    | Error error -> failwith (ContractError.describe error)
+
+[<Fact>]
+let ``a contract that names an unknown transition is refused, naming it and the way out`` () =
+    match refused (withHumanOnly [ "complete"; "scope.expand"; "execution.finish" ]) with
+    | UnknownTransitions(names, known) as error ->
+        Assert.Equal<string list>([ "complete"; "execution.finish" ], names)
+        Assert.Equal<string list>(LegalActionKind.transitionNames, known)
+        let text = ContractError.describe error
+        Assert.Contains("'complete' (did you mean 'execution.complete'?)", text)
+        Assert.Contains("'execution.finish'", text)
+        Assert.Contains("scope.expand", text)
+        Assert.Contains("parseWith", text)
+    | other -> failwithf "expected UnknownTransitions, got %A" other
+
+    for wrong in [ ""; " execution.complete"; "Execution.Complete" ] do
+        match refused (withHumanOnly [ wrong ]) with
+        | UnknownTransitions([ name ], _) -> Assert.Equal(wrong, name)
+        | other -> failwithf "expected UnknownTransitions, got %A" other
+
+[<Fact>]
+let ``a host passes the names of its own transitions, and Ordo's stay known`` () =
+    let text = withHumanOnly ("execution.complete" :: hostNames)
+
+    match refused text with
+    | UnknownTransitions(names, _) -> Assert.Equal<string list>(hostNames, names)
+    | other -> failwithf "expected UnknownTransitions, got %A" other
+
+    match ExecutionContract.parseWith hostNames text with
+    | Ok contract -> Assert.Equal<string list>("execution.complete" :: hostNames, contract.HumanOnly)
+    | Error error -> failwith (ContractError.describe error)
+
+    // A host list never turns a wrong name into a right one.
+    match ExecutionContract.parseWith hostNames (withHumanOnly [ "evaluate" ]) with
+    | Error(UnknownTransitions([ "evaluate" ], known) as error) ->
+        Assert.Equal<Set<string>>(Set.ofList (LegalActionKind.transitionNames @ hostNames), Set.ofList known)
+        Assert.Contains("did you mean 'execution.evaluate'?", ContractError.describe error)
+    | other -> failwithf "expected UnknownTransitions, got %A" other
+
+    match Ordo.Core.Json.parse text |> Result.map (ExecutionContract.fromJsonWith hostNames) with
+    | Ok(Ok _) -> ()
+    | other -> failwithf "expected the document to be read, got %A" other
 
 [<Fact>]
 let ``a contract round-trips through its wire shape`` () =

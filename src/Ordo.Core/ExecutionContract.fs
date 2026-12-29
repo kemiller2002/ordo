@@ -16,6 +16,7 @@ open Ordo.Core.Json
 open Ordo.Core.ExecutionRole
 open Ordo.Core.Evaluator
 open Ordo.Core.MutationBoundary
+open Ordo.Core.Execution
 
 [<Literal>]
 let SchemaId = "ordo.execution-contract/1"
@@ -44,9 +45,22 @@ type ContractError =
     | EvaluatorWithoutGateCode
     | DuplicateEvaluatorReference of reference: string
     | EmptyReference of path: string
+    /// `humanOnly` names transitions neither Ordo nor the host has. Accepted
+    /// silently, such a name would leave the intended transition open to
+    /// everyone (DF-SDE-2026-0032).
+    | UnknownTransitions of names: string list * known: string list
+    /// An evaluator reference that names no definite resource, such as `.` or
+    /// one with `..` after `**`. It would look protected and match nothing.
+    | IndefiniteReference of path: string * reference: string
 
 [<RequireQualifiedAccess>]
 module ContractError =
+
+    /// The known name whose last word is the one written, if exactly one is.
+    let private suggestion (known: string list) (name: string) =
+        match known |> List.filter (fun k -> name <> "" && k.EndsWith("." + name, StringComparison.OrdinalIgnoreCase)) with
+        | [ one ] -> $" (did you mean '{one}'?)"
+        | _ -> ""
 
     let describe error =
         match error with
@@ -62,6 +76,13 @@ module ContractError =
         | EvaluatorWithoutGateCode -> "an evaluator closure must include its gate code"
         | DuplicateEvaluatorReference reference -> $"evaluator reference '{reference}' is listed more than once"
         | EmptyReference path -> $"{path} must not be empty"
+        | UnknownTransitions(names, known) ->
+            let named = names |> List.map (fun n -> $"'{n}'{suggestion known n}") |> String.concat ", "
+            let all = String.concat ", " known
+
+            $"$.humanOnly names unknown transitions: {named}. Correct the contract to use these names: {all}. A host passes the names of its own transitions to ExecutionContract.parseWith"
+        | IndefiniteReference(path, reference) ->
+            $"{path} '{reference}' names no definite resource, so it could not be protected; write the path from the repository root, without '..' after '**'"
 
 [<RequireQualifiedAccess>]
 module ExecutionContract =
@@ -88,6 +109,9 @@ module ExecutionContract =
 
     let private nonEmpty path (value: string) =
         if String.IsNullOrWhiteSpace value then Error(EmptyReference path) else Ok value
+
+    let private definite path (reference: string) =
+        if ResourcePath.isDefinite reference then Ok reference else Error(IndefiniteReference(path, reference))
 
     let private projection index (value: JsonValue) =
         let path = $"$.boundary.projections[{index}]"
@@ -121,6 +145,7 @@ module ExecutionContract =
                     | None ->
                         member' "evaluatorReferences" b
                         |> Result.bind (strings "$.boundary.evaluatorReferences")
+                        |> Result.bind (List.indexed >> traverse (fun (i, r) -> definite $"$.boundary.evaluatorReferences[{i}]" r))
                         |> Result.map (fun refs ->
                             { Scopes = scopes
                               Projections = projections
@@ -136,6 +161,7 @@ module ExecutionContract =
             | Some kind ->
                 json (requiredMember "reference" value |> Result.bind (asString (path + ".reference")))
                 |> Result.bind (nonEmpty (path + ".reference"))
+                |> Result.bind (definite (path + ".reference"))
                 |> Result.map (fun reference -> { Kind = kind; Reference = reference }))
 
     let private evaluator (value: JsonValue option) =
@@ -147,7 +173,7 @@ module ExecutionContract =
             |> Result.bind (List.mapi (fun i v -> i, v) >> traverse (fun (i, v) -> requirement i v))
             |> Result.bind (fun requirements ->
                 let duplicate =
-                    requirements |> List.countBy _.Reference |> List.tryFind (fun (_, n) -> n > 1)
+                    requirements |> List.countBy (_.Reference >> ResourcePath.normalize) |> List.tryFind (fun (_, n) -> n > 1)
 
                 match duplicate with
                 | Some(reference, _) -> Error(DuplicateEvaluatorReference reference)
@@ -163,8 +189,17 @@ module ExecutionContract =
 
         { b with EvaluatorReferences = (b.EvaluatorReferences @ added) |> List.distinct }
 
-    /// Read and validate a contract document.
-    let fromJson (value: JsonValue) : Result<ExecutionContract, ContractError> =
+    let private knownTransitions (known: string list) (names: string list) =
+        match names |> List.filter (fun name -> not (List.contains name known)) with
+        | [] -> Ok names
+        | unknown -> Error(UnknownTransitions(unknown, known))
+
+    /// Read and validate a contract document for a host with transitions of
+    /// its own. `hostTransitions` are their names; Ordo's names
+    /// (`LegalActionKind.transitionNames`) are always known as well.
+    let fromJsonWith (hostTransitions: string list) (value: JsonValue) : Result<ExecutionContract, ContractError> =
+        let known = LegalActionKind.transitionNames @ hostTransitions |> List.distinct
+
         json (requiredMember "schema" value |> Result.bind (asString "$.schema"))
         |> Result.bind (fun schema -> if schema = SchemaId then Ok() else Error(WrongSchema schema))
         |> Result.bind (fun () -> json (requiredMember "role" value |> Result.bind (asString "$.role")))
@@ -181,13 +216,22 @@ module ExecutionContract =
                 |> Result.bind (fun b ->
                     member' "humanOnly" value
                     |> Result.bind (strings "$.humanOnly")
+                    |> Result.bind (List.distinct >> knownTransitions known)
                     |> Result.map (fun humanOnly ->
                         { Role = role
                           Boundary = protectEvaluator requirements b
                           Evaluator = requirements
-                          HumanOnly = humanOnly |> List.distinct }))))
+                          HumanOnly = humanOnly }))))
 
-    let parse (text: string) = json (Json.parse text) |> Result.bind fromJson
+    /// Read and validate a contract document for a host that offers only
+    /// Ordo's transitions.
+    let fromJson (value: JsonValue) = fromJsonWith [] value
+
+    /// `fromJsonWith` over text.
+    let parseWith (hostTransitions: string list) (text: string) =
+        json (Json.parse text) |> Result.bind (fromJsonWith hostTransitions)
+
+    let parse (text: string) = parseWith [] text
 
     /// The role's capability authority, from Ordo's role matrix.
     let authority (contract: ExecutionContract) = RoleAuthority.defaultFor contract.Role

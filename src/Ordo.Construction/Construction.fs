@@ -72,7 +72,7 @@ let private manifestJson (plan: ValidatedPlanView) generator root (artifacts: Ar
     let effectFailure =
         if generator = GeneratorVersion then []
         // Vocabulary 5 states outcome handling in effect policies only.
-        elif generator = GeneratorVersion5 || generator = GeneratorVersion6 || generator = GeneratorVersion7 then
+        elif generator = GeneratorVersion5 || generator = GeneratorVersion6 || generator = GeneratorVersion7R1 then
             [ "effectPolicies",
               JArray [ for p in plan.Workflow.EffectPolicies ->
                          JObject [ "effect", JString p.Effect.Key

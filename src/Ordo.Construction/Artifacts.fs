@@ -47,10 +47,17 @@ let GeneratorVersion6 = "ordo.construction/6"
 [<Literal>]
 let GeneratorVersion7 = "ordo.construction/7"
 
+/// Vocabulary 7, corrected (DF-SDE-2026-0032). `reconcile` no longer
+/// discards pending or unsaved work when asked about another save. This is
+/// the generator vocabulary 7 plans select; `GeneratorVersion7` names the
+/// output of earlier releases and is no longer produced.
+[<Literal>]
+let GeneratorVersion7R1 = "ordo.construction/7.1"
+
 /// The generator version a plan's vocabulary selects. The plan cannot choose
 /// it any other way.
 let generatorVersionFor (vocabularyVersion: string) =
-    if vocabularyVersion = Ordo.Core.ConstructionPlan.VocabularyVersion7 then GeneratorVersion7
+    if vocabularyVersion = Ordo.Core.ConstructionPlan.VocabularyVersion7 then GeneratorVersion7R1
     elif vocabularyVersion = Ordo.Core.ConstructionPlan.VocabularyVersion6 then GeneratorVersion6
     elif vocabularyVersion = Ordo.Core.ConstructionPlan.VocabularyVersion5 then GeneratorVersion5
     elif vocabularyVersion = Ordo.Core.ConstructionPlan.VocabularyVersion4 then GeneratorVersion4

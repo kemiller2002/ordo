@@ -661,7 +661,9 @@ type DecisionSummary =
       Verified: (string * int) list
       /// Decisions an executor reported done, with no verification recorded.
       ExecutedButUnverified: int
-      /// Execution or verification events that name no known decision, packet or work item.
+      /// Execution or verification events that name no known decision, packet
+      /// or work item. An unknown decision id is uncorrelated whatever else
+      /// the event names.
       Uncorrelated: int
       CorruptLines: int
       DuplicateEvents: int }
@@ -683,12 +685,14 @@ let summarize (log: LogRead) : DecisionSummary =
         |> Map.ofList
     let decisionsOf (c: Correlation) =
         match c.DecisionId, c.PacketId, c.WorkItemId with
-        | Some id, _, _ when decisions.ContainsKey id -> [ id ]
-        | _, Some pid, _ ->
+        // A stated decision id is the claim. When it is unknown the event is
+        // uncorrelated; its packet or work item must not credit others.
+        | Some id, _, _ -> if decisions.ContainsKey id then [ id ] else []
+        | None, Some pid, _ ->
             decisions |> Map.toList |> List.filter (fun (_, (dc, _)) -> dc.PacketId = Some pid) |> List.map fst
-        | _, _, Some wid ->
+        | None, None, Some wid ->
             decisions |> Map.toList |> List.filter (fun (_, (dc, _)) -> dc.WorkItemId = Some wid) |> List.map fst
-        | _ -> []
+        | None, None, None -> []
     let executedDecisions = executions |> List.collect (fst >> _.Correlation >> decisionsOf) |> Set.ofList
     let verifiedDecisions = verifications |> List.collect (fst >> _.Correlation >> decisionsOf) |> Set.ofList
     let actionable =

@@ -1062,5 +1062,53 @@
     "title": "State what failed and unknown effect outcomes mean, separately, in plan vocabulary 5",
     "type": "decision-record",
     "updated": "2026-10-13"
+  },
+  {
+    "created": "2026-12-29",
+    "id": "DF-SDE-2026-0032",
+    "path": "research/decisions/DF-SDE-2026-0032--block-on-missing-evidence.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261229T072407654Z-5cf1af5d": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-12-29T07:24:07Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Block on missing evidence, unknown names and disputed transitions"
+        }
+      }
+    },
+    "related_documents": [
+      "docs/architecture/execution-governance.md",
+      "docs/architecture/construction-plan-consensus.md",
+      "docs/architecture/document-persistence.md",
+      "docs/architecture/ordo-decision-events.md",
+      "src/Ordo.Core/Execution.fs",
+      "src/Ordo.Core/Transition.fs",
+      "src/Ordo.Core/ExecutionContract.fs",
+      "src/Ordo.Core/ConstructionPlanDispute.fs",
+      "src/Ordo.Core/ResourcePath.fs"
+    ],
+    "status": "draft",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "execution",
+      "evaluator",
+      "obligations",
+      "contracts",
+      "consensus",
+      "construction"
+    ],
+    "title": "Missing evidence, unknown names and disputed transitions block instead of passing silently",
+    "type": "decision-record",
+    "updated": "2026-12-29"
   }
 ]

@@ -808,7 +808,7 @@ let private orchestrationV5 (digest: string) (s: Shape) =
 let orchestration (digest: string) (s: Shape) =
     if s.Generator = Ordo.Construction.Artifacts.GeneratorVersion then orchestrationV1 digest s
     elif s.Generator = Ordo.Construction.Artifacts.GeneratorVersion5 || s.Generator = Ordo.Construction.Artifacts.GeneratorVersion6
-         || s.Generator = Ordo.Construction.Artifacts.GeneratorVersion7 then
+         || s.Generator = Ordo.Construction.Artifacts.GeneratorVersion7R1 then
         orchestrationV5 digest s
     else orchestrationV2 digest s
 
@@ -1204,7 +1204,11 @@ let document (digest: string) (s: Shape) (d: DocumentPersistence) =
               sprintf "        let current = match read with | %s.Found document -> document | _ -> empty" readT ]
             @ (if durable then
                    [ "        match Map.tryFind operation current.Applied with"
-                     sprintf "        | Some version -> %s.Applied version, { settled with Stored = current; Working = current }" recT
+                     "        // The stored document replaces the working copy only when that loses nothing: the"
+                     "        // pending save itself landed, or nothing is pending and nothing is unsaved."
+                     "        | Some version when session.Pending = Some operation || (session.Pending = None && session.Working = session.Stored) ->"
+                     sprintf "            %s.Applied version, { settled with Stored = current; Working = current }" recT
+                     sprintf "        | Some version -> %s.Applied version, session" recT
                      sprintf "        | None when current.Version = session.Stored.Version -> %s.NotApplied, settled" recT
                      sprintf "        | None -> %s, %s" moved movedSession ]
                else
@@ -1213,10 +1217,11 @@ let document (digest: string) (s: Shape) (d: DocumentPersistence) =
             @ [ "" ]
         inspect
         @ [ "/// Inspects the stored document to settle one save whose outcome was unknown. Nothing is written."
+            "/// Asking about any other save reports what is known and never discards pending or unsaved work."
             sprintf "let reconcile (store: %s) (session: %s) (operation: %s) : %s * %s =" storeT sessT opT recT sessT ]
         @ (if session then
                [ "    match Map.tryFind operation session.Confirmed with"
-                 sprintf "    | Some version -> %s.Applied version, { session with Pending = None }" recT
+                 sprintf "    | Some version -> %s.Applied version, session" recT
                  "    | None -> inspect store session operation" ]
            else [ "    inspect store session operation" ])
         @ [ "" ]

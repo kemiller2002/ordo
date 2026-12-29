@@ -2,7 +2,7 @@
 
 Status: **draft / implemented in `Ordo.Core` and `Ordo.Construction`**
 (plan vocabulary `ordo.construction-vocabulary/7`, generator
-`ordo.construction/7`). Tracking: CONSTRUCT-010 phase 2. Decision:
+`ordo.construction/7.1`). Tracking: CONSTRUCT-010 phase 2. Decision:
 [`DF-SDE-2026-0028`](../../research/decisions/DF-SDE-2026-0028--persist-many-instances-in-one-document.md).
 
 ## The gap
@@ -124,6 +124,19 @@ The file is generated only when the plan declares a document. It contains:
 | its version is unchanged | `NotApplied`; the caller may save again | `NotApplied` | `NotApplied` |
 | its version moved without the operation | per `onReconcileMoved`: `ReconcileConflict current`, `Escalated` or `Unresolved` | `Escalated`: the session cannot tell | `Unresolved` |
 
+"The session adopts the stored document" applies only when that loses nothing:
+the operation is the pending save, or nothing is pending and the working copy
+has no unsaved changes. Otherwise `Applied version` still reports what the
+store says, and the session is returned unchanged: another save stays pending
+and unsaved changes stay in the working copy. In session scope, asking about a
+confirmed save never clears a different pending save. Generator
+`ordo.construction/7` discarded that work; 7.1 corrects it
+([DF-SDE-2026-0032](../../research/decisions/DF-SDE-2026-0032--block-on-missing-evidence.md)).
+
+Give every distinct operation its own id. In durable scope, if a save is reported
+`NotApplied`, the caller edits and reuses the id, and the first write then lands late,
+reconcile takes the stored write for the edited one and drops the edit.
+
 The moved-version case is the plan's typed choice, not a fixed rule.
 
 `commandCode` maps a command outcome to the plan's codes: the Tier 2 refusal
@@ -170,6 +183,10 @@ the versions they produced, and scripts write and read faults. It asserts:
 - a decided save conflict (refused, with its code) generates alongside an open
   reconcile-moved case: reconcile reports `Unresolved`, and only
   `RESOLVE-DOCUMENT:onReconcileMoved` is raised.
+
+`DocumentReconcileTests` asserts that reconciling an earlier save keeps the
+work of a later unknown save, keeps unsaved changes, and still refreshes a
+session that has nothing to lose.
 
 The compile probes fail as expected:
 - there is no `Merged` or `Overwritten` save outcome (FS0039);

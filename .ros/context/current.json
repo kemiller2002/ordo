@@ -4,7 +4,7 @@
   "repository": "ordo",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-02T05:49:57.408Z",
-  "updatedAt": "2026-12-03T10:17:00Z",
+  "updatedAt": "2026-12-29T07:24:12Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -3248,6 +3248,48 @@
           "mechanism": "git-remote-observation"
         }
       }
+    },
+    {
+      "id": "WI-0058",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Ordo.Core/Execution.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Ordo.Tests/MissingEvidenceTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-29T07:24:12Z",
+      "telemetryExecutionIds": [
+        "EXE-20261229T072407654Z-5cf1af5d"
+      ],
+      "latestCheckpoint": {
+        "id": "387b7c75956f2d230f7e5ad6",
+        "recordedAt": "2026-12-29T07:24:10Z",
+        "executionId": "EXE-20261229T072407654Z-5cf1af5d",
+        "repository": "ordo",
+        "branch": "claude/missing-evidence-blocks",
+        "commit": "76478810b8466b5de4bb453e6e355491666d17a8",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/ordo"
+        },
+        "remoteBranch": "claude/missing-evidence-blocks",
+        "remoteCommit": "76478810b8466b5de4bb453e6e355491666d17a8",
+        "summary": "Missing evidence, unknown names and disputed transitions now refuse; path, reconcile and event defects fixed",
+        "nextAction": "Complete",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-29T07:24:12Z",
+      "conclusion": "Missing evidence, unknown names and disputed transitions now refuse; path, reconcile and event defects fixed"
     }
   ]
 }

@@ -7,7 +7,9 @@
 /// `declareUnresolved` disagreement record for a person to decide. There is
 /// no majority vote. Two agreeing agents can share a bias, so one dissenting
 /// draft is enough to keep a construct out of the plan. Every unresolved
-/// question any draft raised is kept.
+/// question any draft raised is kept. A transition the drafts dispute is the
+/// exception: leaving it out would refuse the pair in generated code, so the
+/// whole combined plan is refused until the dispute is settled.
 ///
 /// The result is a `ValidatedPlan` obtained from `ConstructionPlan.validate`
 /// and nothing more. A consensus, even one without disagreements, is not
@@ -111,6 +113,11 @@ type ConsensusRefusal =
     /// structural operation leaves a state unreachable or unknown. Nothing is
     /// patched: the disagreements go to a person.
     | CombinedPlanInvalid of violations: PlanViolation list * disagreements: Disagreement list
+    /// The combined plan would validate, but the drafts disagree about what
+    /// a command does in a state. Dropping the disputed operation would turn
+    /// the dispute into a refusal in generated code, so nothing is built
+    /// until every draft says the same (DF-SDE-2026-0032).
+    | DisputedTransitions of disputes: ConstructionPlanDispute.DisputedTransition list * disagreements: Disagreement list
 
 // ---------------------------------------------------------------------------
 // Canonical operations.
@@ -377,11 +384,13 @@ let private refusalOrder refusal =
     | MixedVocabularyVersions _ -> 2, 0
     | InvalidDraft(position, _) -> 3, position
     | CombinedPlanInvalid _ -> 4, 0
+    | DisputedTransitions _ -> 5, 0
 
 /// Combines independently produced drafts for one prepared cohort. Requires
 /// at least two drafts, each valid on its own, in one schema and vocabulary
-/// version. The combined plan must itself validate; otherwise the
-/// disagreements are returned for a person to decide. The result and its
+/// version. The combined plan must itself validate, and the drafts must agree
+/// on what every command does in every state; otherwise the disagreements
+/// are returned for a person to decide. The result and its
 /// digest do not depend on the order of `drafts`.
 let combine (prepared: PreparedCohort) (drafts: PlanDraft list) : Result<ConsensusResult, ConsensusRefusal list> =
     let checkedDrafts = drafts |> List.mapi (fun i d -> i + 1, d, ConstructionPlan.validate prepared d)
@@ -468,6 +477,9 @@ let combine (prepared: PreparedCohort) (drafts: PlanDraft list) : Result<Consens
         match ConstructionPlan.validate prepared combined with
         | Error violations -> Error [ CombinedPlanInvalid(violations, disagreements) ]
         | Ok plan ->
+        match ConstructionPlanDispute.find plan (ordered |> List.map (fun d -> d.Index, d.Plan)) with
+        | _ :: _ as disputes -> Error [ DisputedTransitions(disputes, disagreements) ]
+        | [] ->
             Ok(ConsensusResult
                 { Plan = plan
                   Digest = ConstructionPlan.digest plan

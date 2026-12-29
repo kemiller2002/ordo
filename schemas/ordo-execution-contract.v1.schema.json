@@ -40,6 +40,10 @@
         }
       }
     },
-    "humanOnly": { "type": ["array", "null"], "items": { "type": "string" } }
+    "humanOnly": {
+      "type": ["array", "null"],
+      "description": "Transitions only a human may exercise. Each must be one of Ordo's transition names, such as execution.complete, or one the reading host declares; any other name is refused.",
+      "items": { "type": "string" }
+    }
   }
 }

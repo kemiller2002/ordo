@@ -45,6 +45,7 @@
     <Compile Include="Policy.fs" />
     <Compile Include="Transition.fs" />
     <Compile Include="ExecutionRole.fs" />
+    <Compile Include="ResourcePath.fs" />
     <Compile Include="Evaluator.fs" />
     <Compile Include="Receipt.fs" />
     <Compile Include="MutationBoundary.fs" />
@@ -62,6 +63,7 @@
     <Compile Include="ConstructionPlan.fs" />
     <Compile Include="ConstructionPlanWire.fs" />
     <Compile Include="ConstructionClassification.fs" />
+    <Compile Include="ConstructionPlanDispute.fs" />
     <Compile Include="ConstructionPlanConsensus.fs" />
     <Compile Include="ConstructionLayout.fs" />
     <Compile Include="ConstructionDecisions.fs" />
